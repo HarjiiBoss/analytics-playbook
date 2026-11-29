@@ -121,10 +121,11 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 |---|---|---|---|
 | Every commit | The pre-commit hooks | Yes, on `git commit` | Large files, private keys, merge markers; notebook problems when a notebook changes; figures not in the outputs when README or `docs/` changes |
 | End of Phase 0 | `python3 tools/check_phase.py 0` | No | Wrong branch, hooks not installed, any hook failing on any file |
-| End of Phases 1–4 | `python3 tools/check_phase.py N` | No | All of the above, plus a notebook that fails when run top to bottom from a fresh kernel |
+| End of Phases 1–4 | `python3 tools/check_phase.py N` | No | All of the above, plus a notebook that fails when run top to bottom from a fresh kernel, and the chart check |
 | End of Phase 5 | `python3 tools/check_phase.py 5` | No | All of the above, plus figures in the write-up that no output holds, and template text, local paths or private notes left in the repository |
 | Any time, one notebook | `python3 tools/check_notebooks.py notebooks/<file>.ipynb` | No | Empty cells, cells run out of order, saved errors, local paths |
 | Any time, the write-up | `python3 tools/check_figures.py .` | No | Figures in README, project page and executive summary not found in the outputs |
+| Any time, the charts | `python3 tools/check_charts.py` | No | Kept charts missing from `docs/charts.md`, chart types that do not match their relationship, 3D charts, bar charts that do not start at zero |
 
 `check_phase.py` changes nothing; it only reports. Add `--no-execute` when a notebook queries BigQuery or another paid service, and run those notebooks yourself from a restarted kernel instead. `python3 tools/check_phase.py --list` shows what each phase runs.
 
@@ -140,6 +141,8 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | `fails when run from a fresh kernel` | The notebook depends on something run earlier or elsewhere | Fix the cell named, then restart and run all |
 | `absolute local path: /Users/...` | A path to your Mac is in the code or its output | Use a path relative to the project (`data/raw/...`), re-run the cell, save |
 | A figure listed by `check_figures.py` | That number is in the text but not in any output | Correct the text from the output; if derived and checked by hand, add it to `.figures-allow` with its calculation |
+| `Not in docs/charts.md` | A kept chart has no row in the chart register | Add a row: file, relationship, chart type, title (Playbook → Chart Selection) |
+| `bar chart axis starts at` | A bar chart's value axis does not start at zero | Set the lower limit to 0, re-run the cell, save |
 | `template comment` or `placeholder` | Template text left in a document | Delete it or fill it in |
 | `large files` hook fails | A file over 5 MB was staged, usually data | `git restore --staged <file>`; add its folder to `.gitignore` if needed |
 
@@ -165,8 +168,11 @@ cd ~/projects/<project-name>
 git checkout -b chore-update-check-tools
 mkdir -p tools
 cp ~/analytics-playbook/tools/check_figures.py ~/analytics-playbook/tools/check_notebooks.py \
-   ~/analytics-playbook/tools/check_publication.py ~/analytics-playbook/tools/check_phase.py tools/
+   ~/analytics-playbook/tools/check_publication.py ~/analytics-playbook/tools/check_phase.py \
+   ~/analytics-playbook/tools/check_charts.py tools/
 git add tools/ && git commit -m "chore: update check tools to playbook v3.6.3"
 ```
 
 The pre-commit hooks also need `.pre-commit-config.yaml`; copy it from `~/analytics-playbook/templates/pre-commit-config.yaml` to `.pre-commit-config.yaml` and run `pre-commit install`.
+
+Projects made before v3.6.8 also need the chart register: copy `~/analytics-playbook/templates/docs/charts_template.md` to `docs/charts.md` and add a row for each kept chart.

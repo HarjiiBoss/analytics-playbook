@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.6.7  
+**Current Version:** 3.6.8  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** November 2026
 
@@ -94,7 +94,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.6.4 | October 2026 | Added provenance for data that stays in a warehouse (Phase 1 → Data Provenance): `new_project.py --source bigquery` adds the BigQuery packages, the BigQuery settings in `.env.example`, a `SOURCE.txt` to fill in, and a Warehouse Snapshot Check in the loading notebook in place of the checksum check. The project `.gitignore` ignores `.virtual_documents/` and `Untitled*.ipynb`. From Project 10 planning. |
 | 3.6.5 | November 2026 | The private study repository was renamed `analyst-knowledge-base` (formerly `financial-model-foundation`) and reordered; learning notes are now in `08-learning-notes/`. `new_project.py`, `check_publication.py`, the README and the Quick Start (and its Word copy) use the new path. |
 | 3.6.6 | November 2026 | `new_project.py` fills source-specific text into the templates: a `--source bigquery` project's SQL stubs show a fully qualified table instead of MySQL's `USE`, and its PROJECT_INFO Available Data comment names `SOURCE.txt` and `WAREHOUSE_SNAPSHOT.csv` instead of `SHA256SUMS.txt`. Power BI removed from the tool-agnostic list in the introduction. |
-| **3.6.7** | November 2026 | Added Chart Selection (Part IV, before Chart Integrity): name the relationship a chart shows, then choose the chart, using the nine relationships of the Financial Times Visual Vocabulary with an example from each track. Added a chart-type check to the Phase 5 Final Quality Review and the dashboard checklist. |
+| 3.6.7 | November 2026 | Added Chart Selection (Part IV, before Chart Integrity): name the relationship a chart shows, then choose the chart, using the nine relationships of the Financial Times Visual Vocabulary with an example from each track. Added a chart-type check to the Phase 5 Final Quality Review and the dashboard checklist. |
+| **3.6.8** | November 2026 | Added `tools/check_charts.py` and the chart register `docs/charts.md` (Chart Selection): every kept chart is registered with its relationship and chart type, and chart code is checked for 3D charts and bar charts that do not start at zero. It runs as a pre-commit hook and in `check_phase.py` from Phase 1. `new_project.py` copies the tool and creates the register. |
 
 ---
 
@@ -1620,6 +1621,8 @@ Rules:
 2. The title states the finding, not the measure: "Defaults doubled after June", not "Default trend".
 3. Show the same relationship with the same chart type throughout a project.
 
+Every kept chart (an image saved to `outputs/` or `reports/`, or a Tableau worksheet) has a row in `docs/charts.md`: file, relationship, chart type, title and, when the chart type is not one listed above, the reason. `tools/check_charts.py` checks the register against the charts on disk, and the chart code for 3D charts and bar charts that do not start at zero. It cannot judge whether the relationship named is the right one for the question; that stays a review by eye.
+
 The nine relationships come from the [Financial Times Visual Vocabulary](https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary) by the FT Visual Journalism Team (poster licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The table is written for this playbook; the poster has more chart types for each relationship.
 
 ## Chart Integrity
@@ -2348,7 +2351,7 @@ Before publication, verify:
 
 # Automated Checks
 
-Checks that a computer can make run on every commit, so a slip is caught before it reaches `main`. `new_project.py` sets them up in every new project: it copies `check_figures.py`, `check_notebooks.py`, `check_publication.py` and `check_phase.py` into the project's `tools/` and writes `.pre-commit-config.yaml`.
+Checks that a computer can make run on every commit, so a slip is caught before it reaches `main`. `new_project.py` sets them up in every new project: it copies `check_figures.py`, `check_notebooks.py`, `check_publication.py`, `check_phase.py` and `check_charts.py` into the project's `tools/` and writes `.pre-commit-config.yaml`.
 
 | Check | Runs | Catches |
 |-------|------|---------|
@@ -2357,9 +2360,10 @@ Checks that a computer can make run on every commit, so a slip is caught before 
 | Merge markers | Every commit | Unresolved `<<<<<<<` conflicts |
 | `check_notebooks.py` | Commits that change a notebook | Empty cells, cells never run or run out of order, saved errors, absolute local paths |
 | `check_figures.py` | Commits that change `README.md` or `docs/` | Figures in the write-up that no output holds (Figures in Text) |
+| `check_charts.py` | Commits that change a notebook, a `.py` file, `docs/charts.md` or a chart in `outputs/`, `reports/` or `tableau/` | A kept chart missing from `docs/charts.md`, a relationship that is not one of the nine, a chart type not listed for its relationship without a reason, 3D charts, bar charts that do not start at zero. Warns on pie charts and titles that name a measure instead of a finding (Chart Selection) |
 | `check_publication.py` | By hand, at the end of Phase 5, before the repository goes public | Template comments and placeholders, absolute local paths, private notes (Public and Private Content) |
 | `check_notebooks.py --execute` | By hand, at the end of each phase | A notebook that fails when run top to bottom from a fresh kernel |
-| `check_phase.py N` | By hand, at the end of phase N, before its pull request | Runs the checks due at that phase in one go: pre-commit hooks on every file, then (Phases 1–5) notebooks from a fresh kernel, then (Phase 5) figures in text and the publication check. Also lists unticked Exit Checklist boxes |
+| `check_phase.py N` | By hand, at the end of phase N, before its pull request | Runs the checks due at that phase in one go: pre-commit hooks on every file, then (Phases 1–5) notebooks from a fresh kernel and the chart check, then (Phase 5) figures in text and the publication check. Also lists unticked Exit Checklist boxes |
 
 Rules:
 

@@ -2,7 +2,7 @@
 """
 new_project.py
 
-Creates a new analytics project that follows the Data Analysis Playbook (v3.6.7).
+Creates a new analytics project that follows the Data Analysis Playbook (v3.6.8).
 
 The tool lives in the analytics-playbook repository and reads the templates from
 that repository's templates/ folder, so the playbook, the templates and the tool
@@ -48,7 +48,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PLAYBOOK_VERSION = "3.6.7"
+PLAYBOOK_VERSION = "3.6.8"
 DEFAULT_AUTHOR = "Taofeek Salami"
 FIRST_BRANCH = "phase-0-scoping"
 COMMIT_MESSAGE = "docs: initialise project scaffold from Playbook v" + PLAYBOOK_VERSION
@@ -92,7 +92,8 @@ Snapshot:      data/raw/WAREHOUSE_SNAPSHOT.csv, written by the loading notebook 
 # Check tools copied from this repository's tools/ into each project's tools/. The
 # pre-commit hooks call them there. A project keeps the version it was created with;
 # to update one, copy the newer file across in its own pull request.
-PROJECT_TOOLS = ["check_figures.py", "check_notebooks.py", "check_publication.py", "check_phase.py"]
+PROJECT_TOOLS = ["check_figures.py", "check_notebooks.py", "check_publication.py", "check_phase.py",
+                 "check_charts.py"]
 
 # Private learning notes (Playbook Part V → Public and Private Content) live in the private
 # analyst-knowledge-base repository (formerly financial-model-foundation), one file per project, made from its _template.md.
@@ -135,6 +136,7 @@ DOCUMENTS = [
     (["executive_summary_template.md"], "docs/executive_summary.md"),
     (["presentation_notes_template.md"], "docs/presentation_notes.md"),
     (["published_surfaces_template.md"], "docs/published_surfaces.md"),
+    (["charts_template.md"], "docs/charts.md"),
     (["phase_00_setup_template.md"], "docs/phase_00_setup.md"),
     (["phase_01_data_preparation_template.md"], "docs/phase_01_data_preparation.md"),
     (["phase_02_business_analysis_template.md"], "docs/phase_02_business_analysis.md"),
