@@ -25,6 +25,7 @@
 | executive_summary.md | Executive summary | ☐ Not Started | |
 | presentation_notes.md | Presentation planning | ☐ Not Started | |
 | published_surfaces.md | Every place the findings appear outside the repository | ☐ Not Started | |
+| charts.md | Chart register: every kept chart, its relationship and chart type | ☐ Not Started | |
 
 ---
 
