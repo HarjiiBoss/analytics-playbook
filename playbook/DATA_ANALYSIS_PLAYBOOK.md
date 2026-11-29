@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.6.6  
+**Current Version:** 3.6.7  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** November 2026
 
@@ -93,7 +93,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.6.3 | October 2026 | Added `tools/check_phase.py`, one command that runs every check due at the end of a phase, and a line for it in each phase exit checklist and the pull request template. Added `guide/QUICKSTART.md` (with a Word copy): setting up, starting a project, and which check to run when and from which folder. `check_publication.py` no longer reads the check tools themselves. |
 | 3.6.4 | October 2026 | Added provenance for data that stays in a warehouse (Phase 1 → Data Provenance): `new_project.py --source bigquery` adds the BigQuery packages, the BigQuery settings in `.env.example`, a `SOURCE.txt` to fill in, and a Warehouse Snapshot Check in the loading notebook in place of the checksum check. The project `.gitignore` ignores `.virtual_documents/` and `Untitled*.ipynb`. From Project 10 planning. |
 | 3.6.5 | November 2026 | The private study repository was renamed `analyst-knowledge-base` (formerly `financial-model-foundation`) and reordered; learning notes are now in `08-learning-notes/`. `new_project.py`, `check_publication.py`, the README and the Quick Start (and its Word copy) use the new path. |
-| **3.6.6** | November 2026 | `new_project.py` fills source-specific text into the templates: a `--source bigquery` project's SQL stubs show a fully qualified table instead of MySQL's `USE`, and its PROJECT_INFO Available Data comment names `SOURCE.txt` and `WAREHOUSE_SNAPSHOT.csv` instead of `SHA256SUMS.txt`. Power BI removed from the tool-agnostic list in the introduction. |
+| 3.6.6 | November 2026 | `new_project.py` fills source-specific text into the templates: a `--source bigquery` project's SQL stubs show a fully qualified table instead of MySQL's `USE`, and its PROJECT_INFO Available Data comment names `SOURCE.txt` and `WAREHOUSE_SNAPSHOT.csv` instead of `SHA256SUMS.txt`. Power BI removed from the tool-agnostic list in the introduction. |
+| **3.6.7** | November 2026 | Added Chart Selection (Part IV, before Chart Integrity): name the relationship a chart shows, then choose the chart, using the nine relationships of the Financial Times Visual Vocabulary with an example from each track. Added a chart-type check to the Phase 5 Final Quality Review and the dashboard checklist. |
 
 ---
 
@@ -662,6 +663,8 @@ Explore:
 
 The objective is to generate hypotheses—not conclusions.
 
+Choose each plot with Chart Selection (Part IV). In EDA the usual relationships are distribution (histograms, box plots), correlation (scatterplots) and change over time (lines).
+
 ---
 
 ## Deliverables
@@ -728,7 +731,7 @@ Examples include:
 ## Deliverables
 
 - Business findings
-- Visualizations
+- Visualizations, each chart type chosen with Chart Selection (Part IV)
 - Supporting SQL
 - Initial recommendations
 
@@ -955,6 +958,7 @@ Before publication, confirm that:
 - Each metric's name matches its definition: a rate is not a share, revenue lost is not revenue at risk, and a margin states which costs it deducts.
 - Every figure not computed from the project's data (a benchmark, an industry rate) has a linked source, or is removed.
 - Every surface in `docs/published_surfaces.md` shows the same figures (see Published Surfaces).
+- Each chart's type matches the relationship it shows (see Chart Selection).
 
 ---
 
@@ -1592,6 +1596,32 @@ Avoid unnecessary visual complexity.
 
 Decorative elements should never compete with analytical information.
 
+## Chart Selection
+
+Name the relationship before choosing the chart. Most charts show one of nine relationships; pick the chart that shows that relationship most directly.
+
+This applies to every chart, in any tool: EDA plots in Python notebooks, charts in Excel workbooks, Tableau dashboards, and charts in reports, READMEs and posts. Exploratory charts follow the table and rule 1; rules 2 and 3 apply once a chart is kept in a phase document, README, dashboard or post.
+
+| Relationship | Question it answers | Use first | Avoid | Example from my tracks |
+|---|---|---|---|---|
+| Deviation | How far above or below a reference (target, average, zero)? | Diverging bar | Two side-by-side bars when the gap is the point | Default rate by segment against the portfolio average |
+| Correlation | Do two measures move together? | Scatterplot; column + line for an amount and a rate | Reading cause into the pattern | Risk score against default rate |
+| Ranking | Which items are highest or lowest? | Bar sorted by value | Unsorted bars; pie charts | Segments ranked by churn rate |
+| Distribution | How are values spread, and where are the outliers? | Histogram; box plot to compare groups | Reporting only the average | Loan amounts; days past due |
+| Change over time | How did it move over time? | Line; columns for a few periods | Stacked area to compare series | Vintage curves; cohort retention |
+| Magnitude | How big compared with the others? | Bar or column from zero | Truncated axes; 3D effects | Disbursements by product |
+| Part-to-whole | What share does each part make? | Stacked or 100% bar; waterfall when parts add and subtract | Pies with more than three slices | Portfolio by arrears bucket |
+| Spatial | Where is it happening? | Choropleth of rates, not totals | A map when location isn't the point | Default rate by state |
+| Flow | How do volumes move between stages or states? | Funnel; waterfall; Sankey for many paths | Sankey for a simple two-step flow | Sign-up funnel; roll rates between arrears buckets |
+
+Rules:
+
+1. One relationship per chart. If a chart needs two, split it.
+2. The title states the finding, not the measure: "Defaults doubled after June", not "Default trend".
+3. Show the same relationship with the same chart type throughout a project.
+
+The nine relationships come from the [Financial Times Visual Vocabulary](https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary) by the FT Visual Journalism Team (poster licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)). The table is written for this playbook; the poster has more chart types for each relationship.
+
 ## Chart Integrity
 
 - Bar charts start at zero. A line chart may start elsewhere, with the axis labelled.
@@ -2075,7 +2105,7 @@ A reader who has not seen the project should be able to follow the code from the
 
 # Dashboard Build Standards
 
-Design standards are in Part IV → Dashboard Standards, Dashboard Design Principles and Chart Integrity. When building:
+Design standards are in Part IV → Dashboard Standards, Dashboard Design Principles, Chart Selection and Chart Integrity. When building:
 
 - Plan the dashboard in `docs/tableau_blueprint.md` before building it.
 - Add navigation where there is more than one dashboard.
@@ -2302,6 +2332,7 @@ Before publication, verify:
 - □ Filters functioning
 - □ Business commentary accurate
 - □ Chart Integrity checks passed (zero baselines, axes, filter scope)
+- □ Chart types match the relationships shown (Chart Selection)
 
 ---
 
