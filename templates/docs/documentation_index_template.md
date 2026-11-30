@@ -16,6 +16,7 @@
 | cleaning_log.md | Data cleaning decisions | ☐ Not Started | |
 | security_notes.md | Security and data handling | ☐ Not Started | |
 | tableau_blueprint.md | Dashboard planning | ☐ Not Started | |
+| house_style.md | Colours, fonts, canvas and tooltips for the dashboard and report charts | ☐ Not Started | |
 | phase_00_setup.md | Phase 0 documentation | ☐ Not Started | |
 | phase_01_data_preparation.md | Phase 1 documentation | ☐ Not Started | |
 | phase_02_business_analysis.md | Phase 2 documentation | ☐ Not Started | |
@@ -65,6 +66,7 @@ Phase 5
     ├── executive_summary.md
     ├── presentation_notes.md
     ├── tableau_blueprint.md
+    ├── house_style.md
     ├── security_notes.md
     └── phase_05_reporting.md
 ```

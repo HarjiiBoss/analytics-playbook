@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.6.9  
+**Current Version:** 3.7.0  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** November 2026
 
@@ -96,7 +96,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.6.6 | November 2026 | `new_project.py` fills source-specific text into the templates: a `--source bigquery` project's SQL stubs show a fully qualified table instead of MySQL's `USE`, and its PROJECT_INFO Available Data comment names `SOURCE.txt` and `WAREHOUSE_SNAPSHOT.csv` instead of `SHA256SUMS.txt`. Power BI removed from the tool-agnostic list in the introduction. |
 | 3.6.7 | November 2026 | Added Chart Selection (Part IV, before Chart Integrity): name the relationship a chart shows, then choose the chart, using the nine relationships of the Financial Times Visual Vocabulary with an example from each track. Added a chart-type check to the Phase 5 Final Quality Review and the dashboard checklist. |
 | 3.6.8 | November 2026 | Added `tools/check_charts.py` and the chart register `docs/charts.md` (Chart Selection): every kept chart is registered with its relationship and chart type, and chart code is checked for 3D charts and bar charts that do not start at zero. It runs as a pre-commit hook and in `check_phase.py` from Phase 1. `new_project.py` copies the tool and creates the register. |
-| **3.6.9** | December 2026 | Template fixes from Project 10. Every phase template has an AI Assistance table (Principle 9) and an exit-checklist item to update the README. `new_project.py --source bigquery` gives Phase 1 a warehouse Provenance table and checklist line. PROJECT_INFO metric blocks ask the ten questions of the Business Metric Design Framework. The Phase 3 Validation Plan records the primary comparison, how other comparisons are handled and the random seed. Phase 4 sections note how to fill them when no predictive model is built. Presentation notes are a stakeholder briefing; interview preparation stays in the private learning notes. |
+| 3.6.9 | December 2026 | Template fixes from Project 10. Every phase template has an AI Assistance table (Principle 9) and an exit-checklist item to update the README. `new_project.py --source bigquery` gives Phase 1 a warehouse Provenance table and checklist line. PROJECT_INFO metric blocks ask the ten questions of the Business Metric Design Framework. The Phase 3 Validation Plan records the primary comparison, how other comparisons are handled and the random seed. Phase 4 sections note how to fill them when no predictive model is built. Presentation notes are a stakeholder briefing; interview preparation stays in the private learning notes. |
+| **3.7.0** | December 2026 | Added the house style (`templates/docs/house_style_template.md`, copied by `new_project.py` to `docs/house_style.md`): navy and gold palette with one gold, typography including tooltips, a 1366 × 768 canvas, KPI cards, panels, chart treatment and tooltip settings, from Projects 8 and 10. The Tableau blueprint records only departures from it. Added `templates/notebooks/report_charts_template.ipynb`: README finding charts are drawn in code from the result tables and the house style colours, saved as `outputs/chart_NN_<name>.png`. The dashboard preview goes in `assets/` and needs no chart-register row (Dashboard Build Standards). |
 
 ---
 
@@ -935,7 +936,7 @@ A technically excellent analysis has little value if stakeholders cannot underst
 
 1. Write the executive summary first. It holds the findings, figures and recommendation in their final wording.
 2. Build the README, dashboard text and presentation from the executive summary, so every deliverable says the same thing.
-3. Plan the dashboard before building it (Part V → Dashboard Build Standards).
+3. Draw the README's finding charts in `notebooks/05_report_charts.ipynb`, and plan the dashboard before building it (Part V → Dashboard Build Standards).
 4. Before making the repository public, scan the full Git history for secrets (not only the current files) and run every notebook from a restarted kernel.
 
 ---
@@ -2112,8 +2113,11 @@ A reader who has not seen the project should be able to follow the code from the
 Design standards are in Part IV → Dashboard Standards, Dashboard Design Principles, Chart Selection and Chart Integrity. When building:
 
 - Plan the dashboard in `docs/tableau_blueprint.md` before building it.
+- Follow the house style in `docs/house_style.md`, which `new_project.py` copies into every project: navy and gold palette, one font family, a fixed 1366 × 768 canvas (1600 × 900 scrolls on a 13-inch laptop), KPI cards, insight and recommendation panels, chart treatment and tooltip settings. A project that needs a different value records it, with the reason, under the house style's Departures.
+- Tooltips: Show tooltips on (Responsive), Include command buttons off, Allow selection by category off. Keep Only and Exclude let a viewer change what the dashboard shows, so its titles would no longer match the marks.
 - Add navigation where there is more than one dashboard.
-- Save the packaged workbook (`.twbx`) in `tableau/` and export a preview image for the README.
+- Save the packaged workbook (`.twbx`) in `tableau/`. Export the whole dashboard as an image to `assets/dashboard_preview.png` and show it in the README as a preview that links to the live dashboard. It is not a kept chart, so it needs no row in `docs/charts.md`.
+- Draw the README's finding charts in code, not as dashboard screenshots: copy `templates/notebooks/report_charts_template.ipynb` to `notebooks/05_report_charts.ipynb`. It reads the result tables in `outputs/` and the colours in `docs/house_style.md`, states each finding in the title with the figure read from the table, stops if a title's finding no longer holds, and saves `outputs/chart_NN_<name>.png`, each with a row in `docs/charts.md`. A chart drawn this way re-runs with the data and is checked by `check_charts.py`; a screenshot is neither.
 
 ---
 

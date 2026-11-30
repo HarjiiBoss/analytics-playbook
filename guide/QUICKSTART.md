@@ -151,6 +151,8 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 ## 7. Finishing a project (Phase 5)
 
 1. Write the executive summary first, then the README, project page and dashboard text from it.
+   - README finding charts: `cp ~/analytics-playbook/templates/notebooks/report_charts_template.ipynb notebooks/05_report_charts.ipynb`, then replace the examples.
+   - Dashboard: follow `docs/house_style.md` (1366 × 768); export the preview to `assets/dashboard_preview.png`.
 2. Fill in `docs/published_surfaces.md`: every place the findings will appear (portfolio card, GitHub profile, resume, LinkedIn).
 3. Run `python3 tools/check_phase.py 5` until every line says PASS.
 4. Merge the Phase 5 pull request.
@@ -176,3 +178,5 @@ git add tools/ && git commit -m "chore: update check tools to playbook v3.6.3"
 The pre-commit hooks also need `.pre-commit-config.yaml`; copy it from `~/analytics-playbook/templates/pre-commit-config.yaml` to `.pre-commit-config.yaml` and run `pre-commit install`.
 
 Projects made before v3.6.8 also need the chart register: copy `~/analytics-playbook/templates/docs/charts_template.md` to `docs/charts.md` and add a row for each kept chart.
+
+Projects made before v3.7.0 that still have a dashboard to build: copy `~/analytics-playbook/templates/docs/house_style_template.md` to `docs/house_style.md`.
