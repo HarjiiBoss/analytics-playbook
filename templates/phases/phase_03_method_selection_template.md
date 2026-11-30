@@ -127,7 +127,13 @@ Document the assumptions introduced by the selected method.
 
 # Validation Plan
 
-Describe how the selected method will be validated before interpretation.
+Describe how the selected method will be validated before interpretation. Fix the first three lines before Phase 4 starts.
+
+**Primary comparison:** the one comparison or model the business question rests on
+
+**Other comparisons:** each one listed, and how they are handled (corrected together, for example Benjamini–Hochberg, or marked exploratory)
+
+**Random seed:** the seed for every random step (sampling, bootstrap, train/test split), or "None: no random step"
 
 | Validation Activity | Purpose |
 |---------------------|---------|
@@ -213,6 +219,16 @@ Explain why this method is appropriate, what business question it answers, and w
 
 ---
 
+# AI Assistance
+
+<!-- Principle 9: record which parts of this phase an AI tool drafted or wrote, and how each was checked against the files or outputs. One row per part; write "None" if no AI tool was used. -->
+
+| Part | What the AI tool did | How it was checked |
+|------|----------------------|--------------------|
+| | | |
+
+---
+
 # Exit Checklist
 
 Proceed only when:
@@ -221,13 +237,15 @@ Proceed only when:
 - [ ] The selected method is the simplest appropriate approach.
 - [ ] Method selection has been justified.
 - [ ] Assumptions have been documented.
-- [ ] A validation strategy has been defined.
+- [ ] A validation strategy has been defined: primary comparison, how the other comparisons are handled, and random seeds.
 - [ ] Expected outputs align with the business decision.
 - [ ] Methods Explained filled in for every method, rule or definition used in this phase
+- [ ] README updated: Progress, Reproducibility steps and Documentation table
+- [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
 - [ ] `python3 tools/check_phase.py 3` passes (includes every notebook run from a fresh kernel)
 
 ---
 
 # Notes
 
-Use this section to document stakeholder discussions, methodological decisions, references to the Financial Model Foundation, or any considerations that may influence the analytical approach in Phase 4.
+Use this section to document stakeholder discussions, methodological decisions, references to analyst-knowledge-base, or any considerations that may influence the analytical approach in Phase 4.

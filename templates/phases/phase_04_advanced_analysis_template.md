@@ -57,7 +57,7 @@ Explain what business question requires advanced analytical methods and why the 
 
 # Feature Engineering
 
-Document any engineered variables created for the analysis.
+Document the variables built for the analysis: model features, or for an inference-only phase the outcome, predictor and grouping variables used in the tests.
 
 | Feature | Purpose | Creation Logic | Notes |
 |---------|----------|----------------|------|
@@ -80,7 +80,7 @@ Document the major analytical steps completed during this phase.
 
 # Model Development
 
-Describe the analytical model or statistical procedure.
+Describe the analytical model or statistical procedure. For an inference-only phase, describe the test model (for example a regression used as a difference in proportions).
 
 Include:
 
@@ -137,7 +137,7 @@ Examples include:
 
 # Performance Metrics
 
-Document model or analytical performance.
+Document model performance. If no predictive model was built, say so in one line and record the measures of the tests instead (for example, comparisons meeting the rules in each run).
 
 | Metric | Value | Interpretation |
 |--------|-------|----------------|
@@ -251,6 +251,16 @@ Identify opportunities for improving or extending the analysis.
 
 ---
 
+# AI Assistance
+
+<!-- Principle 9: record which parts of this phase an AI tool drafted or wrote, and how each was checked against the files or outputs. One row per part; write "None" if no AI tool was used. -->
+
+| Part | What the AI tool did | How it was checked |
+|------|----------------------|--------------------|
+| | | |
+
+---
+
 # Exit Checklist
 
 Proceed only when:
@@ -261,17 +271,19 @@ Proceed only when:
 - [ ] Practical significance stated against the threshold set in advance.
 - [ ] Multiple comparisons handled: primary comparison fixed in advance, others marked exploratory or corrected.
 - [ ] No split or filter on a variable measured after assignment (experiments).
-- [ ] Predictive inputs were known before the outcome; performance measured on held-out data.
+- [ ] Predictive inputs were known before the outcome; performance measured on held-out data (predictive models).
 - [ ] Random seeds set for every random step.
 - [ ] Findings are supported by evidence.
 - [ ] Business implications have been clearly explained.
 - [ ] Assumptions and limitations have been documented.
 - [ ] Recommendations are ready for stakeholder communication.
 - [ ] Methods Explained filled in for every method, rule or definition used in this phase
+- [ ] README updated: Progress, Reproducibility steps and Documentation table
+- [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
 - [ ] `python3 tools/check_phase.py 4` passes (includes every notebook run from a fresh kernel)
 
 ---
 
 # Notes
 
-Use this section to record additional modelling decisions, experimental observations, implementation notes, references to the Financial Model Foundation, or considerations that may influence reporting and future work.
+Use this section to record additional modelling decisions, experimental observations, implementation notes, references to analyst-knowledge-base, or considerations that may influence reporting and future work.

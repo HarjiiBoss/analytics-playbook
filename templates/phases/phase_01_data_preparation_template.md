@@ -36,11 +36,7 @@ Document every dataset used during this phase.
 
 ## Provenance
 
-| File | Licence | Original Publisher | SHA-256 Checksum | Download Date | Row Count |
-|------|---------|--------------------|------------------|---------------|-----------|
-| | | | | | |
-
-<!-- The loading notebook stops if the checksum differs (Playbook Phase 1 → Data Provenance). -->
+{{PROVENANCE_TABLE}}
 
 ---
 
@@ -279,6 +275,16 @@ Identify risks that may influence interpretation or later modelling.
 
 ---
 
+# AI Assistance
+
+<!-- Principle 9: record which parts of this phase an AI tool drafted or wrote, and how each was checked against the files or outputs. One row per part; write "None" if no AI tool was used. -->
+
+| Part | What the AI tool did | How it was checked |
+|------|----------------------|--------------------|
+| | | |
+
+---
+
 # Exit Checklist
 
 Proceed to **Phase 2 — Business Analysis** only when:
@@ -308,7 +314,7 @@ Proceed to **Phase 2 — Business Analysis** only when:
 - [ ] Raw data preserved
 - [ ] Processed dataset created
 - [ ] Raw-to-clean reconciliation recorded, with every difference explained
-- [ ] Checksum recorded and checked by the loading notebook
+{{PROVENANCE_CHECK}}
 
 ---
 
@@ -319,6 +325,8 @@ Proceed to **Phase 2 — Business Analysis** only when:
 - [ ] Assumption Register updated
 - [ ] Phase documentation complete
 - [ ] Methods Explained filled in for every method, rule or definition used in this phase
+- [ ] README updated: Progress, Reproducibility steps and Documentation table
+- [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
 - [ ] `python3 tools/check_phase.py 1` passes (includes every notebook run from a fresh kernel)
 
 ---
