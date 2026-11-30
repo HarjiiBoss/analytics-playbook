@@ -55,6 +55,8 @@ Record every deliverable prepared during this phase.
 | Executive Summary | | |
 | Technical Report | | |
 | Dashboard | | |
+| Dashboard preview | | `assets/dashboard_preview.png` |
+| Report charts | | `notebooks/05_report_charts.ipynb`, `outputs/chart_*.png` |
 | SQL Scripts | | |
 | Python Notebooks | | |
 | Presentation | | |
@@ -122,7 +124,7 @@ Describe the dashboards produced.
 
 # Visualizations Included
 
-Record the primary visualizations used.
+Record the primary visualizations used. README finding charts are drawn by `notebooks/05_report_charts.ipynb` (copied from the playbook's `templates/notebooks/report_charts_template.ipynb`), not taken as dashboard screenshots.
 
 | Visualization | Purpose |
 |--------------|---------|
@@ -156,7 +158,8 @@ Confirm the repository is complete and reproducible.
 - [ ] Python notebooks reproducible
 - [ ] Dashboard exported
 - [ ] Output files saved
-- [ ] Screenshots included (where appropriate)
+- [ ] Dashboard preview saved as `assets/dashboard_preview.png`, labelled as a preview and linked to the live dashboard
+- [ ] README finding charts drawn by `notebooks/05_report_charts.ipynb` and saved as `outputs/chart_*.png`, each with a row in `docs/charts.md`
 - [ ] Requirements file updated, with exact versions pinned
 - [ ] Every notebook run from a restarted kernel
 - [ ] No debug cells or absolute local paths
@@ -177,6 +180,7 @@ Complete before publishing or sharing the project.
 - [ ] Limitations documented
 - [ ] Visualizations verified
 - [ ] Dashboard reviewed, including Chart Integrity (zero baselines, axes, filter scope, no typed figures)
+- [ ] Dashboard and report charts follow `docs/house_style.md` (1366 × 768 canvas, palette, tooltip settings), or the departure is recorded there
 - [ ] `tools/check_figures.py` passes on README, project page and executive summary
 - [ ] Each metric's name matches its definition
 - [ ] Every external figure has a linked source

@@ -59,18 +59,22 @@ Describe the primary decision this dashboard is intended to support.
 
 # Dashboard Layout
 
-Describe or sketch the intended dashboard layout.
+Fixed size, 1366 × 768 px (`docs/house_style.md` → Dashboard Canvas and Layout). Sketch the layout below.
 
 ```text
-+--------------------------------------+
-| KPI Cards                            |
-+--------------------------------------+
-| Main Chart                           |
-+-------------------+------------------+
-| Supporting Chart  | Supporting Chart |
-+-------------------+------------------+
-| Detail Table                         |
-+--------------------------------------+
++----------------------------------------------------------+
+| Title                                          [Filters] |
+| Subtitle: data source and period                         |
++--------------+--------------+--------------+-------------+
+| KPI card     | KPI card     | KPI card     | KPI card    |
++--------------+--------------+--------------+-------------+
+| Main chart                  | Supporting chart           |
++-----------------------------+--------------+-------------+
+| Table or third chart        | Insight      | Recommend-  |
+|                             | panel        | ation panel |
++-----------------------------+--------------+-------------+
+|           Footer: source, data notes, project and author |
++----------------------------------------------------------+
 ```
 
 ---
@@ -80,28 +84,32 @@ Describe or sketch the intended dashboard layout.
 - Filters
 - Highlight actions
 - Drill-down
-- Tooltips
+- Tooltips: what each sheet's tooltip shows
 - Navigation buttons
+
+Tooltip settings on every sheet (`docs/house_style.md` → Tooltips): Show tooltips on, Responsive; Include command buttons off; Allow selection by category off. Keep Only and Exclude would let a viewer change what the dashboard shows, so the titles would no longer match the marks.
 
 ---
 
 # Design Notes
 
+The house style in `docs/house_style.md` sets the palette, typography (tooltips included), canvas, KPI cards, panels and chart treatment. Record here only what this dashboard adds or changes, and the reason; add a departure to the house style's Departures section too.
+
 ## Colour Palette
 
-Describe the colours to be used and their purpose.
+Which palette colour each element uses (for example, which mark is gold and why).
 
 ---
 
 ## Typography
 
-Describe font choices and hierarchy.
+House style. Record any change and its reason.
 
 ---
 
 ## Accessibility
 
-Document accessibility considerations such as colour contrast, font size, and colour-blind-friendly design.
+House style contrast ratios apply. Record how the gold mark is labelled in text, and any pair this dashboard adds.
 
 ---
 

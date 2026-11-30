@@ -230,10 +230,13 @@ analytics-playbook/
     │   ├── cleaning_log_template.md
     │   ├── security_notes_template.md
     │   ├── tableau_blueprint_template.md
-    │   └── published_surfaces_template.md
+    │   ├── house_style_template.md
+    │   ├── published_surfaces_template.md
+    │   └── charts_template.md
     │
     ├── notebooks/
-    │   └── notebook_template.ipynb
+    │   ├── notebook_template.ipynb
+    │   └── report_charts_template.ipynb
     │
     ├── phases/
     │   ├── phase_00_setup_template.md

@@ -48,7 +48,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PLAYBOOK_VERSION = "3.6.9"
+PLAYBOOK_VERSION = "3.7.0"
 DEFAULT_AUTHOR = "Taofeek Salami"
 FIRST_BRANCH = "phase-0-scoping"
 COMMIT_MESSAGE = "docs: initialise project scaffold from Playbook v" + PLAYBOOK_VERSION
@@ -133,6 +133,7 @@ DOCUMENTS = [
     (["cleaning_log_template.md"], "docs/cleaning_log.md"),
     (["security_notes_template.md"], "docs/security_notes.md"),
     (["tableau_blueprint_template.md"], "docs/tableau_blueprint.md"),
+    (["house_style_template.md"], "docs/house_style.md"),
     (["executive_summary_template.md"], "docs/executive_summary.md"),
     (["presentation_notes_template.md"], "docs/presentation_notes.md"),
     (["published_surfaces_template.md"], "docs/published_surfaces.md"),
