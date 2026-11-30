@@ -6,6 +6,8 @@
 >
 > Slides should support the presentation—not replace it.
 
+<!-- Written for the people who would act on the findings. Interview preparation is study material and belongs in the private learning notes (Playbook Part V → Public and Private Content). -->
+
 ---
 
 # Presentation Overview
@@ -17,7 +19,7 @@
 | Presenter | {{AUTHOR}} |
 | Date | |
 | Duration | |
-| Presentation Type | Internal / Client / Portfolio / Interview / Executive |
+| Presentation Type | Stakeholder briefing / Client / Executive |
 
 ---
 

@@ -172,7 +172,7 @@ Set before any outcome data was examined.
 |---------|------------------|-------|
 | | | |
 
-<!-- For each metric, add a block answering the six questions below. -->
+<!-- For each metric, add a block answering the ten questions of the Business Metric Design Framework (Playbook Principle 6). Phase 2 checks the unit, denominator and time window. -->
 
 ## [Metric name] ([primary / secondary / guardrail])
 
@@ -181,6 +181,10 @@ Set before any outcome data was examined.
 | What is measured? | |
 | Why does it matter? | |
 | How is it calculated? | |
+| What is one unit? | |
+| What is the denominator? | |
+| Over what time window? | |
+| In what units or currency? | |
 | What assumptions exist? | |
 | What are the limitations? | |
 | How will decisions change? | |

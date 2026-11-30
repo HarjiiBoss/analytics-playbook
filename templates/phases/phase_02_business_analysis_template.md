@@ -228,6 +228,16 @@ Examples include:
 
 ---
 
+# AI Assistance
+
+<!-- Principle 9: record which parts of this phase an AI tool drafted or wrote, and how each was checked against the files or outputs. One row per part; write "None" if no AI tool was used. -->
+
+| Part | What the AI tool did | How it was checked |
+|------|----------------------|--------------------|
+| | | |
+
+---
+
 # Exit Checklist
 
 Proceed only when:
@@ -241,6 +251,8 @@ Proceed only when:
 - [ ] Remaining unanswered questions have been identified.
 - [ ] Any need for advanced analytical methods has been clearly justified.
 - [ ] Methods Explained filled in for every method, rule or definition used in this phase
+- [ ] README updated: Progress, Reproducibility steps and Documentation table
+- [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
 - [ ] `python3 tools/check_phase.py 2` passes (includes every notebook run from a fresh kernel)
 
 ---

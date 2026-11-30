@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.6.8  
+**Current Version:** 3.6.9  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** November 2026
 
@@ -95,7 +95,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.6.5 | November 2026 | The private study repository was renamed `analyst-knowledge-base` (formerly `financial-model-foundation`) and reordered; learning notes are now in `08-learning-notes/`. `new_project.py`, `check_publication.py`, the README and the Quick Start (and its Word copy) use the new path. |
 | 3.6.6 | November 2026 | `new_project.py` fills source-specific text into the templates: a `--source bigquery` project's SQL stubs show a fully qualified table instead of MySQL's `USE`, and its PROJECT_INFO Available Data comment names `SOURCE.txt` and `WAREHOUSE_SNAPSHOT.csv` instead of `SHA256SUMS.txt`. Power BI removed from the tool-agnostic list in the introduction. |
 | 3.6.7 | November 2026 | Added Chart Selection (Part IV, before Chart Integrity): name the relationship a chart shows, then choose the chart, using the nine relationships of the Financial Times Visual Vocabulary with an example from each track. Added a chart-type check to the Phase 5 Final Quality Review and the dashboard checklist. |
-| **3.6.8** | November 2026 | Added `tools/check_charts.py` and the chart register `docs/charts.md` (Chart Selection): every kept chart is registered with its relationship and chart type, and chart code is checked for 3D charts and bar charts that do not start at zero. It runs as a pre-commit hook and in `check_phase.py` from Phase 1. `new_project.py` copies the tool and creates the register. |
+| 3.6.8 | November 2026 | Added `tools/check_charts.py` and the chart register `docs/charts.md` (Chart Selection): every kept chart is registered with its relationship and chart type, and chart code is checked for 3D charts and bar charts that do not start at zero. It runs as a pre-commit hook and in `check_phase.py` from Phase 1. `new_project.py` copies the tool and creates the register. |
+| **3.6.9** | December 2026 | Template fixes from Project 10. Every phase template has an AI Assistance table (Principle 9) and an exit-checklist item to update the README. `new_project.py --source bigquery` gives Phase 1 a warehouse Provenance table and checklist line. PROJECT_INFO metric blocks ask the ten questions of the Business Metric Design Framework. The Phase 3 Validation Plan records the primary comparison, how other comparisons are handled and the random seed. Phase 4 sections note how to fill them when no predictive model is built. Presentation notes are a stakeholder briefing; interview preparation stays in the private learning notes. |
 
 ---
 

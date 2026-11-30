@@ -244,6 +244,16 @@ Select the final project status.
 
 ---
 
+# AI Assistance
+
+<!-- Principle 9: record which parts of this phase an AI tool drafted or wrote, and how each was checked against the files or outputs. One row per part; write "None" if no AI tool was used. -->
+
+| Part | What the AI tool did | How it was checked |
+|------|----------------------|--------------------|
+| | | |
+
+---
+
 # Exit Checklist
 
 The project is complete only when:
@@ -256,6 +266,8 @@ The project is complete only when:
 - [ ] The repository is reproducible.
 - [ ] The project is ready for publication or stakeholder delivery.
 - [ ] Methods Explained filled in for every method, rule or definition used in this phase
+- [ ] README updated: Progress, Reproducibility steps and Documentation table
+- [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
 - [ ] `python3 tools/check_phase.py 5` passes (adds figures in text and the publication check)
 
 ---

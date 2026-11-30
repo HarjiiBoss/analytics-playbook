@@ -72,6 +72,16 @@ This document records what was done and decided during Phase 0. The scoping deci
 
 ---
 
+# AI Assistance
+
+<!-- Principle 9: record which parts of this phase an AI tool drafted or wrote, and how each was checked against the files or outputs. One row per part; write "None" if no AI tool was used. -->
+
+| Part | What the AI tool did | How it was checked |
+|------|----------------------|--------------------|
+| | | |
+
+---
+
 # Exit Checklist
 
 ## Business
@@ -100,11 +110,12 @@ This document records what was done and decided during Phase 0. The scoping deci
 ## Documentation
 
 - [ ] PROJECT_INFO.md completed
-- [ ] README initialised
+- [ ] README initialised: Progress, Reproducibility steps and Documentation table
 - [ ] Phase documentation updated
 - [ ] Assumption register started
 - [ ] Security notes started
 - [ ] Methods Explained filled in for every method, rule or definition used in this phase
+- [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
 - [ ] `python3 tools/check_phase.py 0` passes
 
 ---

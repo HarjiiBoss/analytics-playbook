@@ -48,7 +48,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PLAYBOOK_VERSION = "3.6.8"
+PLAYBOOK_VERSION = "3.6.9"
 DEFAULT_AUTHOR = "Taofeek Salami"
 FIRST_BRANCH = "phase-0-scoping"
 COMMIT_MESSAGE = "docs: initialise project scaffold from Playbook v" + PLAYBOOK_VERSION
@@ -368,12 +368,25 @@ SOURCE_TEXT = {
     "files": {
         "SQL_ENVIRONMENT_EXAMPLE": "-- USE database_name;",
         "PROVENANCE_FILES": "data/raw/SOURCE.txt and data/raw/SHA256SUMS.txt",
+        # Phase 1 Provenance table and its exit-checklist line (Playbook Phase 1 → Data Provenance)
+        "PROVENANCE_TABLE": ("| File | Licence | Original Publisher | SHA-256 Checksum | Download Date | Row Count |\n"
+                             "|------|---------|--------------------|------------------|---------------|-----------|\n"
+                             "| | | | | | |\n\n"
+                             "<!-- The loading notebook stops if the checksum differs (Playbook Phase 1 → Data Provenance). -->"),
+        "PROVENANCE_CHECK": "- [ ] Checksum recorded and checked by the loading notebook",
     },
     "bigquery": {
         # BigQuery has no USE statement; every table is named in full.
         "SQL_ENVIRONMENT_EXAMPLE": ("-- BigQuery has no USE statement: name every table in full, e.g.\n"
                                     "-- FROM `bigquery-public-data.dataset_name.table_name`"),
         "PROVENANCE_FILES": "data/raw/SOURCE.txt and data/raw/WAREHOUSE_SNAPSHOT.csv",
+        # No file to checksum: the source tables are recorded as a snapshot instead.
+        "PROVENANCE_TABLE": ("| Source tables | Licence | Publisher | Snapshot file | Accessed | Tables and rows |\n"
+                             "|---------------|---------|-----------|---------------|----------|-----------------|\n"
+                             "| | | | `data/raw/WAREHOUSE_SNAPSHOT.csv` | | |\n\n"
+                             "<!-- The loading notebook stops if a source table is added, removed or changes row count "
+                             "compared with the snapshot (Playbook Phase 1 → Data Provenance). -->"),
+        "PROVENANCE_CHECK": "- [ ] Warehouse snapshot recorded and checked by the loading notebook",
     },
 }
 
@@ -393,8 +406,9 @@ def build_values(details):
 
 def build_files(index, values, extra_packages, warnings, source="files"):
     """Return {output path: file text}. Nothing is written here."""
-    # Template text that differs by data source (the SQL environment example and the
-    # provenance files named in PROJECT_INFO), filled into {{...}} placeholders.
+    # Template text that differs by data source (the SQL environment example, the
+    # provenance files named in PROJECT_INFO, and the Phase 1 Provenance table and
+    # checklist line), filled into {{...}} placeholders.
     values = dict(values)
     values.update(SOURCE_TEXT[source])
     if source == "bigquery":
