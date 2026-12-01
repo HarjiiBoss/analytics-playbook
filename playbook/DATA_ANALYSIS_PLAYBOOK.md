@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.7.1  
+**Current Version:** 3.8.0  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** November 2026
 
@@ -98,7 +98,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.6.8 | November 2026 | Added `tools/check_charts.py` and the chart register `docs/charts.md` (Chart Selection): every kept chart is registered with its relationship and chart type, and chart code is checked for 3D charts and bar charts that do not start at zero. It runs as a pre-commit hook and in `check_phase.py` from Phase 1. `new_project.py` copies the tool and creates the register. |
 | 3.6.9 | December 2026 | Template fixes from Project 10. Every phase template has an AI Assistance table (Principle 9) and an exit-checklist item to update the README. `new_project.py --source bigquery` gives Phase 1 a warehouse Provenance table and checklist line. PROJECT_INFO metric blocks ask the ten questions of the Business Metric Design Framework. The Phase 3 Validation Plan records the primary comparison, how other comparisons are handled and the random seed. Phase 4 sections note how to fill them when no predictive model is built. Presentation notes are a stakeholder briefing; interview preparation stays in the private learning notes. |
 | 3.7.0 | December 2026 | Added the house style (`templates/docs/house_style_template.md`, copied by `new_project.py` to `docs/house_style.md`): navy and gold palette with one gold, typography including tooltips, a 1366 × 768 canvas, KPI cards, panels, chart treatment and tooltip settings, from Projects 8 and 10. The Tableau blueprint records only departures from it. Added `templates/notebooks/report_charts_template.ipynb`: README finding charts are drawn in code from the result tables and the house style colours, saved as `outputs/chart_NN_<name>.png`. The dashboard preview goes in `assets/` and needs no chart-register row (Dashboard Build Standards). |
-| **3.7.1** | December 2026 | `check_publication.py` also reports scaffolding from `new_project.py` that was never used or filled in: template text in `.sql` files, `.gitkeep` files (in folders that now hold files, or folders never used), a `.figures-allow` with no figures, and template placeholder values in `.env.example`. Project 10 passed the check with all four still in the repository. |
+| 3.7.1 | December 2026 | `check_publication.py` also reports scaffolding from `new_project.py` that was never used or filled in: template text in `.sql` files, `.gitkeep` files (in folders that now hold files, or folders never used), a `.figures-allow` with no figures, and template placeholder values in `.env.example`. Project 10 passed the check with all four still in the repository. |
+| **3.8.0** | December 2026 | Added the Product Analytics (event data) module from Project 10 (Project-Type Modules): unit and session key, funnel and segment definitions, ordering tolerance, placeholder values, sensitivity funnel, user-clustered standard errors, and recommending where to test rather than a gain. Each module now names its track in analyst-knowledge-base. |
 
 ---
 
@@ -978,6 +979,8 @@ The workflow above applies to every project. A module adds the checks that one t
 
 ## Experiment (A/B test), from Project 9
 
+Method detail: analyst-knowledge-base `05-product-analytics/04-experimentation-ab-testing.md` and `07-advanced-experimentation.md`.
+
 **Phase 0**
 - Fix the Decision Rules for Experiments (Phase 0) before the data is downloaded.
 - Name the unit of randomisation (user, session, account) and make the unit of analysis the same.
@@ -1003,6 +1006,8 @@ The workflow above applies to every project. A module adds the checks that one t
 
 ## Credit Risk, from Project 8
 
+Method detail: analyst-knowledge-base `04-credit-risk/`.
+
 **Phase 0**
 - Define default before looking at default rates: the event (for example 90+ days past due, charge-off or repossession), the observation point and the outcome window. Write it into `PROJECT_INFO.md`; every rate in the project uses it.
 - Name the unit (borrower, loan or account) and the population exclusions.
@@ -1027,6 +1032,40 @@ The workflow above applies to every project. A module adds the checks that one t
 
 **Phase 5**
 - State the default definition beside the first default rate in every published surface.
+
+## Product Analytics (event data), from Project 10
+
+Method detail: analyst-knowledge-base `05-product-analytics/06-funnel-activation-analysis.md` and `09-event-data-ga4.md`.
+
+**Phase 0**
+- Name the unit before any count: event, session or user. In a GA4 export a session is a `user_pseudo_id` and `ga_session_id` pair, and one person on two browsers or devices counts as two users.
+- Define the funnel in the charter: the steps in order, what counts as reaching a step (an event in the same session, no earlier than the previous step), and the denominator of each step's rate (sessions reaching the previous step).
+- Define segments only by what is known when the session starts (device, traffic medium, new or returning). Name the traffic-source field and why: the session's own medium and the user's first-acquisition medium answer different questions.
+- Fix the Analysis Rules for Observational Projects (Phase 0) before any funnel figure: the step where segments are compared, the minimum segment size, the correction, the gap worth acting on, and any sensitivity window (peak trading weeks) by date.
+- For data queried in a warehouse, use `new_project.py --source bigquery` (byte cap on every query) and copy only the fields used into a raw layer, so profiling does not rescan the source tables.
+
+**Phase 1**
+- Count events without the session key before building sessions.
+- Measure how far funnel events within a session are logged out of order, and set the ordering tolerance from that evidence.
+- Treat placeholder values (`<Other>`, `(data deleted)`, `(not set)`) as codes: count them, report them descriptively, and keep them out of the corrected comparisons.
+- Count sessions that reach a later step without the step before it (checkout with no cart event). The data rarely shows whether the step was skipped or not recorded, so plan a sensitivity funnel with that step optional.
+- State the time zone of event dates, and assign a session that crosses midnight to the day of its first event.
+- Before reporting revenue, check purchases for missing or repeated transaction IDs and for zero-revenue orders.
+
+**Phase 2**
+- Report each step's conversion with its numerator and denominator. Rank steps by sessions lost, with the drop-off rate beside it: the step with the highest drop-off rate is not always the one that loses the most sessions.
+- Report the sensitivity funnel beside the ordered funnel. If they rank the steps differently, treat the difference as a tracking question.
+- Compare segments at the step the charter names; gaps at other steps are exploratory.
+- For retention, define cohort entry (for example a `first_visit` event in the window) and show how many cohorts each later week rests on.
+
+**Phase 4**
+- Sessions from the same user are not independent. Use standard errors clustered by user (for a difference in proportions, a regression of the 0/1 outcome on the segment flag with cluster-robust errors), and report the naive and clustered errors and their ratio.
+- Correct the whole comparison family together, and count a gap only when it meets both the adjusted significance and the gap worth acting on.
+- Run the sensitivity checks fixed in Phase 0 and report whether each gap that met the rules still does; they do not replace the primary result.
+
+**Phase 5**
+- A segment gap in event data is a group comparison (Principle 4, level 4), not the effect of a change. Recommend where to test and for whom, with any tracking checks to run first, and leave the size of the gain to the A/B test.
+- When the data is a sample or obfuscated (as Google's GA4 demo export is), say beside the first figure that figures describe the sample.
 
 ---
 
