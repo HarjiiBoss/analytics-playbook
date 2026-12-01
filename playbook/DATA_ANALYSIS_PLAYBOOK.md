@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.7.0  
+**Current Version:** 3.7.1  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** November 2026
 
@@ -97,7 +97,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.6.7 | November 2026 | Added Chart Selection (Part IV, before Chart Integrity): name the relationship a chart shows, then choose the chart, using the nine relationships of the Financial Times Visual Vocabulary with an example from each track. Added a chart-type check to the Phase 5 Final Quality Review and the dashboard checklist. |
 | 3.6.8 | November 2026 | Added `tools/check_charts.py` and the chart register `docs/charts.md` (Chart Selection): every kept chart is registered with its relationship and chart type, and chart code is checked for 3D charts and bar charts that do not start at zero. It runs as a pre-commit hook and in `check_phase.py` from Phase 1. `new_project.py` copies the tool and creates the register. |
 | 3.6.9 | December 2026 | Template fixes from Project 10. Every phase template has an AI Assistance table (Principle 9) and an exit-checklist item to update the README. `new_project.py --source bigquery` gives Phase 1 a warehouse Provenance table and checklist line. PROJECT_INFO metric blocks ask the ten questions of the Business Metric Design Framework. The Phase 3 Validation Plan records the primary comparison, how other comparisons are handled and the random seed. Phase 4 sections note how to fill them when no predictive model is built. Presentation notes are a stakeholder briefing; interview preparation stays in the private learning notes. |
-| **3.7.0** | December 2026 | Added the house style (`templates/docs/house_style_template.md`, copied by `new_project.py` to `docs/house_style.md`): navy and gold palette with one gold, typography including tooltips, a 1366 × 768 canvas, KPI cards, panels, chart treatment and tooltip settings, from Projects 8 and 10. The Tableau blueprint records only departures from it. Added `templates/notebooks/report_charts_template.ipynb`: README finding charts are drawn in code from the result tables and the house style colours, saved as `outputs/chart_NN_<name>.png`. The dashboard preview goes in `assets/` and needs no chart-register row (Dashboard Build Standards). |
+| 3.7.0 | December 2026 | Added the house style (`templates/docs/house_style_template.md`, copied by `new_project.py` to `docs/house_style.md`): navy and gold palette with one gold, typography including tooltips, a 1366 × 768 canvas, KPI cards, panels, chart treatment and tooltip settings, from Projects 8 and 10. The Tableau blueprint records only departures from it. Added `templates/notebooks/report_charts_template.ipynb`: README finding charts are drawn in code from the result tables and the house style colours, saved as `outputs/chart_NN_<name>.png`. The dashboard preview goes in `assets/` and needs no chart-register row (Dashboard Build Standards). |
+| **3.7.1** | December 2026 | `check_publication.py` also reports scaffolding from `new_project.py` that was never used or filled in: template text in `.sql` files, `.gitkeep` files (in folders that now hold files, or folders never used), a `.figures-allow` with no figures, and template placeholder values in `.env.example`. Project 10 passed the check with all four still in the repository. |
 
 ---
 
@@ -1798,7 +1799,7 @@ A public repository is read by recruiters, hiring managers and clients, often fo
 | Learning notes and interview preparation | Private analyst-knowledge-base repository, `08-learning-notes/<project>.md` | Study material, not professional output |
 | Raw data, credentials, local paths | Nowhere in the repository | Licensing, security and privacy |
 
-`tools/check_publication.py` checks a project before it goes public: leftover template comments and placeholders, absolute local paths in any tracked text file, and private notes committed by mistake. It runs at the end of Phase 5, not as a commit hook, because comments and placeholders are expected while the work is in progress.
+`tools/check_publication.py` checks a project before it goes public: leftover template comments and placeholders, absolute local paths in any tracked text file, private notes committed by mistake, and scaffolding from `new_project.py` that was never used or filled in (template text in `.sql` files, `.gitkeep` files, a `.figures-allow` with no figures, template placeholder values in `.env.example`). It runs at the end of Phase 5, not as a commit hook, because comments and placeholders are expected while the work is in progress.
 
 Every new template section is given a reader before it is added: if the section is for the author rather than the reader of the findings, it goes in the private repository.
 
@@ -2366,7 +2367,7 @@ Checks that a computer can make run on every commit, so a slip is caught before 
 | `check_notebooks.py` | Commits that change a notebook | Empty cells, cells never run or run out of order, saved errors, absolute local paths |
 | `check_figures.py` | Commits that change `README.md` or `docs/` | Figures in the write-up that no output holds (Figures in Text) |
 | `check_charts.py` | Commits that change a notebook, a `.py` file, `docs/charts.md` or a chart in `outputs/`, `reports/` or `tableau/` | A kept chart missing from `docs/charts.md`, a relationship that is not one of the nine, a chart type not listed for its relationship without a reason, 3D charts, bar charts that do not start at zero. Warns on pie charts and titles that name a measure instead of a finding (Chart Selection) |
-| `check_publication.py` | By hand, at the end of Phase 5, before the repository goes public | Template comments and placeholders, absolute local paths, private notes (Public and Private Content) |
+| `check_publication.py` | By hand, at the end of Phase 5, before the repository goes public | Template comments and placeholders, absolute local paths, private notes, unused scaffolding (Public and Private Content) |
 | `check_notebooks.py --execute` | By hand, at the end of each phase | A notebook that fails when run top to bottom from a fresh kernel |
 | `check_phase.py N` | By hand, at the end of phase N, before its pull request | Runs the checks due at that phase in one go: pre-commit hooks on every file, then (Phases 1–5) notebooks from a fresh kernel and the chart check, then (Phase 5) figures in text and the publication check. Also lists unticked Exit Checklist boxes |
 

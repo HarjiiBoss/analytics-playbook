@@ -122,7 +122,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | Every commit | The pre-commit hooks | Yes, on `git commit` | Large files, private keys, merge markers; notebook problems when a notebook changes; figures not in the outputs when README or `docs/` changes |
 | End of Phase 0 | `python3 tools/check_phase.py 0` | No | Wrong branch, hooks not installed, any hook failing on any file |
 | End of Phases 1–4 | `python3 tools/check_phase.py N` | No | All of the above, plus a notebook that fails when run top to bottom from a fresh kernel, and the chart check |
-| End of Phase 5 | `python3 tools/check_phase.py 5` | No | All of the above, plus figures in the write-up that no output holds, and template text, local paths or private notes left in the repository |
+| End of Phase 5 | `python3 tools/check_phase.py 5` | No | All of the above, plus figures in the write-up that no output holds, and template text, local paths, private notes or unused scaffolding left in the repository |
 | Any time, one notebook | `python3 tools/check_notebooks.py notebooks/<file>.ipynb` | No | Empty cells, cells run out of order, saved errors, local paths |
 | Any time, the write-up | `python3 tools/check_figures.py .` | No | Figures in README, project page and executive summary not found in the outputs |
 | Any time, the charts | `python3 tools/check_charts.py` | No | Kept charts missing from `docs/charts.md`, chart types that do not match their relationship, 3D charts, bar charts that do not start at zero |
@@ -144,6 +144,10 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | `Not in docs/charts.md` | A kept chart has no row in the chart register | Add a row: file, relationship, chart type, title (Playbook → Chart Selection) |
 | `bar chart axis starts at` | A bar chart's value axis does not start at zero | Set the lower limit to 0, re-run the cell, save |
 | `template comment` or `placeholder` | Template text left in a document | Delete it or fill it in |
+| `SQL template text` | A `.sql` stub from `new_project.py` left as it was made | Delete the file if the phase used no SQL; otherwise replace the template lines |
+| `.gitkeep` | A placeholder file in a folder that now has files, or was never used | `git rm` it; for an unused folder, also remove its line from the README folder tree |
+| `no figures listed` | `.figures-allow` holds only its template comments | `git rm .figures-allow` |
+| `template placeholder value` | `.env.example` still has an example value such as `dataset_name` | Write the value the project uses (only for settings that are not secret) |
 | `large files` hook fails | A file over 5 MB was staged, usually data | `git restore --staged <file>`; add its folder to `.gitignore` if needed |
 
 ---

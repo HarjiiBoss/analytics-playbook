@@ -185,7 +185,7 @@ Complete before publishing or sharing the project.
 - [ ] Each metric's name matches its definition
 - [ ] Every external figure has a linked source
 - [ ] `docs/published_surfaces.md` filled in, each surface checked and dated
-- [ ] `python3 tools/check_publication.py` passes: no template comments or placeholders left, no local paths, no private notes in the repository
+- [ ] `python3 tools/check_publication.py` passes: no template comments or placeholders left, no local paths, no private notes, no unused scaffolding in the repository
 - [ ] Executive summary written first; README, dashboard text and presentation built from it
 - [ ] README finalized
 - [ ] Documentation complete

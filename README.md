@@ -108,7 +108,7 @@ python3 tools/check_phase.py N
 | `check_phase.py` | Runs every check due at the end of a phase and lists unticked Exit Checklist boxes |
 | `check_notebooks.py` | Notebook problems: empty cells, cells out of order, saved errors, local paths; with `--execute`, a run from a fresh kernel |
 | `check_figures.py` | Figures in the README and pages that no output holds |
-| `check_publication.py` | Template text, local paths and private notes left before the repository goes public |
+| `check_publication.py` | Template text, local paths, private notes and unused scaffolding left before the repository goes public |
 | `check_charts.py` | Kept charts missing from the chart register `docs/charts.md`, chart types that do not match their relationship (Chart Selection), 3D charts and bar charts that do not start at zero |
 
 The pre-commit hooks run the notebook and figure checks on every commit. Learning notes are private: `new_project.py` starts them in `~/analyst-knowledge-base/08-learning-notes/<project>.md`, outside the project repository.
