@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.9.0  
+**Current Version:** 3.9.1  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** November 2026
 
@@ -100,7 +100,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.7.0 | December 2026 | Added the house style (`templates/docs/house_style_template.md`, copied by `new_project.py` to `docs/house_style.md`): navy and gold palette with one gold, typography including tooltips, a 1366 × 768 canvas, KPI cards, panels, chart treatment and tooltip settings, from Projects 8 and 10. The Tableau blueprint records only departures from it. Added `templates/notebooks/report_charts_template.ipynb`: README finding charts are drawn in code from the result tables and the house style colours, saved as `outputs/chart_NN_<name>.png`. The dashboard preview goes in `assets/` and needs no chart-register row (Dashboard Build Standards). |
 | 3.7.1 | December 2026 | `check_publication.py` also reports scaffolding from `new_project.py` that was never used or filled in: template text in `.sql` files, `.gitkeep` files (in folders that now hold files, or folders never used), a `.figures-allow` with no figures, and template placeholder values in `.env.example`. Project 10 passed the check with all four still in the repository. |
 | 3.8.0 | December 2026 | Added the Product Analytics (event data) module from Project 10 (Project-Type Modules): unit and session key, funnel and segment definitions, ordering tolerance, placeholder values, sensitivity funnel, user-clustered standard errors, and recommending where to test rather than a gain. Each module now names its track in analyst-knowledge-base. |
-| **3.9.0** | December 2026 | Phase 2–5 templates trimmed to one frame (intro, Phase Status, the phase's own sections, Methods Explained, AI Assistance, Exit Checklist, Phase Outcome), modelled on Project 9's phase documents and checked against Project 10's. Removed sections that repeated PROJECT_INFO or the Exit Checklist; kept Initial Recommendations, Lessons Learned and Future Opportunities, which carried findings in Project 10. Limitations is the heading for limits in Phases 2–4. Phase 5's review and publication items are grouped in its Exit Checklist. Phase 1 loses its duplicate deliverables checklist. Existing projects keep their documents. |
+| 3.9.0 | December 2026 | Phase 2–5 templates trimmed to one frame (intro, Phase Status, the phase's own sections, Methods Explained, AI Assistance, Exit Checklist, Phase Outcome), modelled on Project 9's phase documents and checked against Project 10's. Removed sections that repeated PROJECT_INFO or the Exit Checklist; kept Initial Recommendations, Lessons Learned and Future Opportunities, which carried findings in Project 10. Limitations is the heading for limits in Phases 2–4. Phase 5's review and publication items are grouped in its Exit Checklist. Phase 1 loses its duplicate deliverables checklist. Existing projects keep their documents. |
+| **3.9.1** | December 2026 | `docs/published_surfaces.md` gains a Figures quoted column, so a changed figure shows which surfaces to update, and rows for the dashboard and an X post (Published Surfaces). |
 
 ---
 
@@ -1962,7 +1963,7 @@ When a fact changes, update the authoritative document and check the documents t
 
 Findings are repeated outside the repository: the project page, the portfolio site card, the GitHub profile README, the resume, LinkedIn posts and dashboard text. Single source of truth cannot reach these, so they are listed instead.
 
-`docs/published_surfaces.md` lists each place the findings appear, its link, and the date it was last checked. It is kept out of the README, which is written for the reader of the findings. When a figure changes, every surface in the table is updated in the same piece of work, and the dates are refreshed.
+`docs/published_surfaces.md` lists each place the findings appear, its link, the figures it quotes, and the date it was last checked. The figures column shows which surfaces a changed figure affects. It is kept out of the README, which is written for the reader of the findings. When a figure changes, every surface in the table is updated in the same piece of work, and the dates are refreshed.
 
 ---
 
