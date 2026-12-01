@@ -48,7 +48,15 @@ Two folders, two kinds of command:
 
 ## 3. Start a new project
 
-Run from `~/analytics-playbook`.
+Before you run anything, write down the project's scope:
+
+1. The question and the decision it supports.
+2. What the project must cover: the methods from the matching track in `analyst-knowledge-base` (for example `06-crm-analytics/00-README.md`), and the Project-Type Module in the playbook if one exists.
+3. What is out of scope and why, including anything the data cannot support.
+
+The scope fixes which analyses are done; the findings still come from the data. It goes into `PROJECT_INFO.md` in Phase 0, before any outcome data is seen.
+
+Then, from `~/analytics-playbook`:
 
 1. Get the latest templates:
    ```bash
