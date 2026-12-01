@@ -1,133 +1,50 @@
 # Phase 3 — Analytical Method Selection
 
-> This document records the analytical reasoning used to determine whether advanced analytical methods are required after completing **Phase 2 — Business Analysis**.
->
-> The purpose of this phase is **not to build models**, but to ensure that any analytical method selected is appropriate for the business question, supported by the available evidence, and justified according to the principles of the Data Analysis Playbook.
->
-> Always select the **simplest method capable of answering the business question**.
+This document records the methods chosen for Phase 4 and why. The business question, metrics and rules are in [PROJECT_INFO.md](../PROJECT_INFO.md); the descriptive results that raised these questions are in [phase_02_business_analysis.md](phase_02_business_analysis.md).
+
+<!-- Replace the paragraph above with two or three sentences: which questions remain after Phase 2 and what makes a method necessary for them (for example, observations that are not independent). -->
 
 ---
 
-# Phase Overview
+# Phase Status
 
 | Field | Value |
 |--------|-------|
-| Project | {{PROJECT_TITLE}} |
-| Repository | {{PROJECT_SLUG}} |
-| Phase | Phase 3 — Analytical Method Selection |
 | Status | Not Started |
 | Started | |
 | Completed | |
-| Analyst | {{AUTHOR}} |
-| Last Updated | {{LAST_UPDATED}} |
+| Owner | {{AUTHOR}} |
+| Branch | `phase-3-method-selection` |
 
 ---
 
-# Phase Objective
+# Timing of These Choices
 
-Describe why this phase is necessary.
-
-What remaining business question requires further analytical investigation?
+<!-- When the methods were chosen relative to the Phase 2 results, and which rules were already fixed in Phase 0 and are not changed here. Choose the standard method for the type of data, not one selected for the result. -->
 
 ---
 
-# Business Question
+# Selected Methods
 
-{{BUSINESS_QUESTION}}
+<!-- One row per remaining question. Use the simplest method that answers it (Principle 2). Add a block below the table for any method that needs its settings explained. -->
 
----
-
-# Remaining Analytical Questions
-
-List the questions that could not be answered through descriptive or diagnostic analysis.
-
--
-
--
-
--
+| Question | Method | Role |
+|----------|--------|------|
+| | | Primary / secondary / guardrail / exploratory |
 
 ---
 
-# Decision to Proceed
+# Assumptions of the Methods
 
-Why is Phase 4 required?
-
-Describe why descriptive analysis alone is insufficient.
-
----
-
-# Method Selection Framework
-
-Select the business question category.
-
-| Business Question | Selected |
-|-------------------|:--------:|
-| What happened? (Descriptive) | ☐ |
-| Where is the problem? (Diagnostic) | ☐ |
-| Is the difference meaningful? (Statistical Inference) | ☐ |
-| What is likely to happen? (Predictive Modelling) | ☐ |
-| When will it happen? (Forecasting / Survival Analysis) | ☐ |
-| Did the intervention work? (Experimentation / Causal Analysis) | ☐ |
-| What happens under uncertainty? (Scenario Analysis / Monte Carlo Simulation) | ☐ |
-
----
-
-# Selected Analytical Method
-
-| Item | Description |
-|------|-------------|
-| Method | |
-| Reason for Selection | |
-| Expected Output | |
-| Business Decision Supported | |
-
----
-
-# Alternative Methods Considered
-
-Document alternative approaches and explain why they were not selected.
-
-| Method | Reason Not Selected |
-|--------|----------------------|
-| | |
-
----
-
-# Evidence Required
-
-What evidence is required for this method to produce trustworthy results?
-
-Examples may include:
-
-- Sufficient sample size
-- Historical outcome data
-- Independent observations
-- Balanced target variable
-- Time-series continuity
-- Experimental groups
-
--
-
--
-
--
-
----
-
-# Assumptions
-
-Document the assumptions introduced by the selected method.
-
-| Assumption | Reason | Potential Impact |
-|------------|--------|------------------|
+| Assumption | Why it matters | Status |
+|------------|----------------|--------|
 | | | |
 
 ---
 
-# Validation Plan
+# Validation Plan for Phase 4
 
-Describe how the selected method will be validated before interpretation. Fix the first three lines before Phase 4 starts.
+<!-- Fix the first three lines before Phase 4 starts. -->
 
 **Primary comparison:** the one comparison or model the business question rests on
 
@@ -139,71 +56,23 @@ Describe how the selected method will be validated before interpretation. Fix th
 |---------------------|---------|
 | | |
 
-Examples include:
-
-- Hold-out evaluation
-- Cross-validation
-- Assumption testing
-- Residual diagnostics
-- Back-testing
-- Balance checks
-- KPI reconciliation
+<!-- Examples: reconcile the inputs with Phase 2 totals, check a library result by hand, hold-out or out-of-time evaluation, assumption checks, sensitivity checks fixed in advance. -->
 
 ---
 
-# Expected Deliverables
+# Methods Considered and Not Used
 
-Identify the outputs expected from Phase 3.
+<!-- One line each: the method and why it was not used. -->
 
-- Statistical results
-- Predictive model
-- Forecast
-- Risk score
-- Feature importance
-- Model evaluation metrics
-- Business interpretation
-- Recommendations
+- **[Method]:** reason
 
 ---
 
-# Risks & Limitations
+# Limitations
 
-Identify risks associated with the selected analytical approach.
-
-Examples include:
-
-- Small sample size
-- Data leakage
-- Missing predictors
-- Class imbalance
-- Violated statistical assumptions
-- Limited historical data
+<!-- What the chosen methods cannot do with this data (for example, no causal reading without random assignment). -->
 
 -
-
--
-
--
-
----
-
-# Decision Summary
-
-Summarize the rationale for the selected method.
-
-Explain why this method is appropriate, what business question it answers, and why simpler approaches are insufficient.
-
----
-
-# Phase Deliverables
-
-- [ ] Remaining analytical questions identified
-- [ ] Business question classified
-- [ ] Analytical method selected
-- [ ] Method justification documented
-- [ ] Assumptions recorded
-- [ ] Validation plan prepared
-- [ ] Risks and limitations documented
 
 ---
 
@@ -233,12 +102,12 @@ Explain why this method is appropriate, what business question it answers, and w
 
 Proceed only when:
 
-- [ ] The business question clearly requires advanced analysis.
-- [ ] The selected method is the simplest appropriate approach.
-- [ ] Method selection has been justified.
-- [ ] Assumptions have been documented.
-- [ ] A validation strategy has been defined: primary comparison, how the other comparisons are handled, and random seeds.
-- [ ] Expected outputs align with the business decision.
+- [ ] The remaining questions need more than description, and each has a method
+- [ ] Each method is the simplest appropriate approach, with alternatives and reasons recorded
+- [ ] Assumptions of each method stated with their status
+- [ ] Validation plan defined: primary comparison, how the other comparisons are handled, and random seeds
+- [ ] Timing of the choices relative to the Phase 2 results disclosed
+- [ ] Expected outputs align with the business decision
 - [ ] Methods Explained filled in for every method, rule or definition used in this phase
 - [ ] README updated: Progress, Reproducibility steps and Documentation table
 - [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
@@ -246,6 +115,6 @@ Proceed only when:
 
 ---
 
-# Notes
+# Phase Outcome
 
-Use this section to document stakeholder discussions, methodological decisions, references to analyst-knowledge-base, or any considerations that may influence the analytical approach in Phase 4.
+<!-- Two to four sentences: the methods chosen and what Phase 4 will run. -->

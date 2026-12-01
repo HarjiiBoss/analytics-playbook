@@ -1,212 +1,64 @@
 # Phase 5 — Reporting, Communication & Publication
 
-> This document records the preparation of all stakeholder-facing deliverables produced during **Phase 5 — Reporting, Communication & Publication**.
->
-> The objective of this phase is to transform validated analytical work into clear, trustworthy, and decision-ready communication tailored to the intended audience.
->
-> Every conclusion, recommendation, and visualization should accurately reflect the strength of the supporting evidence.
+This document records the deliverables produced in Phase 5 and the checks made before publication. The findings and recommendation are in [executive_summary.md](executive_summary.md); the results are in [phase_04_advanced_analysis.md](phase_04_advanced_analysis.md).
+
+<!-- Replace the paragraph above with two or three sentences: who the deliverables are for and the order they were built in (executive summary first). -->
 
 ---
 
-# Phase Overview
+# Phase Status
 
 | Field | Value |
 |--------|-------|
-| Project | {{PROJECT_TITLE}} |
-| Repository | {{PROJECT_SLUG}} |
-| Phase | Phase 5 — Reporting, Communication & Publication |
 | Status | Not Started |
 | Started | |
 | Completed | |
-| Analyst | {{AUTHOR}} |
-| Last Updated | {{LAST_UPDATED}} |
-
----
-
-# Phase Objective
-
-Describe the purpose of this reporting phase.
-
-Explain how the analytical work will be communicated to stakeholders and what business decisions the deliverables are intended to support.
-
----
-
-# Target Audience
-
-Identify the intended audience for the deliverables.
-
-| Audience | Primary Need |
-|----------|--------------|
-| Executive | |
-| Business Manager | |
-| Technical Analyst | |
-| Operations Team | |
-| Other | |
+| Owner | {{AUTHOR}} |
+| Branch | `phase-5-reporting` |
 
 ---
 
 # Deliverables
 
-Record every deliverable prepared during this phase.
+| Deliverable | Audience | Location |
+|-------------|----------|----------|
+| Executive summary | Decision-makers | [docs/executive_summary.md](executive_summary.md) |
+| README findings and charts | All readers | [README.md](../README.md); charts from `notebooks/05_report_charts.ipynb` |
+| Dashboard | Decision-makers and reviewers | |
+| Dashboard preview | All readers | `assets/dashboard_preview.png` |
+| Dashboard plan | Reviewers | [docs/tableau_blueprint.md](tableau_blueprint.md) |
+| Presentation notes | Presenter | [docs/presentation_notes.md](presentation_notes.md) |
+| Project page | All readers | |
 
-| Deliverable | Status | Location |
-|-------------|--------|----------|
-| README | | |
-| Executive Summary | | |
-| Technical Report | | |
-| Dashboard | | |
-| Dashboard preview | | `assets/dashboard_preview.png` |
-| Report charts | | `notebooks/05_report_charts.ipynb`, `outputs/chart_*.png` |
-| SQL Scripts | | |
-| Python Notebooks | | |
-| Presentation | | |
-| Documentation | | |
+<!-- Delete rows for deliverables the project does not have. State whether any record-level data is published. -->
 
 ---
 
-# Executive Summary
+# Publication Checks
 
-Summarize the project in business language.
+<!-- One row per check made before the repository goes public, with its date and what it found. -->
 
-Include:
-
-- Business problem
-- Key findings
-- Business impact
-- Recommendations
+| Check | Date | Result |
+|-------|------|--------|
+| Assumption register review | | |
+| Secrets scan of the full Git history | | |
+| Clean re-run of every notebook | | |
+| Dashboard figures against the outputs | | |
+| `tools/check_figures.py` and `tools/check_publication.py` | | |
 
 ---
 
-# Key Findings
+# Issues and Resolutions
 
-Summarize the major findings communicated to stakeholders.
-
-| Finding | Supporting Evidence | Business Impact |
-|----------|---------------------|-----------------|
+| Issue | What happened | Resolution |
+|-------|---------------|------------|
 | | | |
-
----
-
-# Recommendations
-
-Document the final recommendations presented to stakeholders.
-
-| Recommendation | Evidence | Expected Business Value |
-|----------------|----------|-------------------------|
-| | | |
-
----
-
-# Business Impact
-
-Describe the expected business value of implementing the recommendations.
-
-Examples include:
-
-- Revenue growth
-- Cost reduction
-- Risk reduction
-- Customer retention
-- Operational efficiency
-- Decision support
-
----
-
-# Dashboard Summary
-
-Describe the dashboards produced.
-
-| Dashboard | Business Question Answered |
-|-----------|----------------------------|
-| | |
-
----
-
-# Visualizations Included
-
-Record the primary visualizations used. README finding charts are drawn by `notebooks/05_report_charts.ipynb` (copied from the playbook's `templates/notebooks/report_charts_template.ipynb`), not taken as dashboard screenshots.
-
-| Visualization | Purpose |
-|--------------|---------|
-| | |
-
----
-
-# Documentation Completed
-
-Confirm completion of project documentation.
-
-- [ ] README
-- [ ] Documentation Index
-- [ ] Project Information
-- [ ] Data Dictionary
-- [ ] Cleaning Log
-- [ ] Assumption Register
-- [ ] Project Glossary
-- [ ] Phase Documentation
-- [ ] Executive Summary
-- [ ] Presentation Notes
-
----
-
-# Repository Review
-
-Confirm the repository is complete and reproducible.
-
-- [ ] Folder structure organised
-- [ ] SQL scripts included
-- [ ] Python notebooks reproducible
-- [ ] Dashboard exported
-- [ ] Output files saved
-- [ ] Dashboard preview saved as `assets/dashboard_preview.png`, labelled as a preview and linked to the live dashboard
-- [ ] README finding charts drawn by `notebooks/05_report_charts.ipynb` and saved as `outputs/chart_*.png`, each with a row in `docs/charts.md`
-- [ ] Requirements file updated, with exact versions pinned
-- [ ] Every notebook run from a restarted kernel
-- [ ] No debug cells or absolute local paths
-- [ ] Raw data access documented (source, licence, checksum); raw files not committed
-- [ ] .gitignore verified
-- [ ] No credentials committed, including in the full Git history
-
----
-
-# Publication Checklist
-
-Complete before publishing or sharing the project.
-
-- [ ] Business questions answered
-- [ ] Findings supported by evidence
-- [ ] Recommendations are actionable
-- [ ] Assumptions documented
-- [ ] Limitations documented
-- [ ] Visualizations verified
-- [ ] Dashboard reviewed, including Chart Integrity (zero baselines, axes, filter scope, no typed figures)
-- [ ] Dashboard and report charts follow `docs/house_style.md` (1366 × 768 canvas, palette, tooltip settings), or the departure is recorded there
-- [ ] `tools/check_figures.py` passes on README, project page and executive summary
-- [ ] Each metric's name matches its definition
-- [ ] Every external figure has a linked source
-- [ ] `docs/published_surfaces.md` filled in, each surface checked and dated
-- [ ] `python3 tools/check_publication.py` passes: no template comments or placeholders left, no local paths, no private notes, no unused scaffolding in the repository
-- [ ] Executive summary written first; README, dashboard text and presentation built from it
-- [ ] README finalized
-- [ ] Documentation complete
-- [ ] Repository reproducible
 
 ---
 
 # Lessons Learned
 
-Reflect on the project.
-
-Consider:
-
-- What worked well?
-- What challenges were encountered?
-- What would be done differently?
-- What should be incorporated into future projects?
-
--
-
--
+<!-- What worked, what to do differently, and what the playbook should change (log playbook gaps in the backlog issue). -->
 
 -
 
@@ -214,25 +66,9 @@ Consider:
 
 # Future Opportunities
 
-Document potential extensions or follow-up analyses.
+<!-- Follow-up analyses or tests the results point to. -->
 
 -
-
--
-
--
-
----
-
-# Project Status
-
-Select the final project status.
-
-- [ ] Completed
-- [ ] Published
-- [ ] Archived
-- [ ] Ongoing
-- [ ] Future Enhancement Planned
 
 ---
 
@@ -262,13 +98,38 @@ Select the final project status.
 
 The project is complete only when:
 
-- [ ] Business objectives have been addressed.
-- [ ] Every conclusion is supported by evidence.
-- [ ] Recommendations are actionable.
-- [ ] Deliverables are complete.
-- [ ] Documentation is up to date.
-- [ ] The repository is reproducible.
-- [ ] The project is ready for publication or stakeholder delivery.
+## Findings
+
+- [ ] Business objectives in PROJECT_INFO.md addressed, and every deliverable in the table complete
+- [ ] Every conclusion is supported by evidence, and recommendations are actionable
+- [ ] Executive summary written first; README, dashboard text and presentation built from it
+- [ ] Assumptions and limitations stated in the summary, dashboard and presentation notes
+- [ ] Each metric's name matches its definition
+- [ ] Every external figure has a linked source
+
+## Charts and Dashboard
+
+- [ ] README finding charts drawn by `notebooks/05_report_charts.ipynb` and saved as `outputs/chart_*.png`, each with a row in `docs/charts.md`
+- [ ] Dashboard reviewed, including Chart Integrity (zero baselines, axes, filter scope, no typed figures)
+- [ ] Dashboard and report charts follow `docs/house_style.md` (1366 × 768 canvas, palette, tooltip settings), or the departure is recorded there
+- [ ] Dashboard preview saved as `assets/dashboard_preview.png`, labelled as a preview and linked to the live dashboard
+
+## Repository
+
+- [ ] Folder structure matches the README tree; SQL scripts, notebooks, outputs and the packaged workbook committed
+- [ ] Every notebook run from a restarted kernel; no debug cells or absolute local paths
+- [ ] Requirements file updated, with exact versions pinned
+- [ ] Raw data access documented (source, licence, checksum or warehouse snapshot); raw files not committed
+- [ ] `.gitignore` verified; no credentials committed, including in the full Git history
+
+## Publication
+
+- [ ] `tools/check_figures.py` passes on README, project page and executive summary
+- [ ] `python3 tools/check_publication.py` passes: no template comments or placeholders left, no local paths, no private notes, no unused scaffolding in the repository
+- [ ] `docs/published_surfaces.md` filled in, each surface checked and dated
+
+## Documentation
+
 - [ ] Methods Explained filled in for every method, rule or definition used in this phase
 - [ ] README updated: Progress, Reproducibility steps and Documentation table
 - [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
@@ -276,6 +137,6 @@ The project is complete only when:
 
 ---
 
-# Notes
+# Phase Outcome
 
-Use this section to record publication details, stakeholder feedback, repository links, portfolio updates, or any final observations made after project completion.
+<!-- Two to four sentences: what was published, what the checks found, and the project's status (complete, published, ongoing). -->

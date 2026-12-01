@@ -1,241 +1,74 @@
 # Phase 4 — Advanced Analytics & Modelling
 
-> This document records all advanced analytical work performed during **Phase 4 — Advanced Analytics & Modelling**.
->
-> This phase should only begin after **Phase 3 — Analytical Method Selection** has demonstrated that descriptive and diagnostic analysis alone cannot adequately answer the business question.
->
-> Every analytical method used should be explicitly justified, validated, and interpreted within the limits of the available evidence.
+This document records the analyses run in Phase 4 and their results. The methods and their justification are in [phase_03_method_selection.md](phase_03_method_selection.md); the rules are in [PROJECT_INFO.md](../PROJECT_INFO.md).
+
+<!-- Replace the paragraph above with two or three sentences: what was run and what decision it informs. -->
 
 ---
 
-# Phase Overview
+# Phase Status
 
 | Field | Value |
 |--------|-------|
-| Project | {{PROJECT_TITLE}} |
-| Repository | {{PROJECT_SLUG}} |
-| Phase | Phase 4 — Advanced Analytics & Modelling |
 | Status | Not Started |
 | Started | |
 | Completed | |
-| Analyst | {{AUTHOR}} |
-| Last Updated | {{LAST_UPDATED}} |
+| Owner | {{AUTHOR}} |
+| Branch | `phase-4-advanced-analysis` |
 
 ---
 
-# Phase Objective
+# Work Done
 
-Describe the objective of this phase.
+<!-- One row per notebook section, in the order run. Say which inputs were reconciled with Phase 2 before testing. -->
 
-Explain what business question requires advanced analytical methods and why the selected approach is appropriate.
-
----
-
-# Business Question
-
-{{BUSINESS_QUESTION}}
-
----
-
-# Selected Analytical Method
-
-| Item | Description |
-|------|-------------|
-| Method | |
-| Business Decision Supported | |
-| Expected Output | |
-
----
-
-# Data Used
-
-| Dataset | Purpose | Notes |
-|----------|---------|-------|
+| Section | Analysis | Method |
+|---------|----------|--------|
 | | | |
 
 ---
 
-# Feature Engineering
+# Decision
 
-Document the variables built for the analysis: model features, or for an inference-only phase the outcome, predictor and grouping variables used in the tests.
-
-| Feature | Purpose | Creation Logic | Notes |
-|---------|----------|----------------|------|
-| | | | |
+<!-- The outcome the rules fixed in Phase 0 give, in one or two sentences, including "collect more evidence" where that is the result. -->
 
 ---
 
-# Analytical Workflow
+# Results
 
-Document the major analytical steps completed during this phase.
+<!-- One subsection per question, primary first. Effect sizes with confidence intervals before p-values; practical significance against the threshold set in advance; corrected and exploratory comparisons kept apart. -->
 
-- Data preparation
-- Feature engineering
-- Model development
-- Statistical analysis
-- Validation
-- Interpretation
+## [Primary question]
 
----
+## Model (predictive models only)
 
-# Model Development
-
-Describe the analytical model or statistical procedure. For an inference-only phase, describe the test model (for example a regression used as a difference in proportions).
-
-Include:
-
-- Inputs
-- Target variable (if applicable)
-- Independent variables
-- Parameter choices
-- Configuration
-- Software or libraries used
+<!-- Delete this subsection if no predictive model was built. Otherwise: features and how each was built, held-out or out-of-time performance (AUC or Gini with recall and precision at the threshold used), and calibration. -->
 
 ---
 
-# Statistical Analysis
+# Robustness and Sensitivity
 
-Record any inferential analyses performed.
+<!-- Every check from the Validation Plan, reported whatever its result. Sensitivity checks do not replace the main result. -->
 
-Examples include:
-
-- Hypothesis testing
-- Confidence intervals
-- ANOVA
-- Chi-square tests
-- Regression analysis
-- Non-parametric tests
-
-| Analysis | Purpose | Result |
-|----------|---------|--------|
-| | | |
-
----
-
-# Model Validation
-
-Describe how the analytical outputs were validated.
-
-| Validation Method | Purpose | Result |
-|-------------------|---------|--------|
-| | | |
-
-Examples include:
-
-- Cross-validation
-- Hold-out testing
-- Residual analysis
-- Assumption testing
-- Back-testing
-- Confusion matrix
-- ROC-AUC
-- Precision / Recall
-- Calibration
-- Manual verification
-
----
-
-# Performance Metrics
-
-Document model performance. If no predictive model was built, say so in one line and record the measures of the tests instead (for example, comparisons meeting the rules in each run).
-
-| Metric | Value | Interpretation |
-|--------|-------|----------------|
-| | | |
-
----
-
-# Key Findings
-
-Summarize the major analytical findings supported by the evidence.
-
-| Finding | Supporting Evidence | Business Interpretation |
-|----------|---------------------|-------------------------|
-| | | |
-
----
-
-# Business Interpretation
-
-Translate technical results into business language.
-
-Explain:
-
-- What the results mean.
-- Why they matter.
-- Which decisions become easier because of the analysis.
-
----
-
-# Recommendations
-
-Provide evidence-based recommendations supported by the analysis.
-
-For each recommendation, explain:
-
-- What should be done.
-- Why.
-- Supporting evidence.
-- Expected business impact.
-
-| Recommendation | Evidence | Expected Impact |
-|----------------|----------|-----------------|
-| | | |
-
----
-
-# Assumptions
-
-Record assumptions introduced during modelling or statistical analysis.
-
-| Assumption | Reason | Potential Impact |
-|------------|--------|------------------|
+| Analysis | Result | Same decision? |
+|----------|--------|----------------|
 | | | |
 
 ---
 
 # Limitations
 
-Document limitations affecting interpretation.
+## Validity
 
-Examples include:
-
-- Sample size
-- Data quality
-- Missing predictors
-- Model assumptions
-- Generalisability
-- Historical data limitations
+<!-- Assumptions the results depend on that the data cannot confirm, each with its register ID. -->
 
 -
 
--
+## What the Results Do Not Show
+
+<!-- What a reader might take from the results that they do not support: causes, effects of a change, outcomes outside the data. -->
 
 -
-
----
-
-# Future Work
-
-Identify opportunities for improving or extending the analysis.
-
--
-
--
-
--
-
----
-
-# Phase Deliverables
-
-- [ ] Feature engineering documented
-- [ ] Advanced analysis completed
-- [ ] Validation completed
-- [ ] Performance metrics recorded
-- [ ] Findings documented
-- [ ] Recommendations prepared
-- [ ] Limitations documented
 
 ---
 
@@ -265,18 +98,17 @@ Identify opportunities for improving or extending the analysis.
 
 Proceed only when:
 
-- [ ] The selected analytical method has been completed.
-- [ ] Results have been validated.
-- [ ] Effect sizes reported with confidence intervals, not p-values alone.
-- [ ] Practical significance stated against the threshold set in advance.
-- [ ] Multiple comparisons handled: primary comparison fixed in advance, others marked exploratory or corrected.
-- [ ] No split or filter on a variable measured after assignment (experiments).
-- [ ] Predictive inputs were known before the outcome; performance measured on held-out data (predictive models).
-- [ ] Random seeds set for every random step.
-- [ ] Findings are supported by evidence.
-- [ ] Business implications have been clearly explained.
-- [ ] Assumptions and limitations have been documented.
-- [ ] Recommendations are ready for stakeholder communication.
+- [ ] Methods run as selected in Phase 3, with inputs reconciled to Phase 2
+- [ ] Library results checked by a manual calculation or a second method
+- [ ] Effect sizes reported with confidence intervals, not p-values alone
+- [ ] Practical significance stated against the threshold set in advance
+- [ ] Multiple comparisons handled: primary comparison fixed in advance, others marked exploratory or corrected
+- [ ] No split or filter on a variable measured after assignment (experiments)
+- [ ] Predictive inputs were known before the outcome; performance measured on held-out data (predictive models)
+- [ ] Random seeds set for every random step
+- [ ] Robustness and sensitivity checks reported whatever their result
+- [ ] Assumption register updated; validity limits and what the results do not show documented
+- [ ] Findings supported by evidence, with business implications explained and ready for stakeholder communication
 - [ ] Methods Explained filled in for every method, rule or definition used in this phase
 - [ ] README updated: Progress, Reproducibility steps and Documentation table
 - [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
@@ -284,6 +116,6 @@ Proceed only when:
 
 ---
 
-# Notes
+# Phase Outcome
 
-Use this section to record additional modelling decisions, experimental observations, implementation notes, references to analyst-knowledge-base, or considerations that may influence reporting and future work.
+<!-- Two to four sentences: the decision, how firmly the checks support it, and what Phase 5 reports. -->
