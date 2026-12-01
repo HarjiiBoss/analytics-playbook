@@ -21,7 +21,7 @@ It is to understand the evidence available for later analysis.
 | Status | Not Started |
 | Started | |
 | Completed | |
-| Owner | |
+| Owner | {{AUTHOR}} |
 | Last Updated | {{LAST_UPDATED}} |
 
 ---
@@ -248,18 +248,6 @@ Identify risks that may influence interpretation or later modelling.
 - Cleaning Log
 - Assumption Register
 - Project Glossary
-
----
-
-# Phase Deliverables
-
-- [ ] Clean dataset
-- [ ] Data Dictionary updated
-- [ ] Cleaning Log updated
-- [ ] Assumption Register updated
-- [ ] EDA completed
-- [ ] Initial observations documented
-- [ ] Initial hypotheses documented
 
 ---
 
