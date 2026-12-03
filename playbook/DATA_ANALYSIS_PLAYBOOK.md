@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.10.0  
+**Current Version:** 3.10.1  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** November 2026
 
@@ -103,7 +103,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.9.0 | December 2026 | Phase 2–5 templates trimmed to one frame (intro, Phase Status, the phase's own sections, Methods Explained, AI Assistance, Exit Checklist, Phase Outcome), modelled on Project 9's phase documents and checked against Project 10's. Removed sections that repeated PROJECT_INFO or the Exit Checklist; kept Initial Recommendations, Lessons Learned and Future Opportunities, which carried findings in Project 10. Limitations is the heading for limits in Phases 2–4. Phase 5's review and publication items are grouped in its Exit Checklist. Phase 1 loses its duplicate deliverables checklist. Existing projects keep their documents. |
 | 3.9.1 | December 2026 | `docs/published_surfaces.md` gains a Figures quoted column, so a changed figure shows which surfaces to update, and rows for the dashboard and an X post (Published Surfaces). |
 | 3.9.2 | December 2026 | Quick Start (and its Word copy): starting a project begins by writing the scope (question and decision, what the project must cover from the knowledge-base track and any Project-Type Module, what is out of scope), before `new_project.py` runs. |
-| **3.10.0** | December 2026 | `tools/check_figures.py` lists causal and predictive wording in the README, project page and executive summary ("causes", "drives", "led to", "because of", "predicts" and similar) for review against Principle 4, skipping sentences that negate or condition the claim. A warning only: it never changes the exit code. `--no-claims` turns it off. |
+| 3.10.0 | December 2026 | `tools/check_figures.py` lists causal and predictive wording in the README, project page and executive summary ("causes", "drives", "led to", "because of", "predicts" and similar) for review against Principle 4, skipping sentences that negate or condition the claim. A warning only: it never changes the exit code. `--no-claims` turns it off. |
+| **3.10.1** | December 2026 | Quick Start (and its Word copy): the scope written before `new_project.py` is a few lines, not Phase 0. The project is created straight after, and every Phase 0 decision is written into `PROJECT_INFO.md` and the assumption register as it is made and committed as it goes, so the commits date the rules. |
 
 ---
 

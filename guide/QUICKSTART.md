@@ -48,13 +48,13 @@ Two folders, two kinds of command:
 
 ## 3. Start a new project
 
-Before you run anything, write down the project's scope:
+Before you run anything, write a few lines of scope:
 
 1. The question and the decision it supports.
 2. What the project must cover: the methods from the matching track in `analyst-knowledge-base` (for example `06-crm-analytics/00-README.md`), and the Project-Type Module in the playbook if one exists.
 3. What is out of scope and why, including anything the data cannot support.
 
-The scope fixes which analyses are done; the findings still come from the data. It goes into `PROJECT_INFO.md` in Phase 0, before any outcome data is seen.
+The scope fixes which analyses are done; the findings still come from the data. Keep it short: it guides the set-up, it is not Phase 0. Create the project straight after (steps below), then write every Phase 0 decision (definitions, analysis rules, blinding statement) directly into `PROJECT_INFO.md` and the assumption register as it is made, and commit as you go. The dated commits show the rules were written before any outcome data was seen.
 
 Then, from `~/analytics-playbook`:
 
