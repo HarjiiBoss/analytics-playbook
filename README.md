@@ -107,7 +107,7 @@ python3 tools/check_phase.py N
 | `new_project.py` | Builds a project from the templates: folders, documents, notebook and SQL stubs, check tools, pre-commit hooks, the GitHub repository and a `phase-0-scoping` branch |
 | `check_phase.py` | Runs every check due at the end of a phase and lists unticked Exit Checklist boxes |
 | `check_notebooks.py` | Notebook problems: empty cells, cells out of order, saved errors, local paths; with `--execute`, a run from a fresh kernel |
-| `check_figures.py` | Figures in the README and pages that no output holds |
+| `check_figures.py` | Figures in the README and pages that no output holds; causal and predictive wording listed for review |
 | `check_publication.py` | Template text, local paths, private notes and unused scaffolding left before the repository goes public |
 | `check_charts.py` | Kept charts missing from the chart register `docs/charts.md`, chart types that do not match their relationship (Chart Selection), 3D charts and bar charts that do not start at zero |
 
