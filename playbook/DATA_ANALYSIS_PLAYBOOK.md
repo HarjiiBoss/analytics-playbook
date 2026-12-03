@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.9.2  
+**Current Version:** 3.10.0  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** November 2026
 
@@ -102,7 +102,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.8.0 | December 2026 | Added the Product Analytics (event data) module from Project 10 (Project-Type Modules): unit and session key, funnel and segment definitions, ordering tolerance, placeholder values, sensitivity funnel, user-clustered standard errors, and recommending where to test rather than a gain. Each module now names its track in analyst-knowledge-base. |
 | 3.9.0 | December 2026 | Phase 2–5 templates trimmed to one frame (intro, Phase Status, the phase's own sections, Methods Explained, AI Assistance, Exit Checklist, Phase Outcome), modelled on Project 9's phase documents and checked against Project 10's. Removed sections that repeated PROJECT_INFO or the Exit Checklist; kept Initial Recommendations, Lessons Learned and Future Opportunities, which carried findings in Project 10. Limitations is the heading for limits in Phases 2–4. Phase 5's review and publication items are grouped in its Exit Checklist. Phase 1 loses its duplicate deliverables checklist. Existing projects keep their documents. |
 | 3.9.1 | December 2026 | `docs/published_surfaces.md` gains a Figures quoted column, so a changed figure shows which surfaces to update, and rows for the dashboard and an X post (Published Surfaces). |
-| **3.9.2** | December 2026 | Quick Start (and its Word copy): starting a project begins by writing the scope (question and decision, what the project must cover from the knowledge-base track and any Project-Type Module, what is out of scope), before `new_project.py` runs. |
+| 3.9.2 | December 2026 | Quick Start (and its Word copy): starting a project begins by writing the scope (question and decision, what the project must cover from the knowledge-base track and any Project-Type Module, what is out of scope), before `new_project.py` runs. |
+| **3.10.0** | December 2026 | `tools/check_figures.py` lists causal and predictive wording in the README, project page and executive summary ("causes", "drives", "led to", "because of", "predicts" and similar) for review against Principle 4, skipping sentences that negate or condition the claim. A warning only: it never changes the exit code. `--no-claims` turns it off. |
 
 ---
 
@@ -1204,6 +1205,8 @@ This playbook defines six evidence levels.
 | 6 | Causal evidence | caused, resulted in |
 
 Claims should never exceed the highest level supported by the analysis.
+
+`tools/check_figures.py` lists every sentence in the README, project page and executive summary that uses causal or predictive wording ("causes", "drives", "led to", "because of", "predicts" and similar), unless the sentence negates or conditions it. Each one is reviewed against the levels above: keep it if the evidence reaches that level, otherwise rewrite it as an association.
 
 ### Predictive Claims
 
@@ -2407,7 +2410,7 @@ Checks that a computer can make run on every commit, so a slip is caught before 
 | Private keys | Every commit | Keys, including the one inside a cloud service-account JSON file |
 | Merge markers | Every commit | Unresolved `<<<<<<<` conflicts |
 | `check_notebooks.py` | Commits that change a notebook | Empty cells, cells never run or run out of order, saved errors, absolute local paths |
-| `check_figures.py` | Commits that change `README.md` or `docs/` | Figures in the write-up that no output holds (Figures in Text) |
+| `check_figures.py` | Commits that change `README.md` or `docs/` | Figures in the write-up that no output holds (Figures in Text). Also lists causal and predictive wording for review against Principle 4, as a warning that never blocks |
 | `check_charts.py` | Commits that change a notebook, a `.py` file, `docs/charts.md` or a chart in `outputs/`, `reports/` or `tableau/` | A kept chart missing from `docs/charts.md`, a relationship that is not one of the nine, a chart type not listed for its relationship without a reason, 3D charts, bar charts that do not start at zero. Warns on pie charts and titles that name a measure instead of a finding (Chart Selection) |
 | `check_publication.py` | By hand, at the end of Phase 5, before the repository goes public | Template comments and placeholders, absolute local paths, private notes, unused scaffolding (Public and Private Content) |
 | `check_notebooks.py --execute` | By hand, at the end of each phase | A notebook that fails when run top to bottom from a fresh kernel |

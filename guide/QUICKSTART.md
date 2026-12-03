@@ -132,7 +132,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | End of Phases 1–4 | `python3 tools/check_phase.py N` | No | All of the above, plus a notebook that fails when run top to bottom from a fresh kernel, and the chart check |
 | End of Phase 5 | `python3 tools/check_phase.py 5` | No | All of the above, plus figures in the write-up that no output holds, and template text, local paths, private notes or unused scaffolding left in the repository |
 | Any time, one notebook | `python3 tools/check_notebooks.py notebooks/<file>.ipynb` | No | Empty cells, cells run out of order, saved errors, local paths |
-| Any time, the write-up | `python3 tools/check_figures.py .` | No | Figures in README, project page and executive summary not found in the outputs |
+| Any time, the write-up | `python3 tools/check_figures.py .` | No | Figures in README, project page and executive summary not found in the outputs; causal and predictive wording listed for review |
 | Any time, the charts | `python3 tools/check_charts.py` | No | Kept charts missing from `docs/charts.md`, chart types that do not match their relationship, 3D charts, bar charts that do not start at zero |
 
 `check_phase.py` changes nothing; it only reports. Add `--no-execute` when a notebook queries BigQuery or another paid service, and run those notebooks yourself from a restarted kernel instead. `python3 tools/check_phase.py --list` shows what each phase runs.
@@ -149,6 +149,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | `fails when run from a fresh kernel` | The notebook depends on something run earlier or elsewhere | Fix the cell named, then restart and run all |
 | `absolute local path: /Users/...` | A path to your Mac is in the code or its output | Use a path relative to the project (`data/raw/...`), re-run the cell, save |
 | A figure listed by `check_figures.py` | That number is in the text but not in any output | Correct the text from the output; if derived and checked by hand, add it to `.figures-allow` with its calculation |
+| `Wording to review against Principle 4` | A sentence claims a cause or a prediction | Keep it only if the evidence reaches that level (an experiment; held-out data); otherwise rewrite it as an association. It is a warning and does not fail the check |
 | `Not in docs/charts.md` | A kept chart has no row in the chart register | Add a row: file, relationship, chart type, title (Playbook → Chart Selection) |
 | `bar chart axis starts at` | A bar chart's value axis does not start at zero | Set the lower limit to 0, re-run the cell, save |
 | `template comment` or `placeholder` | Template text left in a document | Delete it or fill it in |

@@ -17,6 +17,12 @@ What it does, in order:
      numbers inside string literals, printed numbers that the printing cell typed in a string
      literal, and numbers typed inside text cells of a workbook (a label such as "Churn 26.54%").
   4. Reports each text number that no output value rounds to, with the sentence around it.
+  5. Lists causal and predictive wording in the same text ("caused", "drives", "led to",
+     "because of", "predicts" and similar), each with its sentence, for review against
+     Principle 4 (Match the Strength of the Claim to the Strength of the Evidence). This is a
+     warning only: it never changes the exit code, because the same words are correct where
+     the evidence supports them (an experiment). Sentences that negate or condition the claim
+     ("does not show that ... causes", "if ... is caused by") are skipped: they state a limit.
 
 A number counts as found when an output value rounds to it at the same number of decimals,
 directly or after a common change of unit: x100 for percentages written from fractions,
@@ -34,7 +40,8 @@ Examples:
   python3 tools/check_figures.py ~/Telco_Customer_Churn_Analysis --max-csv-mb 50
 
 Exit code 0 when every number is found or allowed, 1 when any is unmatched, so the
-check can run as a pre-commit hook or in CI.
+check can run as a pre-commit hook or in CI. Claim wording (step 5) is listed but never
+fails the check; --no-claims leaves it out.
 """
 
 import argparse
@@ -252,6 +259,28 @@ def text_numbers(text):
     return found
 
 
+# Wording that claims a cause (Principle 4, level 6) or a prediction (level 5), matched as
+# whole words, case-insensitive. Bare "because" and "predictive" are left out: in write-ups they
+# mostly give a reason for a method choice or name a section, so they would bury real claims.
+CLAIM_WORDS = re.compile(
+    r"\b(caus(?:e|es|ed|ing)|led to|leads? to|drives?|drove|driven by|driving|"
+    r"results in|resulted in|due to|because of|impact(?:s|ed)? (?:on|of)|effect of|"
+    r"predict(?:s|ed|ing|or|ors)?|forecast(?:s|ed)?)\b", re.I)
+# A sentence that negates or conditions the claim ("does not show that tiers cause default",
+# "if the difference is caused by the gate") is stating a limit, which Principle 4 asks for.
+HEDGED = re.compile(r"\b(not|cannot|can't|doesn't|isn't|aren't|if|whether|rather than|without)\b", re.I)
+
+
+def claim_sentences(text):
+    """(words, sentence) for each sentence with causal or predictive wording, skipping hedged ones."""
+    found = []
+    for sentence in re.split(r"(?<=[.!?])\s+", text):
+        words = sorted({m.group(1).lower() for m in CLAIM_WORDS.finditer(sentence)})
+        if words and not HEDGED.search(sentence):
+            found.append((", ".join(words), sentence.strip()[:220]))
+    return found
+
+
 def read_allow(project):
     """Numbers already checked by hand, from .figures-allow (one per line, '# reason' optional)."""
     allow = {}
@@ -272,6 +301,8 @@ def main():
     parser.add_argument("--max-csv-mb", type=float, default=20,
                         help="Skip CSV/TXT/JSON/Excel evidence files larger than this (default: 20)")
     parser.add_argument("--quiet", action="store_true", help="Print only the summary")
+    parser.add_argument("--no-claims", action="store_true",
+                        help="Do not list causal and predictive wording (step 5)")
     args = parser.parse_args()
 
     project = args.project.expanduser().resolve()
@@ -296,6 +327,10 @@ def main():
             if key not in {(r, d) for r, d, _ in target}:   # report each figure once per file
                 target.append((key[0], display, context))
 
+    # Step 5: causal and predictive wording, listed for review; never changes the exit code.
+    claims = [] if args.no_claims else [(path.relative_to(project), w, sent)
+                                         for path in text_files for w, sent in claim_sentences(visible_text(path))]
+
     print(f"Checked {checked} figures in {len(text_files)} file(s) against {len(used)} output file(s).")
     for path, why in skipped:
         print(f"  skipped ({why}): {path.relative_to(project)}")
@@ -303,6 +338,11 @@ def main():
         print(f"\nAllowed by .figures-allow ({len(allowed)}):")
         for rel, display, _ in allowed:
             print(f"  {rel}: {display}")
+    if claims and not args.quiet:
+        print(f"\nWording to review against Principle 4 ({len(claims)}): a cause needs an experiment or other "
+              "causal evidence; a prediction needs held-out data. Rewrite as an association if neither applies.")
+        for rel, words, sentence in claims:
+            print(f"  {rel} [{words}]: {sentence}")
     if unmatched:
         print(f"\nNot found in any output ({len(unmatched)}):")
         if not args.quiet:
