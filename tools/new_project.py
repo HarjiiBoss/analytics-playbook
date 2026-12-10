@@ -24,6 +24,8 @@ What it does, in order:
      first commit on main.
   6. Creates the GitHub repository and pushes main (needs the GitHub CLI, `gh`, logged in).
   7. Switches to a phase-0-scoping branch, so no work happens on main (Branching Strategy).
+  With --module: adds that Project-Type Module's items to each phase document's Exit Checklist,
+     read from the playbook itself, so the module's checks are ticked off like any other box.
 
 Examples:
   python3 tools/new_project.py --dry-run --title "GA4 Ecommerce Funnel"
@@ -33,6 +35,8 @@ Examples:
       --data ~/datasets/online-retail-ii
   python3 tools/new_project.py --title "GA4 E-Commerce Funnel & Retention Analysis" \
       --slug ga4-ecommerce-funnel-analysis --domain "Product Analytics" --source bigquery
+  python3 tools/new_project.py --title "Freddie Mac Credit Risk" --domain "Credit Risk" --module credit-risk
+  python3 tools/new_project.py --list-modules
 
 Always run with --dry-run first. It prints everything it would do and changes nothing.
 """
@@ -49,7 +53,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PLAYBOOK_VERSION = "3.14.0"
+PLAYBOOK_VERSION = "3.15.0"
 DEFAULT_AUTHOR = "Taofeek Salami"
 FIRST_BRANCH = "phase-0-scoping"
 COMMIT_MESSAGE = "docs: initialise project scaffold from Playbook v" + PLAYBOOK_VERSION
@@ -165,6 +169,15 @@ SQL_STUBS = [
      "Phase 2 - Business Analysis", "Answer the descriptive business questions."),
 ]
 
+# Project-Type Modules (Playbook Part II): each is a "## <Name>, from Project N" section of the
+# playbook with "**Phase N**" groups of bullets. --module copies one module's bullets into the
+# Exit Checklist of each phase document as unticked boxes. They are read from the playbook at
+# run time, so a module edited in the playbook reaches the next project without changing this tool.
+PLAYBOOK_FILE = PLAYBOOK_ROOT / "playbook" / "DATA_ANALYSIS_PLAYBOOK.md"
+PHASE_DOCS = {0: "docs/phase_00_setup.md", 1: "docs/phase_01_data_preparation.md",
+              2: "docs/phase_02_business_analysis.md", 3: "docs/phase_03_method_selection.md",
+              4: "docs/phase_04_advanced_analysis.md", 5: "docs/phase_05_reporting.md"}
+
 # Notebook stub built from notebook_template.ipynb: (file, phase title, purpose heading)
 NOTEBOOK_STUB = ("01_data_loading.ipynb",
                  "1 — Data Loading, Cleaning & Exploration",
@@ -225,6 +238,53 @@ def find_template(index, accepted_names):
         if name.lower() in index:
             return index[name.lower()]
     return None
+
+
+def read_modules(playbook_file=PLAYBOOK_FILE):
+    """{slug: {"name", "method", "phases": {N: [item, ...]}}} from the playbook's Project-Type Modules.
+    The slug is the name before any bracket or comma, in lower case with hyphens:
+    "Credit Risk, from Project 8" -> credit-risk."""
+    if not playbook_file.is_file():
+        return {}
+    text = playbook_file.read_text(encoding="utf-8")
+    start = text.find("\n# Project-Type Modules")
+    if start == -1:
+        return {}
+    end = text.find("\n# ", start + 1)
+    section = text[start:end if end != -1 else len(text)]
+    modules = {}
+    for block in re.split(r"\n(?=## )", section)[1:]:
+        heading, _, body = block.partition("\n")
+        name = heading[3:].split(", from Project")[0].strip()
+        slug = slugify(re.split(r"[(,]", name)[0])
+        method = re.search(r"^Method detail: (.+)$", body, re.M)
+        phases, current = {}, None
+        for line in body.splitlines():
+            group = re.match(r"\*\*Phase (\d)\*\*", line.strip())
+            if group:
+                current = int(group.group(1))
+            elif current is not None and line.startswith("- "):
+                phases.setdefault(current, []).append(line[2:].strip())
+        modules[slug] = {"name": name, "method": method.group(1).strip() if method else "", "phases": phases}
+    return modules
+
+
+def add_module(files, module, warnings):
+    """Insert the module's items into each phase document, at the end of its Exit Checklist."""
+    for phase, items in sorted(module["phases"].items()):
+        doc = PHASE_DOCS.get(phase)
+        if doc not in files:
+            warnings.append("No " + str(doc) + " for the " + module["name"] + " module's Phase " + str(phase) + " items.")
+            continue
+        block = ("\n## " + module["name"] + " module\n\n"
+                 + ("Method detail: " + module["method"] + "\n\n" if module["method"] and phase == 0 else "")
+                 + "\n".join("- [ ] " + item for item in items))
+        # The Exit Checklist ends where "---" and "# Phase Outcome" follow; the block goes just before.
+        match = re.search(r"\n+---\s*\n+# Phase Outcome", files[doc])
+        if not match:
+            warnings.append(doc + ": no Exit Checklist end found; the " + module["name"] + " items were not added.")
+            continue
+        files[doc] = files[doc][:match.start()] + "\n" + block + files[doc][match.start():]
 
 
 def render_notebook(text, values, source="files"):
@@ -347,6 +407,10 @@ def parse_args():
                         "~/analyst-knowledge-base/08-learning-notes")
     p.add_argument("--extra-packages", default="",
                    help="Comma-separated extra packages for requirements.txt")
+    p.add_argument("--module", action="append", default=[],
+                   help="Project-Type Module whose items go into the phase Exit Checklists "
+                        "(repeat for more than one). See --list-modules")
+    p.add_argument("--list-modules", action="store_true", help="List the modules in the playbook, then stop")
     p.add_argument("--dry-run", action="store_true", help="Show what would happen, change nothing")
     return p.parse_args()
 
@@ -567,6 +631,15 @@ def start_learning_notes(notes_dir, values, dry_run, warnings):
 
 def main():
     args = parse_args()
+    modules = read_modules()
+    if args.list_modules:
+        for slug, module in modules.items():
+            counts = ", ".join("Phase " + str(n) + ": " + str(len(i)) for n, i in sorted(module["phases"].items()))
+            print("  --module " + slug + "  (" + module["name"] + "; " + counts + ")")
+        return
+    unknown = [m for m in args.module if m not in modules]
+    if unknown:
+        sys.exit("Unknown module: " + ", ".join(unknown) + ". Available: " + ", ".join(modules))
     templates_dir = Path(args.templates).expanduser()
     if not templates_dir.is_dir():
         sys.exit("Templates folder not found: " + str(templates_dir) + "\nUse --templates to point to it.")
@@ -603,6 +676,9 @@ def main():
 
     print("Data source: " + args.source)
     files = build_files(index, values, args.extra_packages, warnings, args.source)
+    for slug in args.module:
+        add_module(files, modules[slug], warnings)
+        print("Module: " + modules[slug]["name"] + " (items added to the phase Exit Checklists)")
     write_project(project_dir, files, args.dry_run)
     if data_dir is not None:
         link_dataset(project_dir, data_dir, data_entries, args.dry_run)

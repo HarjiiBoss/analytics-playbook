@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.14.0  
+**Current Version:** 3.15.0  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** November 2026
 
@@ -109,7 +109,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.12.0 | December 2026 | Dashboard standards from Project 11. A Tableau build-guide template (`templates/docs/tableau_build_guide_template.md`): the layout as renamed tiled containers with fixed sizes (Project 10 as the reference), floating only for true overlays, and the Tableau recipes checked while building. Sheets are numbered KPIs, charts, tables, text. The house style sets tooltip values in Tableau Bold navy and panel figures in Tableau Bold, and says how a highlight table marks its finding (a key line, no gold). FIXED fields on a view use MIN; text sheets have tooltips off; the dashboard is checked on Tableau Public after publishing. |
 | 3.13.0 | December 2026 | Check tools from Project 11. New `tools/check_twbx.py` reads the saved Tableau workbook: sheet order, FIXED fields used as SUM, tooltips on KPI and text sheets, typed figures, millions formats with no decimal and dual-axis tooltips; `check_phase.py 5` runs it. `check_publication.py` also reports author notes in notebooks and Markdown, playbook references in config files, an `.env.example` with no settings and unpinned packages; the `.pre-commit-config.yaml` and `requirements.txt` templates lose their playbook references. `check_figures.py --text` accepts a path outside the project. `check_notebooks.py` reports outputs that change on every run. |
 | 3.13.1 | December 2026 | Quick Start (and its Word copy) from Project 11: open Jupyter from the project's `.venv`, and close a notebook's Jupyter tab before editing it elsewhere; `check_twbx.py` and the v3.13.0 messages in the check tables; Phase 5 fills in `docs/published_surfaces.md` after the merge and writes the build guide from its template. |
-| **3.14.0** | December 2026 | Added the CRM module from Project 11 (Project-Type Modules): customer and purchase defined as a buying occasion, net revenue with cancellations paired to the purchase they reverse, RFM scored with shared ties and a segment map fixed before scoring, "inactive" rather than churned, MBG/NBD with a holdout pass mark and fallback, the Gamma-Gamma check, value-risk grid axes that are not built from each other, revenue at risk as an upper bound, clustering checked for stability and against RFM, and reruns without the largest customers. |
+| 3.14.0 | December 2026 | Added the CRM module from Project 11 (Project-Type Modules): customer and purchase defined as a buying occasion, net revenue with cancellations paired to the purchase they reverse, RFM scored with shared ties and a segment map fixed before scoring, "inactive" rather than churned, MBG/NBD with a holdout pass mark and fallback, the Gamma-Gamma check, value-risk grid axes that are not built from each other, revenue at risk as an upper bound, clustering checked for stability and against RFM, and reruns without the largest customers. |
+| **3.15.0** | December 2026 | `new_project.py --module` copies a Project-Type Module's items into each phase document's Exit Checklist, read from the playbook when the project is created (`--list-modules` lists them). A `detect-secrets` pre-commit hook stops API tokens and values assigned to names such as `password` or `api_key`, with its random-string detectors off. |
 
 ---
 
@@ -985,7 +986,7 @@ The project is complete only when another analyst could reproduce the analysis a
 
 # Project-Type Modules
 
-The workflow above applies to every project. A module adds the checks that one type of project needs at each phase, learned from a finished project. A module is written only after a project of that type is complete, and points to the general standard instead of repeating it. Method detail (formulas, worked examples) belongs in the matching track of the analyst-knowledge-base repository.
+The workflow above applies to every project. A module adds the checks that one type of project needs at each phase, learned from a finished project. A module is written only after a project of that type is complete, and points to the general standard instead of repeating it. `new_project.py --module <name>` copies a module's items into each phase document's Exit Checklist as boxes to tick (`--list-modules` lists the names), so they are checked like any other exit item. Method detail (formulas, worked examples) belongs in the matching track of the analyst-knowledge-base repository.
 
 ## Experiment (A/B test), from Project 9
 
@@ -2461,6 +2462,7 @@ Checks that a computer can make run on every commit, so a slip is caught before 
 |-------|------|---------|
 | Large files (5 MB) | Every commit | Raw data committed by accident |
 | Private keys | Every commit | Keys, including the one inside a cloud service-account JSON file |
+| Secrets (`detect-secrets`) | Every commit | API tokens in known formats (GitHub, AWS, Slack, Stripe and others) and values assigned to names such as `password`, `secret` or `api_key`, in code, notebooks and config files. Its random-string detectors are off, because they flag notebook images and checksums. A line that is not a secret ends with `# pragma: allowlist secret` |
 | Merge markers | Every commit | Unresolved `<<<<<<<` conflicts |
 | `check_notebooks.py` | Commits that change a notebook | Empty cells, cells never run or run out of order, saved errors, absolute local paths, outputs that change on every run (an object's memory address) |
 | `check_figures.py` | Commits that change `README.md` or `docs/` | Figures in the write-up that no output holds (Figures in Text). Also lists causal and predictive wording for review against Principle 4, as a warning that never blocks. `--text` also checks a draft outside the project, such as a post |

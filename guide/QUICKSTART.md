@@ -70,6 +70,7 @@ Then, from `~/analytics-playbook`:
    ```bash
    python3 tools/new_project.py --title "Project Title" --industry "Industry" --domain "Credit Risk" --data ~/datasets/<source>
    ```
+   Add `--module <name>` when a Project-Type Module fits the project (`--module credit-risk`, say): its items become boxes in each phase's Exit Checklist. `python3 tools/new_project.py --list-modules` lists the names.
    If the data stays in BigQuery instead of being downloaded, use `--source bigquery` in place of `--data`. It adds the BigQuery packages, the BigQuery settings in `.env.example`, a `data/raw/SOURCE.txt` to fill in, and a loading notebook that checks the tables against a snapshot instead of a checksum.
 4. Go into the project and set up its Python environment:
    ```bash
@@ -129,7 +130,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 
 | When | Command (from the project folder) | Runs by itself? | What it catches |
 |---|---|---|---|
-| Every commit | The pre-commit hooks | Yes, on `git commit` | Large files, private keys, merge markers; notebook problems when a notebook changes; figures not in the outputs when README or `docs/` changes |
+| Every commit | The pre-commit hooks | Yes, on `git commit` | Large files, private keys, API tokens and passwords, merge markers; notebook problems when a notebook changes; figures not in the outputs when README or `docs/` changes |
 | End of Phase 0 | `python3 tools/check_phase.py 0` | No | Wrong branch, hooks not installed, any hook failing on any file |
 | End of Phases 1–4 | `python3 tools/check_phase.py N` | No | All of the above, plus a notebook that fails when run top to bottom from a fresh kernel, and the chart check |
 | End of Phase 5 | `python3 tools/check_phase.py 5` | No | All of the above, plus figures in the write-up that no output holds, the Tableau workbook against the dashboard standards, and template text, author notes, local paths, private notes, unpinned packages or unused scaffolding left in the repository |
@@ -172,6 +173,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | `millions with no decimal` | A number format in millions shows no decimal place | Format → Numbers → Currency (Custom), 1 decimal |
 | `dual-axis tooltip shows the axis field` | The tooltip repeats the axis field and its format | Show the value from a separate calculated field with its own default format |
 | `not NN - Type - Name` or `numbered after` | A sheet name breaks the numbering | Rename: KPIs, then charts, then tables, then text sheets |
+| `detect secrets` hook fails | A token or password-like value is in a staged file | Remove it, keep it in `.env` instead, and replace the token at its provider if it was real. If it is not a secret, end the line with `# pragma: allowlist secret` |
 | `large files` hook fails | A file over 5 MB was staged, usually data | `git restore --staged <file>`; add its folder to `.gitignore` if needed |
 
 ---
