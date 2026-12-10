@@ -1,5 +1,4 @@
-# Pin exact versions before publishing (Playbook Part V, Reproducibility Standard):
-#   pip freeze, then keep only the packages this project imports, as name==version
+# Exact versions (name==version) of the packages this project imports
 pandas
 numpy
 matplotlib

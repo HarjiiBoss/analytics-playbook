@@ -49,7 +49,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PLAYBOOK_VERSION = "3.12.0"
+PLAYBOOK_VERSION = "3.13.0"
 DEFAULT_AUTHOR = "Taofeek Salami"
 FIRST_BRANCH = "phase-0-scoping"
 COMMIT_MESSAGE = "docs: initialise project scaffold from Playbook v" + PLAYBOOK_VERSION
@@ -96,7 +96,7 @@ BIGQUERY_GITIGNORE = "!data/raw/WAREHOUSE_SNAPSHOT.csv\n"
 # pre-commit hooks call them there. A project keeps the version it was created with;
 # to update one, copy the newer file across in its own pull request.
 PROJECT_TOOLS = ["check_figures.py", "check_notebooks.py", "check_publication.py", "check_phase.py",
-                 "check_charts.py"]
+                 "check_charts.py", "check_twbx.py"]
 
 # Private learning notes (Playbook Part V → Public and Private Content) live in the private
 # analyst-knowledge-base repository (formerly financial-model-foundation), one file per project, made from its _template.md.

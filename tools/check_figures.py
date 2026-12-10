@@ -37,6 +37,7 @@ optional "# reason") and they are reported as allowed.
 Examples:
   python3 tools/check_figures.py ~/cookie-cats-ab-test
   python3 tools/check_figures.py ~/logistics-analysis --text README.md docs/index.html
+  python3 tools/check_figures.py . --text ~/drafts/linkedin_post.md   # a draft outside the project
   python3 tools/check_figures.py ~/Telco_Customer_Churn_Analysis --max-csv-mb 50
 
 Exit code 0 when every number is found or allowed, 1 when any is unmatched, so the
@@ -293,10 +294,18 @@ def read_allow(project):
     return allow
 
 
+def shown(path, project):
+    """A path as printed: relative to the project when inside it, otherwise as given."""
+    try:
+        return path.relative_to(project)
+    except ValueError:
+        return path
+
+
 def main():
     parser = argparse.ArgumentParser(description="Check that figures in a project's write-up appear in its outputs.")
     parser.add_argument("project", type=Path, help="Path to the project repository")
-    parser.add_argument("--text", nargs="+", help="Reader-facing files to check, relative to the project (default: %(default)s)",
+    parser.add_argument("--text", nargs="+", help="Reader-facing files to check: relative to the project, or any path (default: %(default)s)",
                         default=DEFAULT_TEXT)
     parser.add_argument("--max-csv-mb", type=float, default=20,
                         help="Skip CSV/TXT/JSON/Excel evidence files larger than this (default: 20)")
@@ -306,7 +315,9 @@ def main():
     args = parser.parse_args()
 
     project = args.project.expanduser().resolve()
-    text_files = [project / t for t in args.text if (project / t).exists()]
+    # A draft can sit outside the project (e.g. a LinkedIn post), so a path is resolved, not assumed inside it.
+    text_files = [(project / Path(t).expanduser()).resolve() for t in args.text]
+    text_files = [t for t in text_files if t.exists()]
     if not text_files:
         sys.exit(f"No text files found in {project} (looked for: {', '.join(args.text)})")
 
@@ -322,13 +333,13 @@ def main():
             checked += 1
             if is_found(index, value, decimals, unit):
                 continue
-            key = (path.relative_to(project), display)
+            key = (shown(path, project), display)
             target = allowed if display in allow or display.lstrip("£$€") in allow else unmatched
             if key not in {(r, d) for r, d, _ in target}:   # report each figure once per file
                 target.append((key[0], display, context))
 
     # Step 5: causal and predictive wording, listed for review; never changes the exit code.
-    claims = [] if args.no_claims else [(path.relative_to(project), w, sent)
+    claims = [] if args.no_claims else [(shown(path, project), w, sent)
                                          for path in text_files for w, sent in claim_sentences(visible_text(path))]
 
     print(f"Checked {checked} figures in {len(text_files)} file(s) against {len(used)} output file(s).")
