@@ -112,7 +112,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
    ```bash
    python3 tools/check_phase.py 2
    ```
-5. **Fix and tick.** Fix every FAIL using the "To fix" lines it prints. Tick each Exit Checklist box in the phase document, or note why it does not apply. Run the check again until every line says PASS.
+5. **Fix and tick.** Fix every FAIL using the "To fix" lines it prints. Tick each Exit Checklist box in the phase document; for a box that does not apply, tick it and add the reason, for example "(not applicable: no experiment)". Run the check again until every line says PASS.
 6. **Push and review:**
    ```bash
    git push -u origin phase-2-business-analysis
@@ -133,7 +133,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | Every commit | The pre-commit hooks | Yes, on `git commit` | Large files, private keys, API tokens and passwords, merge markers; notebook problems when a notebook changes; figures not in the outputs when README or `docs/` changes |
 | End of Phase 0 | `python3 tools/check_phase.py 0` | No | Wrong branch, hooks not installed, any hook failing on any file |
 | End of Phases 1–4 | `python3 tools/check_phase.py N` | No | All of the above, plus a notebook that fails when run top to bottom from a fresh kernel, and the chart check |
-| End of Phase 5 | `python3 tools/check_phase.py 5` | No | All of the above, plus figures in the write-up that no output holds, the Tableau workbook against the dashboard standards, and template text, author notes, local paths, private notes, unpinned packages or unused scaffolding left in the repository |
+| End of Phase 5 | `python3 tools/check_phase.py 5` | No | All of the above, plus figures in the write-up that no output holds, the Tableau workbook against the dashboard standards, and template text, author notes, open boxes, stale index dates, local paths, private notes, unpinned packages or unused scaffolding left in the repository |
 | Any time, one notebook | `python3 tools/check_notebooks.py notebooks/<file>.ipynb` | No | Empty cells, cells run out of order, saved errors, local paths, outputs that change on every run |
 | Any time, the write-up | `python3 tools/check_figures.py .` | No | Figures in README, project page and executive summary not found in the outputs; causal and predictive wording listed for review |
 | Any time, the charts | `python3 tools/check_charts.py` | No | Kept charts missing from `docs/charts.md`, chart types that do not match their relationship, 3D charts, bar charts that do not start at zero |
@@ -174,6 +174,8 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | `dual-axis tooltip shows the axis field` | The tooltip repeats the axis field and its format | Show the value from a separate calculated field with its own default format |
 | `not NN - Type - Name` or `numbered after` | A sheet name breaks the numbering | Rename: KPIs, then charts, then tables, then text sheets |
 | `detect secrets` hook fails | A token or password-like value is in a staged file | Remove it, keep it in `.env` instead, and replace the token at its provider if it was real. If it is not a secret, end the line with `# pragma: allowlist secret` |
+| `unticked box` | A box is still open in a published document (an Exit Checklist, the blueprint's Validation Checklist, a review checklist) | Tick it when done; for one that does not apply, tick it and add the reason, for example "(not applicable: no experiment)" |
+| `documentation_index.md: ... Last Updated` or `is 'In Progress'` | The index's date is older than the file's last change, or a document is not marked Complete | Update the date and status; remove the row for a document the project does not use |
 | `large files` hook fails | A file over 5 MB was staged, usually data | `git restore --staged <file>`; add its folder to `.gitignore` if needed |
 
 ---

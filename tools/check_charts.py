@@ -3,7 +3,7 @@
 check_charts.py
 
 Checks a project's charts against Chart Selection and Chart Integrity
-(Playbook v3.6.8, Part IV → Chart Selection and Chart Integrity). Run it from the project root:
+(Playbook Part IV → Chart Selection and Chart Integrity). Run it from the project root:
 
     python3 tools/check_charts.py
     python3 tools/check_charts.py --root ~/cookie-cats-ab-test

@@ -39,11 +39,19 @@ It reads only files Git tracks (so ignored data and private files are skipped) a
        - playbook references in .gitignore, .pre-commit-config.yaml, .figures-allow and
          requirements.txt. The published project stands on its own; the playbook is the
          author's process.
+  7. Work left open in published documents:
+       - unticked boxes (- [ ]) in any tracked Markdown file, outside code blocks and outside
+         a phase document's "After the Merge" section. A box that does not apply is ticked
+         with the reason beside it: - [x] ... (not applicable: reason);
+       - docs/documentation_index.md rows whose status is not Complete, or whose Last Updated
+         date is more than a day before the file's last commit (a day allows for a pull
+         request merged the day after its last commit).
 
 Exit code 0 when nothing is found, 1 otherwise. It is not a commit hook: comments and
 placeholders are expected while the project is in progress.
 """
 
+import datetime
 import json
 import re
 import subprocess
@@ -175,6 +183,47 @@ def scaffolding_problems(files):
     return problems
 
 
+def unticked_boxes(name, text):
+    """Check 7: open boxes in a published Markdown file, by line."""
+    problems, fenced, after_merge = [], False, False
+    for i, line in enumerate(text.splitlines(), start=1):
+        if line.lstrip().startswith("```"):
+            fenced = not fenced
+            continue
+        if line.startswith("# "):
+            # The After the Merge checklist is done after publication, in its own pull request.
+            after_merge = line.strip() == "# After the Merge"
+        if not fenced and not after_merge and re.match(r"\s*[-*] \[ \]", line):
+            problems.append(f"{name}:{i}: unticked box: {line.strip()[6:66]}")
+    return problems
+
+
+def index_problems(files):
+    """Check 7: the documentation index against the documents it lists."""
+    index = Path("docs/documentation_index.md")
+    if not index.is_file():
+        return []
+    tracked = {p.name: p for p in files}
+    problems = []
+    for line in index.read_text(encoding="utf-8").splitlines():
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if len(cells) < 4 or not cells[0].endswith(".md"):
+            continue
+        name, status, updated = cells[0], cells[2], cells[3]
+        if "Complete" not in status:
+            problems.append(f"docs/documentation_index.md: {name} is '{status}'; complete it, or remove the row "
+                            "if the document is not used")
+        path = tracked.get(name)
+        if path is None or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", updated):
+            continue
+        last = subprocess.run(["git", "log", "-1", "--format=%cs", "--", path.as_posix()],
+                              capture_output=True, text=True).stdout.strip()
+        if last and (datetime.date.fromisoformat(last) - datetime.date.fromisoformat(updated)).days > 1:
+            problems.append(f"docs/documentation_index.md: {name} Last Updated {updated}, "
+                            f"but the file last changed {last}")
+    return problems
+
+
 def notebook_problems(name, text):
     """Check 6 for a notebook: author notes and placeholders in cell sources (outputs are evidence, not notes)."""
     problems = []
@@ -202,6 +251,7 @@ def main():
     problems = []
     files = tracked_files()
     problems += scaffolding_problems([p for p in files if not p.as_posix().startswith(SKIP_DIRS)])
+    problems += index_problems([p for p in files if not p.as_posix().startswith(SKIP_DIRS)])
     for path in files:
         name = path.as_posix()
         if name in SKIP or name.startswith(SKIP_DIRS):
@@ -226,6 +276,7 @@ def main():
             for m in EMPTY_ROW.finditer(text):
                 problems.append(f"{name}:{line_of(text, m.start())}: empty table row")
             outside = COMMENT.sub(lambda m: " " * len(m.group(0)), text)   # keep positions for line numbers
+            problems += unticked_boxes(name, outside)
             for sentence in TEMPLATE_INSTRUCTIONS:
                 at = outside.find(sentence)
                 if at != -1:
@@ -256,7 +307,7 @@ def main():
         for p in problems:
             print("  - " + p)
         return 1
-    print("Ready to publish: no template comments, placeholders, local paths, private notes or scaffolding found.")
+    print("Ready to publish: no template comments, placeholders, local paths, private notes, scaffolding or open boxes found.")
     return 0
 
 

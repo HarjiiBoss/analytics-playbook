@@ -2,9 +2,9 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.15.1  
+**Current Version:** 3.16.0  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
-**Last Updated:** November 2026
+**Last Updated:** December 2026
 
 ---
 
@@ -111,7 +111,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.13.1 | December 2026 | Quick Start (and its Word copy) from Project 11: open Jupyter from the project's `.venv`, and close a notebook's Jupyter tab before editing it elsewhere; `check_twbx.py` and the v3.13.0 messages in the check tables; Phase 5 fills in `docs/published_surfaces.md` after the merge and writes the build guide from its template. |
 | 3.14.0 | December 2026 | Added the CRM module from Project 11 (Project-Type Modules): customer and purchase defined as a buying occasion, net revenue with cancellations paired to the purchase they reverse, RFM scored with shared ties and a segment map fixed before scoring, "inactive" rather than churned, MBG/NBD with a holdout pass mark and fallback, the Gamma-Gamma check, value-risk grid axes that are not built from each other, revenue at risk as an upper bound, clustering checked for stability and against RFM, and reruns without the largest customers. |
 | 3.15.0 | December 2026 | `new_project.py --module` copies a Project-Type Module's items into each phase document's Exit Checklist, read from the playbook when the project is created (`--list-modules` lists them). A `detect-secrets` pre-commit hook stops API tokens and values assigned to names such as `password` or `api_key`, with its random-string detectors off. |
-| **3.15.1** | December 2026 | Audit fixes: the README lists the projects built with the playbook (Projects 8 to 11) and the companion repository by its current name (analyst-knowledge-base), and the repository has its MIT `LICENSE`. The Directory Structure and Documentation Standards list every file `new_project.py` creates; Dashboard Build Standards, the Phase 5 Exit Checklist and the pull request template name `check_twbx.py`; the pull request template points to `check_rows`; the README template's tree and Reproducibility steps cover `tools/`, `data/raw/` and Jupyter from the `.venv`. |
+| 3.15.1 | December 2026 | Audit fixes: the README lists the projects built with the playbook (Projects 8 to 11) and the companion repository by its current name (analyst-knowledge-base), and the repository has its MIT `LICENSE`. The Directory Structure and Documentation Standards list every file `new_project.py` creates; Dashboard Build Standards, the Phase 5 Exit Checklist and the pull request template name `check_twbx.py`; the pull request template points to `check_rows`; the README template's tree and Reproducibility steps cover `tools/`, `data/raw/` and Jupyter from the `.venv`. |
+| **3.16.0** | December 2026 | From the second Project 11 audit. `check_publication.py` reports boxes left unticked in published documents (a box that does not apply is ticked with its reason) and documentation-index rows not Complete or dated before the file's last change. New `tools/check_release.py`, kept in this repository, checks each release: Current Version, Last Updated, the bold Version History row, `PLAYBOOK_VERSION` and the Word Quick Start footer agree, every tool is copied and every tool and template is in the README tree and used. Phase 0 names the scope and `--module`; `.env.example` only while settings are read; Security names the secrets hook; Quality Assurance and Standard Deliverables follow the current checks. |
 
 ---
 
@@ -450,7 +451,7 @@ Each rule records its value and its reason. Where a value is a judgement with no
 
 ### Project Setup
 
-Create the project with `tools/new_project.py`, which builds the structure in Part V → Repository Standards from the templates. Run it with `--dry-run` first.
+Write a few lines of scope first (the question and decision, what the project must cover, what is out of scope), then create the project with `tools/new_project.py`, which builds the structure in Part V → Repository Standards from the templates. Add `--module <name>` when a Project-Type Module fits. Run it with `--dry-run` first.
 
 ---
 
@@ -461,7 +462,7 @@ Configure:
 - Git repository
 - Virtual environment
 - Dependencies
-- Environment variables (`.env`, not committed, with a committed `.env.example` listing the variable names without values)
+- Environment variables, when the project reads any (`.env`, not committed, with a committed `.env.example` listing the variable names without values; neither file is kept when the project reads no settings)
 - Database connection
 - Folder structure
 
@@ -487,7 +488,7 @@ Create an initial README containing:
 - README initialized
 - Business problem documented
 - Stakeholders identified
-- Decision rules recorded (experiments)
+- Decision rules recorded (experiments), or Analysis Rules recorded (observational projects), before any outcome data
 
 ---
 
@@ -2397,7 +2398,8 @@ Never commit:
 Use:
 
 - `.gitignore`, including credential file patterns (`*.pem`, `*.key`, service account JSON files)
-- `.env` for local settings, with a committed `.env.example` that lists the variable names only
+- `.env` for local settings, with a committed `.env.example` that lists the variable names only (both removed when the project reads no settings)
+- the `detect-secrets` pre-commit hook, which stops tokens and password-like values before they are committed (Automated Checks)
 - the platform's own login (for example, application default credentials) instead of key files in the project folder
 - anonymised datasets
 - secure credential storage
@@ -2433,7 +2435,7 @@ Before publication, verify:
 - □ Random seeds set; package versions pinned
 - □ No hidden dependencies
 - □ No temporary code, debug cells or absolute local paths remain
-- □ `pre-commit run --all-files` passes; `tools/check_notebooks.py --execute` passes
+- □ `python3 tools/check_phase.py 5` passes (pre-commit hooks, notebooks from a fresh kernel, charts, figures, the Tableau workbook and the publication check)
 
 ---
 
@@ -2450,7 +2452,7 @@ Before publication, verify:
 ## Figures
 
 - □ `tools/check_figures.py` passes: every number on the page and README found in the repository outputs or listed in `.figures-allow`
-- □ Dashboard text boxes contain no typed figures that are not in the data
+- □ Dashboard text contains no typed figures: every figure comes from a field (Chart Integrity)
 - □ No figure is typed next to the code that computes it
 - □ Every external figure has a linked source
 - □ Every surface in `docs/published_surfaces.md` checked and dated
@@ -2492,7 +2494,7 @@ Checks that a computer can make run on every commit, so a slip is caught before 
 | `check_figures.py` | Commits that change `README.md` or `docs/` | Figures in the write-up that no output holds (Figures in Text). Also lists causal and predictive wording for review against Principle 4, as a warning that never blocks. `--text` also checks a draft outside the project, such as a post |
 | `check_charts.py` | Commits that change a notebook, a `.py` file, `docs/charts.md` or a chart in `outputs/`, `reports/` or `tableau/` | A kept chart missing from `docs/charts.md`, a relationship that is not one of the nine, a chart type not listed for its relationship without a reason, 3D charts, bar charts that do not start at zero. Warns on pie charts and titles that name a measure instead of a finding (Chart Selection) |
 | `check_twbx.py` | By hand, at the end of Phase 5, once the packaged workbook is saved | Sheet names out of the KPI → Chart → Table → Text order, FIXED fields used as SUM, tooltips on KPI and text sheets, typed figures in dashboard text and titles, millions formats with no decimal, dual-axis tooltips that show the axis field (Dashboard Build Standards) |
-| `check_publication.py` | By hand, at the end of Phase 5, before the repository goes public | Template comments and placeholders, absolute local paths, private notes, unused scaffolding, an `.env.example` with no settings, unpinned packages, and author notes: playbook citations and template instructions in notebooks and Markdown, playbook references in config files (Public and Private Content) |
+| `check_publication.py` | By hand, at the end of Phase 5, before the repository goes public | Template comments and placeholders, absolute local paths, private notes, unused scaffolding, an `.env.example` with no settings, unpinned packages, author notes (playbook citations and template instructions in notebooks and Markdown, playbook references in config files), boxes left unticked in published documents, and documentation-index rows not Complete or dated before the file's last change (Public and Private Content) |
 | `check_notebooks.py --execute` | By hand, at the end of each phase | A notebook that fails when run top to bottom from a fresh kernel |
 | `check_phase.py N` | By hand, at the end of phase N, before its pull request | Runs the checks due at that phase in one go: pre-commit hooks on every file, then (Phases 1–5) notebooks from a fresh kernel and the chart check, then (Phase 5) figures in text, the Tableau workbook and the publication check. Also lists unticked Exit Checklist boxes |
 
@@ -2538,7 +2540,8 @@ Every completed analytics project should include, where appropriate:
 - Raw data access: source link, licence, checksum and download steps (raw files are not committed)
 - Processed datasets, where the licence allows
 - Dashboard
-- Dashboard screenshots
+- Dashboard preview image in `assets/`, linked to the live dashboard
+- Report charts drawn in code (`outputs/chart_*.png`)
 - Executive summary
 - Data dictionary
 - Assumption register
@@ -2601,7 +2604,7 @@ Whenever a project introduces:
 
 the playbook should be updated and the change recorded in the Version History.
 
-A version change updates the templates in `templates/` and `PLAYBOOK_VERSION` in `tools/new_project.py` in the same pull request. A rule that exists only in the playbook text is skipped when the phase documents are filled in.
+A version change updates the templates in `templates/` and `PLAYBOOK_VERSION` in `tools/new_project.py` in the same pull request. A rule that exists only in the playbook text is skipped when the phase documents are filled in. Every release also updates the header's Current Version and Last Updated, makes only the new Version History row bold, and updates the Quick Start's Word copy (its footer carries the version). `python3 tools/check_release.py` checks these, and that every tool and template is listed and used, before the pull request.
 
 Continuous improvement should be intentional rather than reactive.
 

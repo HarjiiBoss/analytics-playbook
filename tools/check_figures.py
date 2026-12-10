@@ -3,7 +3,7 @@
 check_figures.py
 
 Checks that every number a reader sees in a project's write-up can be found in the
-project's own outputs (Playbook v3.4, Single Source of Truth → Figures in Text).
+project's own outputs (Playbook → Single Source of Truth → Figures in Text).
 
 What it does, in order:
   1. Reads the reader-facing text: README.md, docs/index.html and docs/executive_summary.md
