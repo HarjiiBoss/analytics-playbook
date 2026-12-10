@@ -230,6 +230,7 @@ analytics-playbook/
     │   ├── cleaning_log_template.md
     │   ├── security_notes_template.md
     │   ├── tableau_blueprint_template.md
+    │   ├── tableau_build_guide_template.md
     │   ├── house_style_template.md
     │   ├── published_surfaces_template.md
     │   └── charts_template.md
