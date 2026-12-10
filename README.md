@@ -80,8 +80,10 @@ Examples include:
 - Data dictionary, glossary, assumption register and cleaning log templates
 - SQL header template
 - Notebook template with the standard header
-- Tableau blueprint template
-- `.gitignore` and `.env.example`
+- Tableau blueprint, house style and build-guide templates
+- Report-charts notebook template
+- Chart register and published-surfaces templates
+- `.gitignore`, `.env.example` and the pre-commit configuration
 
 The objective is to eliminate repetitive setup work while maintaining consistent project quality.
 
@@ -112,20 +114,18 @@ python3 tools/check_phase.py N
 | `check_charts.py` | Kept charts missing from the chart register `docs/charts.md`, chart types that do not match their relationship (Chart Selection), 3D charts and bar charts that do not start at zero |
 | `check_twbx.py` | The saved Tableau workbook against the dashboard standards: sheet order, FIXED fields used as SUM, tooltips on KPI and text sheets, typed figures, millions formats, dual-axis tooltips |
 
-The pre-commit hooks run the notebook and figure checks on every commit. Learning notes are private: `new_project.py` starts them in `~/analyst-knowledge-base/08-learning-notes/<project>.md`, outside the project repository.
+The pre-commit hooks run the notebook, figure and chart checks and a secrets scan on every commit. Learning notes are private: `new_project.py` starts them in `~/analyst-knowledge-base/08-learning-notes/<project>.md`, outside the project repository.
 
 ---
 
-## 📊 Example Projects
+## 📊 Projects Built with the Playbook
 
-Practical implementations demonstrating how the playbook is applied in real analytics projects.
+- [Fintech Credit Risk Analysis](https://github.com/HarjiiBoss/fintech-credit-risk-analysis) (Project 8)
+- [Cookie Cats A/B Test](https://github.com/HarjiiBoss/cookie-cats-ab-test) (Project 9)
+- [GA4 E-Commerce Funnel & Retention Analysis](https://github.com/HarjiiBoss/ga4-ecommerce-funnel-analysis) (Project 10)
+- [Online Retail CRM Analytics](https://github.com/HarjiiBoss/online-retail-crm-analytics) (Project 11)
 
-Current examples include:
-
-- Fintech Credit Risk Analysis
-- Superstore Sales Analysis
-
-Additional examples will be added as the framework evolves.
+Each one follows the phases, checks and documentation standards of the version it was built with; its Project-Type Module in the playbook comes from it.
 
 ---
 
@@ -196,6 +196,7 @@ Every project built using this framework follows the same principles.
 analytics-playbook/
 │
 ├── README.md
+├── LICENSE
 │
 ├── guide/
 │   ├── QUICKSTART.md
@@ -276,18 +277,18 @@ This repository is intended for anyone who wants a structured approach to analyt
 
 ---
 
-# Relationship to the Financial Model Foundation
+# Relationship to the Analyst Knowledge Base
 
 This repository focuses on **how analytical work should be performed**.
 
-Its companion repository, **Financial Model Foundation**, focuses on **the analytical methods and modelling concepts themselves**.
+Its companion repository, **analyst-knowledge-base** (private, formerly Financial Model Foundation), focuses on **the analytical methods and modelling concepts themselves**.
 
 Together they form a complementary learning system.
 
 | Repository | Focus |
 |------------|-------|
 | **Data Analysis Playbook** | Workflow, documentation, reporting, communication, operational standards |
-| **Financial Model Foundation** | Statistics, predictive modelling, forecasting, experimentation, financial analytics, analytical frameworks |
+| **analyst-knowledge-base** | Statistics, predictive modelling, forecasting, experimentation, financial analytics, analytical frameworks |
 
 ---
 
@@ -312,22 +313,9 @@ The goal is to build projects that are:
 
 ---
 
-# Related Projects
-
-This playbook serves as the operating framework behind the analytics projects published in my portfolio.
-
-Current implementations include:
-
-- Fintech Credit Risk Analysis
-- Superstore Sales Analysis
-
-Future projects will continue to refine and expand the methodology.
-
----
-
 # License
 
-This project is released under the MIT License.
+This project is released under the [MIT License](LICENSE).
 
 You are welcome to use, adapt, and improve the framework with appropriate attribution.
 

@@ -66,8 +66,10 @@ Full scoping (hypotheses, metric definitions, scope, risks and assumptions): [PR
    pip install -r requirements.txt
    ```
 2. Copy `.env.example` to `.env` and fill in your own values.
+3. Create the data folders if they are missing (empty folders are not committed): `mkdir -p data/raw data/processed`.
+4. Open the notebooks from the same environment: `jupyter lab`, then run each notebook in order.
 
-<!-- Add one step per action needed to rebuild the results: database setup, data download with its checksum check, then each notebook and SQL script in order. -->
+<!-- Add one step per action needed to rebuild the results: database setup, data download with its checksum check, then each notebook and SQL script in order. Delete step 2 if the project reads no settings from .env. -->
 
 ---
 
@@ -85,6 +87,7 @@ Full scoping (hypotheses, metric definitions, scope, risks and assumptions): [PR
 ├── reports/           # Written reports
 ├── sql/               # SQL scripts, run in numbered order
 ├── tableau/           # Dashboard files
+├── tools/             # Check tools copied from the Data Analysis Playbook
 ├── .env.example       # Template for local configuration
 ├── PROJECT_INFO.md    # Project charter
 ├── README.md

@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.15.0  
+**Current Version:** 3.15.1  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** November 2026
 
@@ -110,7 +110,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.13.0 | December 2026 | Check tools from Project 11. New `tools/check_twbx.py` reads the saved Tableau workbook: sheet order, FIXED fields used as SUM, tooltips on KPI and text sheets, typed figures, millions formats with no decimal and dual-axis tooltips; `check_phase.py 5` runs it. `check_publication.py` also reports author notes in notebooks and Markdown, playbook references in config files, an `.env.example` with no settings and unpinned packages; the `.pre-commit-config.yaml` and `requirements.txt` templates lose their playbook references. `check_figures.py --text` accepts a path outside the project. `check_notebooks.py` reports outputs that change on every run. |
 | 3.13.1 | December 2026 | Quick Start (and its Word copy) from Project 11: open Jupyter from the project's `.venv`, and close a notebook's Jupyter tab before editing it elsewhere; `check_twbx.py` and the v3.13.0 messages in the check tables; Phase 5 fills in `docs/published_surfaces.md` after the merge and writes the build guide from its template. |
 | 3.14.0 | December 2026 | Added the CRM module from Project 11 (Project-Type Modules): customer and purchase defined as a buying occasion, net revenue with cancellations paired to the purchase they reverse, RFM scored with shared ties and a segment map fixed before scoring, "inactive" rather than churned, MBG/NBD with a holdout pass mark and fallback, the Gamma-Gamma check, value-risk grid axes that are not built from each other, revenue at risk as an upper bound, clustering checked for stability and against RFM, and reruns without the largest customers. |
-| **3.15.0** | December 2026 | `new_project.py --module` copies a Project-Type Module's items into each phase document's Exit Checklist, read from the playbook when the project is created (`--list-modules` lists them). A `detect-secrets` pre-commit hook stops API tokens and values assigned to names such as `password` or `api_key`, with its random-string detectors off. |
+| 3.15.0 | December 2026 | `new_project.py --module` copies a Project-Type Module's items into each phase document's Exit Checklist, read from the playbook when the project is created (`--list-modules` lists them). A `detect-secrets` pre-commit hook stops API tokens and values assigned to names such as `password` or `api_key`, with its random-string detectors off. |
+| **3.15.1** | December 2026 | Audit fixes: the README lists the projects built with the playbook (Projects 8 to 11) and the companion repository by its current name (analyst-knowledge-base), and the repository has its MIT `LICENSE`. The Directory Structure and Documentation Standards list every file `new_project.py` creates; Dashboard Build Standards, the Phase 5 Exit Checklist and the pull request template name `check_twbx.py`; the pull request template points to `check_rows`; the README template's tree and Reproducibility steps cover `tools/`, `data/raw/` and Jupyter from the `.venv`. |
 
 ---
 
@@ -155,7 +156,7 @@ This playbook governs every stage of an analytics project, including:
 - Quality assurance
 - Project publication
 
-Domain-specific mathematical concepts, modelling techniques, and financial frameworks are intentionally documented separately in the **Financial Model Foundation**.
+Domain-specific mathematical concepts, modelling techniques, and financial frameworks are intentionally documented separately in the private **analyst-knowledge-base** repository (formerly Financial Model Foundation).
 
 This document focuses on **how analytical work should be performed**, not on teaching every analytical technique.
 
@@ -302,20 +303,20 @@ One of the objectives of this playbook is to build reusable analytical thinking 
 
 ---
 
-# Relationship to the Financial Model Foundation
+# Relationship to the Analyst Knowledge Base
 
 This playbook defines **how analytical work is performed.**
 
-The accompanying **Financial Model Foundation** documents **the analytical methods and modelling concepts themselves.**
+The accompanying **analyst-knowledge-base** documents **the analytical methods and modelling concepts themselves.**
 
 Together they form a complementary system.
 
 | Document | Primary Purpose |
 |-----------|-----------------|
 | **Data Analysis Playbook** | Workflow, documentation, reporting, communication, quality standards |
-| **Financial Model Foundation** | Statistical methods, financial concepts, predictive modelling, experimentation, forecasting, and analytical frameworks |
+| **analyst-knowledge-base** | Statistical methods, financial concepts, predictive modelling, experimentation, forecasting, and analytical frameworks |
 
-Whenever an advanced analytical method is required, this playbook should guide **when** and **why** the method is used, while the Financial Model Foundation provides the conceptual reference for **how** the method works.
+Whenever an advanced analytical method is required, this playbook should guide **when** and **why** the method is used, while analyst-knowledge-base provides the conceptual reference for **how** the method works.
 
 ---
 
@@ -1917,13 +1918,27 @@ project/
 │
 ├── tableau/
 │
+├── assets/
+│
+├── reports/
+│
+├── tools/              (check tools copied from the playbook)
+│
+├── .github/            (pull request template)
+│
 ├── README.md
 │
 ├── PROJECT_INFO.md
 │
+├── LICENSE
+│
 ├── .gitignore
 │
-├── .env.example
+├── .env.example        (only while the project reads settings from .env)
+│
+├── .figures-allow      (only when a hand-checked figure is listed)
+│
+├── .pre-commit-config.yaml
 │
 └── requirements.txt
 ```
@@ -1957,6 +1972,10 @@ cleaning_log.md
 
 tableau_blueprint.md
 
+house_style.md
+
+charts.md
+
 security_notes.md
 
 phase_00_setup.md
@@ -1970,6 +1989,10 @@ phase_03_method_selection.md
 phase_04_advanced_analysis.md
 
 phase_05_reporting.md
+
+executive_summary.md
+
+presentation_notes.md
 
 published_surfaces.md
 ```
@@ -2215,6 +2238,7 @@ Design standards are in Part IV → Dashboard Standards, Dashboard Design Princi
 - Follow the house style in `docs/house_style.md`, which `new_project.py` copies into every project: navy and gold palette, one font family, a fixed 1366 × 768 canvas (1600 × 900 scrolls on a 13-inch laptop), KPI cards, insight and recommendation panels, chart treatment and tooltip settings. A project that needs a different value records it, with the reason, under the house style's Departures.
 - Tooltips: Show tooltips on (Responsive), Include command buttons off, Allow selection by category off. Keep Only and Exclude let a viewer change what the dashboard shows, so its titles would no longer match the marks.
 - Add navigation where there is more than one dashboard.
+- Once the packaged workbook is saved, run `python3 tools/check_twbx.py` (also run by `check_phase.py 5`).
 - After publishing, check the dashboard on Tableau Public, not only in Desktop: Public draws fonts slightly larger, so a text box that fits in Desktop can show `#####` online.
 - Save the packaged workbook (`.twbx`) in `tableau/`. Export the whole dashboard as an image to `assets/dashboard_preview.png` and show it in the README as a preview that links to the live dashboard. It is not a kept chart, so it needs no row in `docs/charts.md`.
 - Draw the README's finding charts in code, not as dashboard screenshots: copy `templates/notebooks/report_charts_template.ipynb` to `notebooks/05_report_charts.ipynb`. It reads the result tables in `outputs/` and the colours in `docs/house_style.md`, states each finding in the title with the figure read from the table, stops if a title's finding no longer holds, and saves `outputs/chart_NN_<name>.png`, each with a row in `docs/charts.md`. A chart drawn this way re-runs with the data and is checked by `check_charts.py`; a screenshot is neither. After the last chart: add a row for each chart to `docs/charts.md` (file, relationship, chart type, title), use the charts in the README's Key Findings with the executive summary's wording, and run `python3 tools/check_charts.py`.
