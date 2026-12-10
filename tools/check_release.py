@@ -20,6 +20,10 @@ It reports:
      new_project.py and this file), or a copied tool missing from tools/.
   5. A file in tools/ or templates/ missing from the README's repository tree.
   6. A template file that neither new_project.py nor the playbook names, so nothing uses it.
+  7. A new_project.py dry run, with every module and the GitHub step included, that does not
+     use the project's own name for the folder, the repository and the next steps. (v3.15.0
+     named the repository after the last module; a test run with --no-github skipped the step
+     that showed it.)
 
 Exit code 0 when nothing is found, 1 otherwise.
 """
@@ -27,6 +31,7 @@ Exit code 0 when nothing is found, 1 otherwise.
 import re
 import subprocess
 import sys
+import tempfile
 import zipfile
 from pathlib import Path
 
@@ -39,6 +44,35 @@ ROW = re.compile(r"^\| (\*\*)?(\d+(?:\.\d+)+)(\*\*)? \| ([A-Z][a-z]+ \d{4}) \|",
 
 def as_tuple(version):
     return tuple(int(n) for n in version.split("."))
+
+
+def dry_run_problems(new_project):
+    """Check 7: a dry run with every module names the folder, repository and next steps after the project."""
+    title, expected = "Release Check Project", "release-check-project"
+    modules = list(new_project.read_modules())
+    with tempfile.TemporaryDirectory() as parent:
+        # A dry run creates nothing. The GitHub step is left in (no --no-github), so the repository
+        # name it would use is printed: "gh repo create <name>", or the same command in a warning
+        # when gh is not installed.
+        cmd = [sys.executable, str(NEW_PROJECT), "--dry-run", "--title", title,
+               "--parent-dir", parent, "--notes-dir", parent]
+        for module_slug in modules:
+            cmd += ["--module", module_slug]
+        result = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL)
+    out = result.stdout + result.stderr
+    problems = []
+    if result.returncode != 0:
+        return [f"new_project.py --dry-run with every module failed:\n{out[-800:]}"]
+    if f"Project folder: " not in out or not re.search(rf"Project folder: .*{expected}\s", out):
+        problems.append(f"dry run: the project folder is not named {expected}")
+    repo = re.findall(r"gh repo create (\S+)", out)
+    if not repo:
+        problems.append("dry run: no 'gh repo create' line found, so the repository name was not checked")
+    elif any(name != expected for name in repo):
+        problems.append(f"dry run: the GitHub repository would be named {sorted(set(repo))}, not {expected}")
+    if not re.search(rf"cd \S*{expected}\s", out):
+        problems.append(f"dry run: the next steps do not point to the {expected} folder")
+    return problems
 
 
 def main():
@@ -96,6 +130,8 @@ def main():
         stem = name.replace("_template", "").split(".")[0]
         if path.startswith("templates/") and name not in named and stem not in named:
             problems.append(f"{path}: neither new_project.py nor the playbook names it")
+
+    problems += dry_run_problems(new_project)
 
     if problems:
         print(f"{len(problems)} item(s) to fix before the release:\n")
