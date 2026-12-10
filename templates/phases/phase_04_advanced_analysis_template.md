@@ -111,6 +111,7 @@ Proceed only when:
 - [ ] Findings supported by evidence, with business implications explained and ready for stakeholder communication
 - [ ] Methods Explained filled in for every method, rule or definition used in this phase
 - [ ] README updated: Progress, Reproducibility steps and Documentation table
+- [ ] `docs/documentation_index.md` statuses and dates, and `docs/project_glossary.md` terms, updated
 - [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
 - [ ] `python3 tools/check_phase.py 4` passes (includes every notebook run from a fresh kernel)
 

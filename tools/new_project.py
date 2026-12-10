@@ -2,7 +2,8 @@
 """
 new_project.py
 
-Creates a new analytics project that follows the Data Analysis Playbook (v3.6.8).
+Creates a new analytics project that follows the Data Analysis Playbook (the version in
+PLAYBOOK_VERSION below).
 
 The tool lives in the analytics-playbook repository and reads the templates from
 that repository's templates/ folder, so the playbook, the templates and the tool
@@ -48,7 +49,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PLAYBOOK_VERSION = "3.10.1"
+PLAYBOOK_VERSION = "3.11.0"
 DEFAULT_AUTHOR = "Taofeek Salami"
 FIRST_BRANCH = "phase-0-scoping"
 COMMIT_MESSAGE = "docs: initialise project scaffold from Playbook v" + PLAYBOOK_VERSION
@@ -88,6 +89,8 @@ Accessed:      """ + NOT_SET + """  (date of the first query)
 Coverage:      """ + NOT_SET + """  (tables and date range used)
 Snapshot:      data/raw/WAREHOUSE_SNAPSHOT.csv, written by the loading notebook on its first run
 """
+# Added to .gitignore after the provenance-file lines: the snapshot is committed in place of a checksum.
+BIGQUERY_GITIGNORE = "!data/raw/WAREHOUSE_SNAPSHOT.csv\n"
 
 # Check tools copied from this repository's tools/ into each project's tools/. The
 # pre-commit hooks call them there. A project keeps the version it was created with;
@@ -367,7 +370,10 @@ def collect_details(args):
 # Text filled into the templates according to --source.
 SOURCE_TEXT = {
     "files": {
-        "SQL_ENVIRONMENT_EXAMPLE": "-- USE database_name;",
+        # Engine-neutral: MySQL selects a database with USE; PostgreSQL and DuckDB have no USE.
+        "SQL_ENVIRONMENT_EXAMPLE": ("-- MySQL: USE database_name;\n"
+                                    "-- PostgreSQL: connect to the database; there is no USE.\n"
+                                    "-- DuckDB: the database file is opened from Python; there is no USE."),
         "PROVENANCE_FILES": "data/raw/SOURCE.txt and data/raw/SHA256SUMS.txt",
         # Phase 1 Provenance table and its exit-checklist line (Playbook Phase 1 → Data Provenance)
         "PROVENANCE_TABLE": ("| File | Licence | Original Publisher | SHA-256 Checksum | Download Date | Row Count |\n"
@@ -435,6 +441,11 @@ def build_files(index, values, extra_packages, warnings, source="files"):
         if ".env.example" in files:
             files[".env.example"] = files[".env.example"].rstrip("\n") + "\n" + BIGQUERY_ENV
         files["data/raw/SOURCE.txt"] = render(BIGQUERY_SOURCE_TXT, values)
+        if ".gitignore" in files:
+            anchor = "!data/raw/SHA256SUMS.txt\n"
+            text = files[".gitignore"]
+            files[".gitignore"] = (text.replace(anchor, anchor + BIGQUERY_GITIGNORE, 1) if anchor in text
+                                   else text.rstrip("\n") + "\n" + BIGQUERY_GITIGNORE)
 
     sql_template = find_template(index, ["sql_template.sql"])
     if sql_template is None:
@@ -485,11 +496,12 @@ def write_project(project_dir, files, dry_run):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(files[output], encoding="utf-8")
 
-    # Git ignores empty folders, so empty ones get a .gitkeep file.
+    # Git ignores empty folders, so empty ones get a .gitkeep file. The data/ folders are
+    # left out: .gitignore ignores their contents, and the notebooks create them when needed.
     if not dry_run:
         for folder in FOLDERS:
             path = project_dir / folder
-            if not any(path.iterdir()):
+            if not folder.startswith("data/") and not any(path.iterdir()):
                 (path / ".gitkeep").write_text("", encoding="utf-8")
 
 
