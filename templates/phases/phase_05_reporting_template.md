@@ -126,12 +126,12 @@ The project is complete only when:
 
 - [ ] `tools/check_figures.py` passes on README, project page and executive summary
 - [ ] `python3 tools/check_publication.py` passes: no template comments or placeholders left, no local paths, no private notes, no unused scaffolding in the repository
-- [ ] `docs/published_surfaces.md` filled in, each surface checked and dated
 
 ## Documentation
 
 - [ ] Methods Explained filled in for every method, rule or definition used in this phase
 - [ ] README updated: Progress, Reproducibility steps and Documentation table
+- [ ] `docs/documentation_index.md` statuses and dates, and `docs/project_glossary.md` terms, updated
 - [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
 - [ ] `python3 tools/check_phase.py 5` passes (adds figures in text and the publication check)
 
@@ -140,3 +140,11 @@ The project is complete only when:
 # Phase Outcome
 
 <!-- Two to four sentences: what was published, what the checks found, and the project's status (complete, published, ongoing). -->
+
+---
+
+# After the Merge
+
+Done once the Phase 5 pull request is merged and the repository is public, in its own pull request. `check_phase.py` does not list these boxes.
+
+- [ ] `docs/published_surfaces.md` filled in, each surface checked and dated

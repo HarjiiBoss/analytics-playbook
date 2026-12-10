@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.10.1  
+**Current Version:** 3.11.0  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** November 2026
 
@@ -104,7 +104,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.9.1 | December 2026 | `docs/published_surfaces.md` gains a Figures quoted column, so a changed figure shows which surfaces to update, and rows for the dashboard and an X post (Published Surfaces). |
 | 3.9.2 | December 2026 | Quick Start (and its Word copy): starting a project begins by writing the scope (question and decision, what the project must cover from the knowledge-base track and any Project-Type Module, what is out of scope), before `new_project.py` runs. |
 | 3.10.0 | December 2026 | `tools/check_figures.py` lists causal and predictive wording in the README, project page and executive summary ("causes", "drives", "led to", "because of", "predicts" and similar) for review against Principle 4, skipping sentences that negate or condition the claim. A warning only: it never changes the exit code. `--no-claims` turns it off. |
-| **3.10.1** | December 2026 | Quick Start (and its Word copy): the scope written before `new_project.py` is a few lines, not Phase 0. The project is created straight after, and every Phase 0 decision is written into `PROJECT_INFO.md` and the assumption register as it is made and committed as it goes, so the commits date the rules. |
+| 3.10.1 | December 2026 | Quick Start (and its Word copy): the scope written before `new_project.py` is a few lines, not Phase 0. The project is created straight after, and every Phase 0 decision is written into `PROJECT_INFO.md` and the assumption register as it is made and committed as it goes, so the commits date the rules. |
+| **3.11.0** | December 2026 | Template fixes from Project 11. The notebook template gains `check_rows` (stops when a join or filter changes the row count by anything other than the logged amount) and a Date Check cell using `check_dates` (stops on unparsed dates, dates outside the documented period, or dates running against an ID that rises with time). Notebook templates lose author instructions and playbook citations, the Figures Quoted cell, the default `RANDOM_SEED` and the report-charts "After the Last Chart" cell (now under Dashboard Build Standards). `.gitignore` ignores DuckDB files, no longer keeps empty `data/` folders, and lists the warehouse snapshot only for `--source bigquery`. The SQL template's environment example is engine-neutral; `.figures-allow` has a neutral example. Every phase's Exit Checklist includes the documentation index and glossary; Phase 5's published-surfaces item moves to an After the Merge checklist. |
 
 ---
 
@@ -639,7 +640,7 @@ After building the clean layer, compare it with the raw layer:
 - Category counts
 - Totals of numeric columns
 - Counts of values that failed type conversion
-- Date range: parsed dates fall inside the period the source documents, and they run in the same order as any ordered key (invoice or ID numbers)
+- Date range: parsed dates fall inside the period the source documents, and they run in the same order as any ordered key (invoice or ID numbers); the notebook template's `check_dates` stops on either
 
 Set the date format or locale explicitly at import. A date read in the wrong format can still load as a valid date with day and month swapped, and only days 1–12 survive; the rest arrive blank. A row count that drops sharply when blank dates are removed is a sign of this, not a cleaning result.
 
@@ -1327,7 +1328,7 @@ A result can pass every technical check and still be wrong. Before interpreting,
 | Check | How | Failure it catches |
 |-------|-----|--------------------|
 | Joins | Joined values should vary with what drives them (for example, cost with distance). Check the correlation or a scatter plot before using a joined value | A join that attaches unrelated records |
-| Filters | Print the row count before and after every filter, and confirm it matches what the code comment says the filter does | A filter described in a comment but never applied |
+| Filters | Check the row count after every join and filter with the notebook template's `check_rows`, which stops unless the change matches the count logged for that step | A filter described in a comment but never applied |
 | Additive totals | Sums such as revenue or order counts, split by group or period, add back to the overall total | Rows lost or double counted in a join or filter |
 | Distinct counts | Counts are whole numbers and are never summed across groups or periods: the same customer can appear in several months, so monthly distinct customers do not add up to total customers. Count distinct over the full scope instead | Fractional "customer counts" from `1/COUNTIF`; totals inflated by summing monthly distinct counts |
 | KPI scope | A KPI is calculated over the same rows its label describes | A KPI averaged over a Top N filter |
@@ -1968,7 +1969,7 @@ When a fact changes, update the authoritative document and check the documents t
 
 Findings are repeated outside the repository: the project page, the portfolio site card, the GitHub profile README, the resume, LinkedIn posts and dashboard text. Single source of truth cannot reach these, so they are listed instead.
 
-`docs/published_surfaces.md` lists each place the findings appear, its link, the figures it quotes, and the date it was last checked. The figures column shows which surfaces a changed figure affects. It is kept out of the README, which is written for the reader of the findings. When a figure changes, every surface in the table is updated in the same piece of work, and the dates are refreshed.
+`docs/published_surfaces.md` lists each place the findings appear, its link, the figures it quotes, and the date it was last checked. The figures column shows which surfaces a changed figure affects. It is kept out of the README, which is written for the reader of the findings. When a figure changes, every surface in the table is updated in the same piece of work, and the dates are refreshed. It is first filled in after the Phase 5 merge, once the repository is public, under the phase document's After the Merge checklist.
 
 ---
 
@@ -2113,7 +2114,9 @@ General principles:
 - Avoid hidden state.
 - Load secrets from `.env`.
 - Never overwrite raw data.
-- Set a random seed for anything random (sampling, bootstrap, train/test splits, model fitting) in the configuration cell, so a re-run gives the same result.
+- Where a step is random (sampling, bootstrap, train/test splits, model fitting), set a seed in the configuration cell (`RANDOM_SEED = 42`), so a re-run gives the same result. A notebook with no random step has no seed.
+- Start each notebook from `templates/notebooks/notebook_template.ipynb`. The Checksum (or Warehouse Snapshot) and Date Check cells belong in the loading notebook; delete them from later notebooks. Keep `check_rows` wherever tables are joined or filtered.
+- Published notebooks carry no instructions to the author and no playbook citations; those belong here.
 - Build paths from the project root. No absolute local paths (`/Users/...`) and no debug cells such as `os.getcwd()` in a published notebook.
 
 Code should communicate intent as clearly as results.
@@ -2164,7 +2167,7 @@ Design standards are in Part IV → Dashboard Standards, Dashboard Design Princi
 - Tooltips: Show tooltips on (Responsive), Include command buttons off, Allow selection by category off. Keep Only and Exclude let a viewer change what the dashboard shows, so its titles would no longer match the marks.
 - Add navigation where there is more than one dashboard.
 - Save the packaged workbook (`.twbx`) in `tableau/`. Export the whole dashboard as an image to `assets/dashboard_preview.png` and show it in the README as a preview that links to the live dashboard. It is not a kept chart, so it needs no row in `docs/charts.md`.
-- Draw the README's finding charts in code, not as dashboard screenshots: copy `templates/notebooks/report_charts_template.ipynb` to `notebooks/05_report_charts.ipynb`. It reads the result tables in `outputs/` and the colours in `docs/house_style.md`, states each finding in the title with the figure read from the table, stops if a title's finding no longer holds, and saves `outputs/chart_NN_<name>.png`, each with a row in `docs/charts.md`. A chart drawn this way re-runs with the data and is checked by `check_charts.py`; a screenshot is neither.
+- Draw the README's finding charts in code, not as dashboard screenshots: copy `templates/notebooks/report_charts_template.ipynb` to `notebooks/05_report_charts.ipynb`. It reads the result tables in `outputs/` and the colours in `docs/house_style.md`, states each finding in the title with the figure read from the table, stops if a title's finding no longer holds, and saves `outputs/chart_NN_<name>.png`, each with a row in `docs/charts.md`. A chart drawn this way re-runs with the data and is checked by `check_charts.py`; a screenshot is neither. After the last chart: add a row for each chart to `docs/charts.md` (file, relationship, chart type, title), use the charts in the README's Key Findings with the executive summary's wording, and run `python3 tools/check_charts.py`.
 
 ---
 

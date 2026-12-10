@@ -111,6 +111,7 @@ This document records what was done and decided during Phase 0. The scoping deci
 
 - [ ] PROJECT_INFO.md completed
 - [ ] README initialised: Progress, Reproducibility steps and Documentation table
+- [ ] `docs/documentation_index.md` statuses and dates, and `docs/project_glossary.md` terms, updated
 - [ ] Phase documentation updated
 - [ ] Assumption register started
 - [ ] Security notes started
