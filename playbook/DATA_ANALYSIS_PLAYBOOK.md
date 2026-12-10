@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.12.0  
+**Current Version:** 3.13.0  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** November 2026
 
@@ -106,7 +106,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.10.0 | December 2026 | `tools/check_figures.py` lists causal and predictive wording in the README, project page and executive summary ("causes", "drives", "led to", "because of", "predicts" and similar) for review against Principle 4, skipping sentences that negate or condition the claim. A warning only: it never changes the exit code. `--no-claims` turns it off. |
 | 3.10.1 | December 2026 | Quick Start (and its Word copy): the scope written before `new_project.py` is a few lines, not Phase 0. The project is created straight after, and every Phase 0 decision is written into `PROJECT_INFO.md` and the assumption register as it is made and committed as it goes, so the commits date the rules. |
 | 3.11.0 | December 2026 | Template fixes from Project 11. The notebook template gains `check_rows` (stops when a join or filter changes the row count by anything other than the logged amount) and a Date Check cell using `check_dates` (stops on unparsed dates, dates outside the documented period, or dates running against an ID that rises with time). Notebook templates lose author instructions and playbook citations, the Figures Quoted cell, the default `RANDOM_SEED` and the report-charts "After the Last Chart" cell (now under Dashboard Build Standards). `.gitignore` ignores DuckDB files, no longer keeps empty `data/` folders, and lists the warehouse snapshot only for `--source bigquery`. The SQL template's environment example is engine-neutral; `.figures-allow` has a neutral example. Every phase's Exit Checklist includes the documentation index and glossary; Phase 5's published-surfaces item moves to an After the Merge checklist. |
-| **3.12.0** | December 2026 | Dashboard standards from Project 11. A Tableau build-guide template (`templates/docs/tableau_build_guide_template.md`): the layout as renamed tiled containers with fixed sizes (Project 10 as the reference), floating only for true overlays, and the Tableau recipes checked while building. Sheets are numbered KPIs, charts, tables, text. The house style sets tooltip values in Tableau Bold navy and panel figures in Tableau Bold, and says how a highlight table marks its finding (a key line, no gold). FIXED fields on a view use MIN; text sheets have tooltips off; the dashboard is checked on Tableau Public after publishing. |
+| 3.12.0 | December 2026 | Dashboard standards from Project 11. A Tableau build-guide template (`templates/docs/tableau_build_guide_template.md`): the layout as renamed tiled containers with fixed sizes (Project 10 as the reference), floating only for true overlays, and the Tableau recipes checked while building. Sheets are numbered KPIs, charts, tables, text. The house style sets tooltip values in Tableau Bold navy and panel figures in Tableau Bold, and says how a highlight table marks its finding (a key line, no gold). FIXED fields on a view use MIN; text sheets have tooltips off; the dashboard is checked on Tableau Public after publishing. |
+| **3.13.0** | December 2026 | Check tools from Project 11. New `tools/check_twbx.py` reads the saved Tableau workbook: sheet order, FIXED fields used as SUM, tooltips on KPI and text sheets, typed figures, millions formats with no decimal and dual-axis tooltips; `check_phase.py 5` runs it. `check_publication.py` also reports author notes in notebooks and Markdown, playbook references in config files, an `.env.example` with no settings and unpinned packages; the `.pre-commit-config.yaml` and `requirements.txt` templates lose their playbook references. `check_figures.py --text` accepts a path outside the project. `check_notebooks.py` reports outputs that change on every run. |
 
 ---
 
@@ -2411,19 +2412,20 @@ Before publication, verify:
 
 # Automated Checks
 
-Checks that a computer can make run on every commit, so a slip is caught before it reaches `main`. `new_project.py` sets them up in every new project: it copies `check_figures.py`, `check_notebooks.py`, `check_publication.py`, `check_phase.py` and `check_charts.py` into the project's `tools/` and writes `.pre-commit-config.yaml`.
+Checks that a computer can make run on every commit, so a slip is caught before it reaches `main`. `new_project.py` sets them up in every new project: it copies `check_figures.py`, `check_notebooks.py`, `check_publication.py`, `check_phase.py`, `check_charts.py` and `check_twbx.py` into the project's `tools/` and writes `.pre-commit-config.yaml`.
 
 | Check | Runs | Catches |
 |-------|------|---------|
 | Large files (5 MB) | Every commit | Raw data committed by accident |
 | Private keys | Every commit | Keys, including the one inside a cloud service-account JSON file |
 | Merge markers | Every commit | Unresolved `<<<<<<<` conflicts |
-| `check_notebooks.py` | Commits that change a notebook | Empty cells, cells never run or run out of order, saved errors, absolute local paths |
-| `check_figures.py` | Commits that change `README.md` or `docs/` | Figures in the write-up that no output holds (Figures in Text). Also lists causal and predictive wording for review against Principle 4, as a warning that never blocks |
+| `check_notebooks.py` | Commits that change a notebook | Empty cells, cells never run or run out of order, saved errors, absolute local paths, outputs that change on every run (an object's memory address) |
+| `check_figures.py` | Commits that change `README.md` or `docs/` | Figures in the write-up that no output holds (Figures in Text). Also lists causal and predictive wording for review against Principle 4, as a warning that never blocks. `--text` also checks a draft outside the project, such as a post |
 | `check_charts.py` | Commits that change a notebook, a `.py` file, `docs/charts.md` or a chart in `outputs/`, `reports/` or `tableau/` | A kept chart missing from `docs/charts.md`, a relationship that is not one of the nine, a chart type not listed for its relationship without a reason, 3D charts, bar charts that do not start at zero. Warns on pie charts and titles that name a measure instead of a finding (Chart Selection) |
-| `check_publication.py` | By hand, at the end of Phase 5, before the repository goes public | Template comments and placeholders, absolute local paths, private notes, unused scaffolding (Public and Private Content) |
+| `check_twbx.py` | By hand, at the end of Phase 5, once the packaged workbook is saved | Sheet names out of the KPI → Chart → Table → Text order, FIXED fields used as SUM, tooltips on KPI and text sheets, typed figures in dashboard text and titles, millions formats with no decimal, dual-axis tooltips that show the axis field (Dashboard Build Standards) |
+| `check_publication.py` | By hand, at the end of Phase 5, before the repository goes public | Template comments and placeholders, absolute local paths, private notes, unused scaffolding, an `.env.example` with no settings, unpinned packages, and author notes: playbook citations and template instructions in notebooks and Markdown, playbook references in config files (Public and Private Content) |
 | `check_notebooks.py --execute` | By hand, at the end of each phase | A notebook that fails when run top to bottom from a fresh kernel |
-| `check_phase.py N` | By hand, at the end of phase N, before its pull request | Runs the checks due at that phase in one go: pre-commit hooks on every file, then (Phases 1–5) notebooks from a fresh kernel and the chart check, then (Phase 5) figures in text and the publication check. Also lists unticked Exit Checklist boxes |
+| `check_phase.py N` | By hand, at the end of phase N, before its pull request | Runs the checks due at that phase in one go: pre-commit hooks on every file, then (Phases 1–5) notebooks from a fresh kernel and the chart check, then (Phase 5) figures in text, the Tableau workbook and the publication check. Also lists unticked Exit Checklist boxes |
 
 Rules:
 

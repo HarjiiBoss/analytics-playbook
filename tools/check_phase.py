@@ -16,7 +16,7 @@ What it runs:
     Phase  Checks
     0      Git state, pre-commit hooks installed, every pre-commit hook on every file
     1-4    The Phase 0 checks, then every notebook run from a fresh kernel, then the charts
-    5      The Phase 1-4 checks, then figures in text and the publication check
+    5      The Phase 1-4 checks, then figures in text, the Tableau workbook and the publication check
 
 It also lists any unticked boxes left in the phase document's Exit Checklist. Those are a
 reminder, not a failure: some boxes do not apply to every project (an experiments-only
@@ -55,8 +55,10 @@ FIXES = {
                  "run all cells, save, and run this check again.",
     "figures": "For each figure listed: correct the text from the output, or, if it is derived "
                "and checked by hand, add it to .figures-allow with its calculation.",
-    "publication": "Remove each item listed: template comments, placeholders, local paths "
-                   "or private notes.",
+    "publication": "Remove each item listed: template comments, placeholders, local paths, "
+                   "private notes, author notes or unpinned packages.",
+    "twbx": "Fix each item listed in Tableau, save the packaged workbook again, and run this check "
+            "again. Copy check_twbx.py from the playbook if it is missing.",
     "charts": "For each FAIL listed: add the chart to docs/charts.md, fix its relationship or "
               "chart type (or give the reason in Note), or fix the chart code. Copy "
               "check_charts.py and the register template from the playbook if they are missing.",
@@ -138,6 +140,7 @@ def plan(phase, execute):
         steps.append(("charts", "Charts match Chart Selection and Chart Integrity"))
     if phase == 5:
         steps.append(("figures", "Figures in text found in the outputs"))
+        steps.append(("twbx", "Tableau workbook follows the dashboard standards"))
         steps.append(("publication", "Ready to publish"))
     return steps
 
@@ -188,6 +191,14 @@ def main():
                 ok = run([py, str(tool)], label)
         elif key == "figures":
             ok = run([py, str(tools / "check_figures.py"), "."], label)
+        elif key == "twbx":
+            tool = tools / "check_twbx.py"
+            if not tool.is_file():
+                print("\ntools/check_twbx.py is missing. Copy it from the playbook: "
+                      "cp ~/analytics-playbook/tools/check_twbx.py tools/")
+                ok = False
+            else:
+                ok = run([py, str(tool)], label)
         elif key == "publication":
             tool = tools / "check_publication.py"
             if not tool.is_file():
