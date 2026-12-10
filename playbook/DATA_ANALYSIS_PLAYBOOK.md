@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.13.1  
+**Current Version:** 3.14.0  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** November 2026
 
@@ -108,7 +108,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.11.0 | December 2026 | Template fixes from Project 11. The notebook template gains `check_rows` (stops when a join or filter changes the row count by anything other than the logged amount) and a Date Check cell using `check_dates` (stops on unparsed dates, dates outside the documented period, or dates running against an ID that rises with time). Notebook templates lose author instructions and playbook citations, the Figures Quoted cell, the default `RANDOM_SEED` and the report-charts "After the Last Chart" cell (now under Dashboard Build Standards). `.gitignore` ignores DuckDB files, no longer keeps empty `data/` folders, and lists the warehouse snapshot only for `--source bigquery`. The SQL template's environment example is engine-neutral; `.figures-allow` has a neutral example. Every phase's Exit Checklist includes the documentation index and glossary; Phase 5's published-surfaces item moves to an After the Merge checklist. |
 | 3.12.0 | December 2026 | Dashboard standards from Project 11. A Tableau build-guide template (`templates/docs/tableau_build_guide_template.md`): the layout as renamed tiled containers with fixed sizes (Project 10 as the reference), floating only for true overlays, and the Tableau recipes checked while building. Sheets are numbered KPIs, charts, tables, text. The house style sets tooltip values in Tableau Bold navy and panel figures in Tableau Bold, and says how a highlight table marks its finding (a key line, no gold). FIXED fields on a view use MIN; text sheets have tooltips off; the dashboard is checked on Tableau Public after publishing. |
 | 3.13.0 | December 2026 | Check tools from Project 11. New `tools/check_twbx.py` reads the saved Tableau workbook: sheet order, FIXED fields used as SUM, tooltips on KPI and text sheets, typed figures, millions formats with no decimal and dual-axis tooltips; `check_phase.py 5` runs it. `check_publication.py` also reports author notes in notebooks and Markdown, playbook references in config files, an `.env.example` with no settings and unpinned packages; the `.pre-commit-config.yaml` and `requirements.txt` templates lose their playbook references. `check_figures.py --text` accepts a path outside the project. `check_notebooks.py` reports outputs that change on every run. |
-| **3.13.1** | December 2026 | Quick Start (and its Word copy) from Project 11: open Jupyter from the project's `.venv`, and close a notebook's Jupyter tab before editing it elsewhere; `check_twbx.py` and the v3.13.0 messages in the check tables; Phase 5 fills in `docs/published_surfaces.md` after the merge and writes the build guide from its template. |
+| 3.13.1 | December 2026 | Quick Start (and its Word copy) from Project 11: open Jupyter from the project's `.venv`, and close a notebook's Jupyter tab before editing it elsewhere; `check_twbx.py` and the v3.13.0 messages in the check tables; Phase 5 fills in `docs/published_surfaces.md` after the merge and writes the build guide from its template. |
+| **3.14.0** | December 2026 | Added the CRM module from Project 11 (Project-Type Modules): customer and purchase defined as a buying occasion, net revenue with cancellations paired to the purchase they reverse, RFM scored with shared ties and a segment map fixed before scoring, "inactive" rather than churned, MBG/NBD with a holdout pass mark and fallback, the Gamma-Gamma check, value-risk grid axes that are not built from each other, revenue at risk as an upper bound, clustering checked for stability and against RFM, and reruns without the largest customers. |
 
 ---
 
@@ -1075,6 +1076,47 @@ Method detail: analyst-knowledge-base `05-product-analytics/06-funnel-activation
 **Phase 5**
 - A segment gap in event data is a group comparison (Principle 4, level 4), not the effect of a change. Recommend where to test and for whom, with any tracking checks to run first, and leave the size of the gain to the A/B test.
 - When the data is a sample or obfuscated (as Google's GA4 demo export is), say beside the first figure that figures describe the sample.
+
+## CRM (customer transactions, no contract), from Project 11
+
+Method detail: analyst-knowledge-base `06-crm-analytics/` (`01-rfm-segmentation.md`, `05-probabilistic-clv.md`, `07-clustering-segmentation.md`, `03-customer-value-revenue-risk.md`) and `05-product-analytics/02-cohort-retention-modeling.md`.
+
+**Phase 0**
+- Define the customer and the purchase before any count. A customer is a customer ID; rows without one stay in business totals, are left out of customer analysis, and their share of rows and revenue is reported. A purchase is a buying occasion (for example a customer-day with at least one valid product line), not an invoice: one basket split across invoices would inflate frequency and create gaps of zero days. Plan a sensitivity check with purchases counted as invoices.
+- Define net customer revenue: product lines bought, minus cancellations, each in the window the metric uses. Fees, postage and adjustments are not product lines.
+- Fix the reference date (the day after the last transaction), the RFM window and how recency is measured as rules, so they hold if Phase 1 finds a different last day.
+- Score RFM with cut-offs on the values, so equal values share a score; ranking functions such as `NTILE` split identical customers across scores. Fix the segment map, with an action and an owner for each segment, before any customer is scored.
+- Without a contract, leaving is never observed. Name the measure for what it is ("inactive", "more likely gone than active"), never "churned", and set any inactivity threshold from the data by a rule written now (which customers' gaps, which percentile, which gaps are complete enough to count).
+- For a purchase model, fix the calibration period, the holdout, the pass mark and the fallback before fitting. Prefer MBG/NBD to BG/NBD: BG/NBD gives every one-time buyer P(alive) = 1, however long they have been silent. For Gamma-Gamma, fix the check of its assumption (spend per purchase unrelated to how often a customer buys, |r| below a set limit) and its fallback.
+- Choose value-risk grid axes that are not built from each other: predicted customer value already contains P(alive), so a grid of predicted value against 1 − P(alive) leaves the high-value, high-risk cell empty by arithmetic. Define revenue at risk as an upper bound and say so in the charter.
+- For clustering, use behaviour that RFM does not (order size, tenure), and fix the rule for choosing k (stability across seeds and bootstrap samples, a minimum cluster size, then silhouette) and the fallback to RFM if no k is stable.
+- Flag the largest customers by a rule set now (for example the top 1% by revenue), keep them in the results, and list the results to rerun without them.
+
+**Phase 1**
+- Check dates against the documented range and against invoice order (the notebook template's Date Check). The withdrawn project on this data read month-first dates day-first.
+- Look for overlapping source files or sheets covering the same days, and for lines repeated exactly. Flag copies rather than deleting them, and log the decision.
+- Pair cancellations with the purchase they reverse (same customer, product, quantity and price, dated no later) and leave both out of purchases and order values; an unpaired cancellation still reduces net revenue. Without pairing, a fully cancelled order counts as a purchase with no sale behind it.
+- List stock codes that are not products (postage, fees, bad-debt adjustments) from the code and description, and keep them out of customer measures.
+- Report the share of rows and revenue without a customer ID, and count customers recorded in more than one country.
+
+**Phase 2**
+- Leave partial months out of trend charts and cohort cells, and keep them in customer totals.
+- Customers who bought before the data starts appear as new in its first months. Treat the first cohorts as a warm-up group and leave them out of comparisons between cohorts.
+- Leave cohort cells not yet observed blank, not 0%, and flag cohorts and segments below the minimum size.
+- Report repeat-customer and retention rates with Wilson intervals; with segments built from R, F and M, a significance test between them on R, F or M would be circular.
+- Report revenue concentration (the top 1%, and the share held by the top segment) beside segment sizes.
+
+**Phase 4**
+- Check the purchase model on the holdout against the pass mark before using P(alive) or expected purchases, then refit on the full period for the final scores. If it fails, apply the fallback and report it.
+- Check the library's default priors on simulated data with known parameters before relying on its estimates, and hand-check one customer's expected purchases and order value from the formulas.
+- Use the model only as far ahead as it was tested: set the customer value horizon to the holdout length.
+- Compare any simple inactivity rule with P(alive), and report where they disagree and which one passed a holdout check.
+- Compare clusters with RFM segments (cross-tab and ARI) and say plainly whether clustering found a group RFM misses.
+- Rerun the results listed in Phase 0 without the largest customers and with purchases counted as invoices, and report whether each keeps its direction and rough size.
+
+**Phase 5**
+- Report P(alive), customer value and revenue at risk as model estimates, and revenue at risk as an upper bound, with its sensitivity to the purchase definition beside it.
+- Segment actions are standard CRM practice, not findings. The data shows where revenue and risk sit; whether a contact changes behaviour needs a holdout test (analyst-knowledge-base `06-crm-analytics/06-campaign-measurement.md`), so recommend what to test, not the gain.
 
 ---
 
