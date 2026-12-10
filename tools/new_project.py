@@ -53,7 +53,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PLAYBOOK_VERSION = "3.16.0"
+PLAYBOOK_VERSION = "3.16.1"
 DEFAULT_AUTHOR = "Taofeek Salami"
 FIRST_BRANCH = "phase-0-scoping"
 COMMIT_MESSAGE = "docs: initialise project scaffold from Playbook v" + PLAYBOOK_VERSION
@@ -633,9 +633,9 @@ def main():
     args = parse_args()
     modules = read_modules()
     if args.list_modules:
-        for slug, module in modules.items():
+        for module_slug, module in modules.items():
             counts = ", ".join("Phase " + str(n) + ": " + str(len(i)) for n, i in sorted(module["phases"].items()))
-            print("  --module " + slug + "  (" + module["name"] + "; " + counts + ")")
+            print("  --module " + module_slug + "  (" + module["name"] + "; " + counts + ")")
         return
     unknown = [m for m in args.module if m not in modules]
     if unknown:
@@ -676,9 +676,10 @@ def main():
 
     print("Data source: " + args.source)
     files = build_files(index, values, args.extra_packages, warnings, args.source)
-    for slug in args.module:
-        add_module(files, modules[slug], warnings)
-        print("Module: " + modules[slug]["name"] + " (items added to the phase Exit Checklists)")
+    # module_slug, not slug: slug is the project's name and is used below for the GitHub repository.
+    for module_slug in args.module:
+        add_module(files, modules[module_slug], warnings)
+        print("Module: " + modules[module_slug]["name"] + " (items added to the phase Exit Checklists)")
     write_project(project_dir, files, args.dry_run)
     if data_dir is not None:
         link_dataset(project_dir, data_dir, data_entries, args.dry_run)
