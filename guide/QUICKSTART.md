@@ -99,6 +99,8 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
    git checkout -b phase-2-business-analysis
    ```
 2. **Work.** Write notebooks and SQL. Fill in `docs/phase_0N_*.md` as you go, including Methods Explained.
+   Open Jupyter from the project's environment every time: `source .venv/bin/activate`, then `jupyter lab`. Started without it, Jupyter uses another Python (such as Anaconda's) that lacks the project's packages, and the first import fails.
+   Before editing a notebook anywhere outside Jupyter (VS Code, an AI assistant), close its tab in Jupyter, and reopen it from the file browser afterwards. An open tab saves over the file, and Reload from disk then loads the overwritten version.
 3. **Commit in small steps, staging files by name:**
    ```bash
    git add notebooks/02_business_analysis.ipynb docs/phase_02_business_analysis.md
@@ -130,10 +132,11 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | Every commit | The pre-commit hooks | Yes, on `git commit` | Large files, private keys, merge markers; notebook problems when a notebook changes; figures not in the outputs when README or `docs/` changes |
 | End of Phase 0 | `python3 tools/check_phase.py 0` | No | Wrong branch, hooks not installed, any hook failing on any file |
 | End of Phases 1–4 | `python3 tools/check_phase.py N` | No | All of the above, plus a notebook that fails when run top to bottom from a fresh kernel, and the chart check |
-| End of Phase 5 | `python3 tools/check_phase.py 5` | No | All of the above, plus figures in the write-up that no output holds, and template text, local paths, private notes or unused scaffolding left in the repository |
-| Any time, one notebook | `python3 tools/check_notebooks.py notebooks/<file>.ipynb` | No | Empty cells, cells run out of order, saved errors, local paths |
+| End of Phase 5 | `python3 tools/check_phase.py 5` | No | All of the above, plus figures in the write-up that no output holds, the Tableau workbook against the dashboard standards, and template text, author notes, local paths, private notes, unpinned packages or unused scaffolding left in the repository |
+| Any time, one notebook | `python3 tools/check_notebooks.py notebooks/<file>.ipynb` | No | Empty cells, cells run out of order, saved errors, local paths, outputs that change on every run |
 | Any time, the write-up | `python3 tools/check_figures.py .` | No | Figures in README, project page and executive summary not found in the outputs; causal and predictive wording listed for review |
 | Any time, the charts | `python3 tools/check_charts.py` | No | Kept charts missing from `docs/charts.md`, chart types that do not match their relationship, 3D charts, bar charts that do not start at zero |
+| Any time, the dashboard | `python3 tools/check_twbx.py` | No | Sheet names out of order, FIXED fields used as SUM, tooltips on KPI and text sheets, typed figures, millions formats with no decimal, dual-axis tooltips |
 
 `check_phase.py` changes nothing; it only reports. Add `--no-execute` when a notebook queries BigQuery or another paid service, and run those notebooks yourself from a restarted kernel instead. `python3 tools/check_phase.py --list` shows what each phase runs.
 
@@ -157,6 +160,18 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | `.gitkeep` | A placeholder file in a folder that now has files, or was never used | `git rm` it; for an unused folder, also remove its line from the README folder tree |
 | `no figures listed` | `.figures-allow` holds only its template comments | `git rm .figures-allow` |
 | `template placeholder value` | `.env.example` still has an example value such as `dataset_name` | Write the value the project uses (only for settings that are not secret) |
+| `author note or placeholder` | A note for the author or a template placeholder left in a notebook cell | Delete the line or fill it in, then restart and run all |
+| `template instruction` | A template sentence such as "Document how missing values were handled." left in a document | Replace it with what was done, or delete it |
+| `playbook reference` | `.gitignore`, `.pre-commit-config.yaml`, `.figures-allow` or `requirements.txt` cites the playbook | Delete the reference |
+| `no settings listed` | `.env.example` holds only its template comments; the project reads no settings | `git rm .env.example`; remove its README step and the `load_dotenv` lines |
+| `not pinned to an exact version` | `requirements.txt` lists packages without versions | `pip freeze`, then keep the packages the project imports, as `name==version` |
+| `output changes on every run` | A cell prints an object's memory address, so the notebook changes on each re-run | End the line with `;` or assign the result (`_ = ...`), re-run, save |
+| `used as SUM; use MIN` | A FIXED field is summed on a sheet | Right-click the pill → Measure → Minimum; save the workbook |
+| `tooltips are on` | A KPI or text sheet shows a tooltip | Worksheet → Tooltip → untick Show tooltips |
+| `typed figure` | A number is typed into dashboard text, a title or a label | Insert it from a field instead |
+| `millions with no decimal` | A number format in millions shows no decimal place | Format → Numbers → Currency (Custom), 1 decimal |
+| `dual-axis tooltip shows the axis field` | The tooltip repeats the axis field and its format | Show the value from a separate calculated field with its own default format |
+| `not NN - Type - Name` or `numbered after` | A sheet name breaks the numbering | Rename: KPIs, then charts, then tables, then text sheets |
 | `large files` hook fails | A file over 5 MB was staged, usually data | `git restore --staged <file>`; add its folder to `.gitignore` if needed |
 
 ---
@@ -165,12 +180,11 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 
 1. Write the executive summary first, then the README, project page and dashboard text from it.
    - README finding charts: `cp ~/analytics-playbook/templates/notebooks/report_charts_template.ipynb notebooks/05_report_charts.ipynb`, then replace the examples.
-   - Dashboard: follow `docs/house_style.md` (1366 × 768); export the preview to `assets/dashboard_preview.png`.
-2. Fill in `docs/published_surfaces.md`: every place the findings will appear (portfolio card, GitHub profile, resume, LinkedIn).
-3. Run `python3 tools/check_phase.py 5` until every line says PASS.
-4. Merge the Phase 5 pull request.
-5. Make the repository public on GitHub (Settings → General → Danger Zone → Change visibility).
-6. Update each surface in `docs/published_surfaces.md` and set its Last checked date.
+   - Dashboard: write the build guide from `~/analytics-playbook/templates/docs/tableau_build_guide_template.md` (a Word document kept outside the repository), follow `docs/house_style.md` (1366 × 768), and export the preview to `assets/dashboard_preview.png`. After publishing, check the dashboard on Tableau Public as well as in Desktop.
+2. Run `python3 tools/check_phase.py 5` until every line says PASS.
+3. Merge the Phase 5 pull request.
+4. Make the repository public on GitHub (Settings → General → Danger Zone → Change visibility).
+5. In its own pull request, fill in `docs/published_surfaces.md` (every place the findings appear, the figures each quotes, the date checked) and tick the After the Merge box in `docs/phase_05_reporting.md`.
 
 ---
 
@@ -184,8 +198,8 @@ git checkout -b chore-update-check-tools
 mkdir -p tools
 cp ~/analytics-playbook/tools/check_figures.py ~/analytics-playbook/tools/check_notebooks.py \
    ~/analytics-playbook/tools/check_publication.py ~/analytics-playbook/tools/check_phase.py \
-   ~/analytics-playbook/tools/check_charts.py tools/
-git add tools/ && git commit -m "chore: update check tools to playbook v3.6.3"
+   ~/analytics-playbook/tools/check_charts.py ~/analytics-playbook/tools/check_twbx.py tools/
+git add tools/ && git commit -m "chore: update check tools to the current playbook"
 ```
 
 The pre-commit hooks also need `.pre-commit-config.yaml`; copy it from `~/analytics-playbook/templates/pre-commit-config.yaml` to `.pre-commit-config.yaml` and run `pre-commit install`.
