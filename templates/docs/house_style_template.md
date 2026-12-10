@@ -21,6 +21,7 @@ Rules:
 
 1. One gold, `#D4AF37`, for text and marks. Project 8's design record also lists `#C9A84C`; it is not used.
 2. Gold marks one thing per chart: the finding the title states. Everything else is light grey or navy.
+   A highlight table is the exception: its cells are already shaded from white to navy by value, so it takes no gold. The subtitle (key line) states the finding as a figure from a field and says what the shading means ("darker = more revenue at risk"). An outline drawn over the cells is a floating object that does not stay fixed to them, so it is not used.
 3. Gold and light grey are close in lightness (1.49 : 1), so the gold mark is also labelled in text ("meets rules", "highest"). The finding never depends on colour alone.
 4. Red is reserved for severity (Chart Integrity). Add it under Departures only when the chart shows a severity.
 
@@ -42,9 +43,11 @@ The notebook reads this table by the names in the first column; keep the names a
 | Axis labels | Tableau Light | 8 pt | text |
 | Data labels, table text | Tableau Light | 9 pt | text |
 | Tooltip, first line | Tableau Bold | 9 pt | navy |
-| Tooltip, other lines | Tableau Light | 9 pt | text |
+| Tooltip labels | Tableau Light | 9 pt | text |
+| Tooltip values | Tableau Bold | 9 pt | navy |
 | Panel heading | Tableau Bold | 11 pt | gold |
 | Panel text | Tableau Light | 9 pt | blue-grey |
+| Panel figures | Tableau Bold | 9 pt | blue-grey |
 | Footer | Tableau Light | 8 pt | text, right-aligned |
 
 One font family (Tableau Bold and Tableau Light). No text below 8 pt.
@@ -82,7 +85,7 @@ From top to bottom:
 ## Insight and Recommendation Panels
 
 - Navy background, gold heading, blue-grey text, three bullets at most.
-- No typed figures: a figure in a panel comes from a calculated field (Chart Integrity).
+- No typed figures: a figure in a panel comes from a calculated field (Chart Integrity), in Tableau Bold so the reader finds it.
 
 ## Chart Treatment
 
@@ -101,7 +104,7 @@ From top to bottom:
 | Allow selection by category | Off | Same reason |
 | Background | Default white | Navy and text colour both meet the contrast ratio on white |
 
-The first line names the mark (bold, navy); the lines under it give its values (light, text colour). Fields shown in a tooltip must be on that sheet's marks card.
+The first line names the mark (Tableau Bold, navy). On each line under it, the label is Tableau Light in text colour and the value is Tableau Bold in navy, as in Project 8 and Tableau's default tooltip: the value is what a viewer hovers for. Fields shown in a tooltip must be on that sheet's marks card. KPI and text sheets have tooltips off.
 
 ---
 

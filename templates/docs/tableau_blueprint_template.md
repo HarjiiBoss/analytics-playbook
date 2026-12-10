@@ -41,6 +41,8 @@ Describe the primary decision this dashboard is intended to support.
 
 # Planned Visualizations
 
+Sheet names are `NN - Type - Name`, numbered KPIs first, then charts, then tables, then text sheets, so every chart is numbered before any table.
+
 | Worksheet | Visualization | Business Question Answered |
 |-----------|---------------|----------------------------|
 | | | |
@@ -59,7 +61,7 @@ Describe the primary decision this dashboard is intended to support.
 
 # Dashboard Layout
 
-Fixed size, 1366 × 768 px (`docs/house_style.md` → Dashboard Canvas and Layout). Sketch the layout below.
+Fixed size, 1366 × 768 px (`docs/house_style.md` → Dashboard Canvas and Layout), built from tiled containers, each renamed (`VC - Main`, then one `HC - <Row>` per row). Sketch the layout below.
 
 ```text
 +----------------------------------------------------------+
@@ -115,7 +117,7 @@ House style contrast ratios apply. Record how the gold mark is labelled in text,
 
 ## Layout Notes
 
-Record any layout or spacing decisions.
+Record any layout or spacing decisions, and each floating object with the reason it cannot be tiled.
 
 ---
 
@@ -126,6 +128,7 @@ Record any layout or spacing decisions.
 - [ ] Filters tested
 - [ ] Parameters tested
 - [ ] Tooltips reviewed
+- [ ] Checked on Tableau Public after publishing (fonts draw larger there; no text cut off or shown as #####)
 - [ ] Titles and annotations completed
 - [ ] Dashboard answers the intended business question
 - [ ] Performance acceptable
