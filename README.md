@@ -110,9 +110,10 @@ python3 tools/check_phase.py N
 | `check_phase.py` | Runs every check due at the end of a phase and lists unticked Exit Checklist boxes |
 | `check_notebooks.py` | Notebook problems: empty cells, cells out of order, saved errors, local paths, outputs that change on every run; with `--execute`, a run from a fresh kernel |
 | `check_figures.py` | Figures in the README and pages that no output holds; causal and predictive wording listed for review |
-| `check_publication.py` | Template text, author notes, local paths, private notes, unused scaffolding and unpinned packages left before the repository goes public |
+| `check_publication.py` | Template text, author notes, open boxes, stale documentation-index dates, local paths, private notes, unused scaffolding and unpinned packages left before the repository goes public |
 | `check_charts.py` | Kept charts missing from the chart register `docs/charts.md`, chart types that do not match their relationship (Chart Selection), 3D charts and bar charts that do not start at zero |
 | `check_twbx.py` | The saved Tableau workbook against the dashboard standards: sheet order, FIXED fields used as SUM, tooltips on KPI and text sheets, typed figures, millions formats, dual-axis tooltips |
+| `check_release.py` | For this repository only, before each release: version stamps, Last Updated, Version History, tools, README tree and templates agree |
 
 The pre-commit hooks run the notebook, figure and chart checks and a secrets scan on every commit. Learning notes are private: `new_project.py` starts them in `~/analyst-knowledge-base/08-learning-notes/<project>.md`, outside the project repository.
 
@@ -212,7 +213,8 @@ analytics-playbook/
 │   ├── check_notebooks.py
 │   ├── check_publication.py
 │   ├── check_charts.py
-│   └── check_twbx.py
+│   ├── check_twbx.py
+│   └── check_release.py
 │
 └── templates/
     ├── README_template.md

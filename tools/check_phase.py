@@ -18,9 +18,10 @@ What it runs:
     1-4    The Phase 0 checks, then every notebook run from a fresh kernel, then the charts
     5      The Phase 1-4 checks, then figures in text, the Tableau workbook and the publication check
 
-It also lists any unticked boxes left in the phase document's Exit Checklist. Those are a
-reminder, not a failure: some boxes do not apply to every project (an experiments-only
-rule in an observational project, for example), and only you can decide that.
+It also lists any unticked boxes left in the phase document's Exit Checklist. They are a
+reminder here, not a failure: only you can decide whether a box applies. A box that does not
+apply (an experiments-only rule in an observational project, for example) is ticked with the
+reason beside it. At the end of Phase 5, check_publication.py fails on any box still open.
 
 The fresh-kernel run re-executes every notebook. If a notebook queries a paid or
 rate-limited service (BigQuery, an API), that costs the same as running it yourself;
@@ -225,8 +226,8 @@ def main():
     if boxes is None:
         print("\n" + PHASE_DOCS[args.phase] + " not found; check its Exit Checklist by hand.")
     elif boxes:
-        print("\nUnticked in the " + PHASE_DOCS[args.phase] + " Exit Checklist (tick each one, "
-              "or note why it does not apply):")
+        print("\nUnticked in the " + PHASE_DOCS[args.phase] + " Exit Checklist (tick each one; for one "
+              "that does not apply, tick it and add the reason, e.g. \"(not applicable: no experiment)\"):")
         for b in boxes:
             print("  " + b)
     else:
