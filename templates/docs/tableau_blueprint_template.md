@@ -87,7 +87,8 @@ Fixed size, 1366 × 768 px (`docs/house_style.md` → Dashboard Canvas and Layou
 - Highlight actions
 - Drill-down
 - Tooltips: what each sheet's tooltip shows
-- Navigation buttons
+- Navigation buttons: only when there is more than one dashboard (`docs/house_style.md` → Dashboard Canvas and Layout); the current page's link in gold
+- Caveat notes: which chart carries which note, and the fields its figures come from
 
 Tooltip settings on every sheet (`docs/house_style.md` → Tooltips): Show tooltips on, Responsive; Include command buttons off; Allow selection by category off. Keep Only and Exclude would let a viewer change what the dashboard shows, so the titles would no longer match the marks.
 
