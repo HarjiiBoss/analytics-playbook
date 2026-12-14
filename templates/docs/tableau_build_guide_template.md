@@ -54,18 +54,20 @@ On every sheet: Format → Lines → grid lines, zero lines and dividers off (ex
 ```text
 DB01 - [Name]                          Fixed 1366 x 768, outer padding 8
 └── VC - Main                          vertical
-    ├── HC - Title Row                 height 64:  title text | filters, if any
+    ├── HC - Title Row                 height 64:  title text | filters or parameter control, if any (inside the band)
     ├── HC - KPI Row                   height 104: 01 | 02 | 03 | 04  (Distribute Contents Evenly)
     ├── HC - Chart Row                 height 276: main chart (fixed width) | supporting chart
     ├── HC - Bottom Row                height 244: table or third chart (fixed width) | Insight panel | Recommendation panel
-    └── Footer text                    height 16
+    └── Footer text                    height 16, background #DAE3F3 (footer_band), text right-aligned
 ```
 
 4. Drop each sheet into its row. Give the first sheet in a row a fixed width (drop-down → Edit Width…); the last object takes the rest.
 5. KPI row: container drop-down → Distribute Contents Evenly. Each KPI sheet: navy background, inner padding 8, outer padding 4.
-6. Panels are the object itself: a text object, or a vertical container `VC - Insight Panel` holding the heading text and the text sheets, with navy background and inner padding 12. No blank objects behind them.
-7. Show the sheet title on the dashboard for charts and tables only; KPI and text sheets show none.
-8. Floating objects are for true overlays only. Each floating object is recorded under Layout Notes in `docs/tableau_blueprint.md` with the reason.
+6. Chart cards: each chart and table sheet on the dashboard gets Layout → Background `#F5F5F5` (`card`), outer padding 4, inner padding 4, border none. Its title shows inside the card, top left. Marks that are not the finding are navy on a card (`docs/house_style.md` → Colour Palette, rule 5).
+7. Caveat notes: a text line inside the chart's sheet (an annotation or the sheet's caption area), Tableau Light italic 8 pt, its figures from fields.
+8. Panels are the object itself: a text object, or a vertical container `VC - Insight Panel` holding the heading text and the text sheets, with navy background and inner padding 12. No blank objects behind them.
+9. Show the sheet title on the dashboard for charts and tables only; KPI and text sheets show none.
+10. Floating objects are for true overlays only. Each floating object is recorded under Layout Notes in `docs/tableau_blueprint.md` with the reason.
 
 | Container or object | Fixed height | Fixed width | Inner padding | Background |
 |---------------------|-------------:|------------:|--------------:|------------|
