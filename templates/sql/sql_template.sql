@@ -30,86 +30,21 @@ Notes
 -- Example:
 {{SQL_ENVIRONMENT_EXAMPLE}}
 
+-- @step 1: [what this step builds]
 -- =============================================================================
--- Section 1 — Data Preparation
+-- [Why, and what one row is]
 -- =============================================================================
-
--- Purpose:
--- Describe what this section accomplishes.
 
 -- SQL goes here.
 
 
-
+-- @step 2: [check on step 1]
 -- =============================================================================
--- Section 2 — Analysis
+-- Row counts, duplicate keys, missing values, dates, or totals against the source.
 -- =============================================================================
-
--- Purpose:
--- Describe the analytical objective.
 
 -- SQL goes here.
 
-
-
--- =============================================================================
--- Section 3 — Validation
--- =============================================================================
-
--- Purpose:
--- Verify intermediate or final outputs.
-
--- Examples:
--- • Row counts
--- • Duplicate checks
--- • Missing values
--- • KPI reconciliation
-
--- SQL goes here.
-
-
-
--- =============================================================================
--- Section 4 — Output
--- =============================================================================
-
--- Purpose:
--- Produce the final result used for reporting, dashboards, or downstream analysis.
-
--- SQL goes here.
-
-
-
--- =============================================================================
--- Assumptions
--- =============================================================================
-
--- •
--- •
--- •
-
-
-
--- =============================================================================
--- Limitations
--- =============================================================================
-
--- •
--- •
--- •
-
-
-
--- =============================================================================
--- Related Documentation
--- =============================================================================
-
--- README.md
--- PROJECT_INFO.md
--- docs/phase_{{PHASE_NUMBER}}_{{PHASE_NAME}}.md
--- docs/data_dictionary.md
--- docs/assumption_register.md
--- docs/cleaning_log.md
 
 /*
 ===============================================================================

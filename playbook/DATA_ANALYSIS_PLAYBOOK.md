@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.18.0  
+**Current Version:** 3.19.0  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** December 2026
 
@@ -116,7 +116,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.16.1 | December 2026 | Fix from Project 12: with `--module`, `new_project.py` (v3.15.0 to v3.16.0) reused the name `slug` for the module loop, so the GitHub repository was created under the last module's name instead of the project's. The loop variable is renamed, and `check_release.py` now runs a dry run with every module and the GitHub step included, and checks the folder, repository and next steps carry the project's name. |
 | 3.17.0 | December 2026 | Dashboard and chart design from Project 8's dashboard and the Project 12 chart audit (`templates/docs/house_style_template.md`, the build-guide and blueprint templates, the report-chart notebook). Chart cards (`card` `#F5F5F5`, padding 4, no border) on a white page; marks that are not the finding are navy on a card, since light grey is 1.29 : 1 there; a `footer_band` strip; filters inside the title band; one dashboard by default, and navigation with the current page in gold when there are two; caveat notes inside the chart next to the mark. Report charts carry a source line, and interval whiskers a white outline so they show on navy and gold bars. Chart Integrity: no title claim resting on a segment under the minimum size, and own-scale panels say so. |
 | 3.17.1 | December 2026 | Template fixes from Project 12. `PROJECT_INFO.md` records the playbook version; the Phase 0 template loses its Concept Notes section (terms belong in the glossary, reasoning in Methods Explained); every Exit Checklist covers the README's Status line and the Status and Last Updated rows in `PROJECT_INFO.md`; `requirements.txt` lists `pypdf` for `check_figures.py`; `.gitignore` ignores Tableau recovery files (`*.twbr`); interval whiskers have the white outline on their caps as well as their lines. `new_project.py --module` no longer copies references to the private analyst-knowledge-base into projects. The GitHub About box is part of the Phase 5 publishing steps (Order of Work, After the Merge, Quick Start and its Word copy). The README lists Project 12. |
-| **3.18.0** | December 2026 | Check tools and Git tools from Project 12. `check_phase.py` (Phases 1–5) also checks the figures in the phase documents written so far, and fails on one no output holds: three rounding errors in Project 12 were merged because only the README, project page and executive summary were read. `check_figures.py` skips canvas sizes (1366 × 768); `check_publication.py` reports references to the private analyst-knowledge-base; `check_charts.py` skips `data/`; `check_twbx.py` accepts the level of an interval ("95% interval"). New `tools/sync_main.py`: after a merge it updates `main` and deletes the finished local branches, squash merges included (Branching Strategy); as a pre-push hook it warns when local `main` is behind GitHub. |
+| 3.18.0 | December 2026 | Check tools and Git tools from Project 12. `check_phase.py` (Phases 1–5) also checks the figures in the phase documents written so far, and fails on one no output holds: three rounding errors in Project 12 were merged because only the README, project page and executive summary were read. `check_figures.py` skips canvas sizes (1366 × 768); `check_publication.py` reports references to the private analyst-knowledge-base; `check_charts.py` skips `data/`; `check_twbx.py` accepts the level of an interval ("95% interval"). New `tools/sync_main.py`: after a merge it updates `main` and deletes the finished local branches, squash merges included (Branching Strategy); as a pre-push hook it warns when local `main` is behind GitHub. |
+| **3.19.0** | December 2026 | SQL and the loading notebook from Projects 11 and 12. New `new_project.py --sql-engine duckdb`: adds the package, and to the loading notebook a cell that runs a SQL file step by step (`run_step(n)` prints each step's title) and `check_dates_sql`, the same three date rules as `check_dates` run inside the database. The SQL template is divided by `-- @step N: title` lines for every engine, and its empty Assumptions, Limitations and Related Documentation blocks are gone (new section SQL in Steps). The Quick Start (and its Word copy) has a connection test for each engine, and the Phase 0 checklist asks for its version, date and result. |
 
 ---
 
@@ -455,7 +456,7 @@ Each rule records its value and its reason. Where a value is a judgement with no
 
 ### Project Setup
 
-Write a few lines of scope first (the question and decision, what the project must cover, what is out of scope), then create the project with `tools/new_project.py`, which builds the structure in Part V → Repository Standards from the templates. Add `--module <name>` when a Project-Type Module fits. Run it with `--dry-run` first.
+Write a few lines of scope first (the question and decision, what the project must cover, what is out of scope), then create the project with `tools/new_project.py`, which builds the structure in Part V → Repository Standards from the templates. Add `--module <name>` when a Project-Type Module fits, and `--sql-engine duckdb` when downloaded files are queried with DuckDB. Run it with `--dry-run` first.
 
 ---
 
@@ -467,7 +468,7 @@ Configure:
 - Virtual environment
 - Dependencies
 - Environment variables, when the project reads any (`.env`, not committed, with a committed `.env.example` listing the variable names without values; neither file is kept when the project reads no settings)
-- Database connection
+- Database connection, tested with the Quick Start's command for the engine; its version, date and result go in the Phase 0 document
 - Folder structure
 
 ---
@@ -651,7 +652,7 @@ After building the clean layer, compare it with the raw layer:
 - Category counts
 - Totals of numeric columns
 - Counts of values that failed type conversion
-- Date range: parsed dates fall inside the period the source documents, and they run in the same order as any ordered key (invoice or ID numbers); the notebook template's `check_dates` stops on either
+- Date range: parsed dates fall inside the period the source documents, and they run in the same order as any ordered key (invoice or ID numbers); the notebook template's `check_dates` (or `check_dates_sql`, inside DuckDB) stops on either
 
 Set the date format or locale explicitly at import. A date read in the wrong format can still load as a valid date with day and month swapped, and only days 1–12 survive; the rest arrive blank. A row count that drops sharply when blank dates are removed is a sign of this, not a cleaning result.
 
@@ -2147,6 +2148,21 @@ Where appropriate, use:
 - query optimisation
 
 Optimise queries only after correctness has been established.
+
+## SQL in Steps
+
+A SQL file is divided into numbered steps, each opened by a comment line that names it:
+
+```
+-- @step 4: date check
+```
+
+- A step builds one table, or checks one, so a problem is found at the step that caused it. The block under the line says why the step exists and what one row is.
+- Steps are numbered 1, 2, 3 and so on, in the order they run.
+- The line is an ordinary SQL comment, so the file still runs whole in any engine.
+- A notebook runs one step per cell with `run_step(n)`, then checks its result in the same cell or the next. `run_step` prints the step's title, so a reader sees what the cell did without opening the SQL file.
+- `new_project.py --sql-engine duckdb` puts the code for this in the loading notebook. A later notebook copies that cell and changes `SQL_PATH`, so every notebook uses the same version.
+- Dates are checked while they are still text: `check_dates_sql` in the database, or `check_dates` on a table loaded into pandas. Both apply the same rules.
 
 ---
 

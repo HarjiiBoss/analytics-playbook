@@ -42,6 +42,8 @@ This document records what was done and decided during Phase 0. The scoping deci
 | Configuration | `.env` (not committed) holds local settings. `.env.example` is committed as a template |
 | Connection test | |
 
+<!-- Connection test: the date, the engine's version, the command or notebook that ran it, and what it returned. Delete the database rows if the project uses none. -->
+
 ---
 
 # Issues and Resolutions
@@ -99,7 +101,7 @@ This document records what was done and decided during Phase 0. The scoping deci
 - [ ] Repository structure created
 - [ ] Development environment configured
 - [ ] Version control initialised and pushed
-- [ ] Database connection verified
+- [ ] Database connection verified: engine version, date and result recorded in Environment Setup
 
 ## Documentation
 
