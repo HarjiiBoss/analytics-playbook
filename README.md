@@ -81,6 +81,7 @@ Examples include:
 - SQL header template
 - Notebook template with the standard header
 - Tableau blueprint, house style and build-guide templates
+- Analysis notebook template, with plausibility checks
 - Report-charts notebook template
 - Chart register and published-surfaces templates
 - `.gitignore`, `.env.example` and the pre-commit configuration
@@ -109,7 +110,7 @@ python3 tools/check_phase.py N
 | `new_project.py` | Builds a project from the templates: folders, documents, notebook and SQL stubs, check tools, pre-commit hooks, the GitHub repository and a `phase-0-scoping` branch; `--module` adds a Project-Type Module's items to the phase Exit Checklists; `--sql-engine duckdb` adds DuckDB and the notebook code that runs SQL step by step |
 | `check_phase.py` | Runs every check due at the end of a phase, including the figures in the phase documents, and lists unticked Exit Checklist boxes |
 | `check_notebooks.py` | Notebook problems: empty cells, cells out of order, saved errors, local paths, outputs that change on every run; with `--execute`, a run from a fresh kernel |
-| `check_figures.py` | Figures in the README and pages that no output holds; causal and predictive wording listed for review |
+| `check_figures.py` | Figures in the README and pages that no output holds, or that may have been rounded twice; causal and predictive wording listed for review |
 | `check_publication.py` | Template text, author notes, open boxes, stale documentation-index dates, local paths, private notes and references, unused scaffolding and unpinned packages left before the repository goes public |
 | `check_charts.py` | Kept charts missing from the chart register `docs/charts.md`, chart types that do not match their relationship (Chart Selection), 3D charts and bar charts that do not start at zero |
 | `check_twbx.py` | The saved Tableau workbook against the dashboard standards: sheet order, FIXED fields used as SUM, tooltips on KPI and text sheets, typed figures, millions formats, dual-axis tooltips |
@@ -245,6 +246,7 @@ analytics-playbook/
     │
     ├── notebooks/
     │   ├── notebook_template.ipynb
+    │   ├── analysis_template.ipynb
     │   └── report_charts_template.ipynb
     │
     ├── phases/
