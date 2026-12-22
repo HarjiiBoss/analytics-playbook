@@ -18,6 +18,8 @@ What it does, in order:
      With --source bigquery (data that stays in BigQuery): adds the BigQuery packages,
      the BigQuery settings in .env.example, a SOURCE.txt to fill in, and the Warehouse
      Snapshot Check in the loading notebook in place of the checksum check.
+     With --sql-engine duckdb: adds the DuckDB package, and to the loading notebook the code
+     that runs the SQL file step by step and checks dates inside the database.
   4. Copies the playbook's check tools and sync_main.py into tools/ and writes .pre-commit-config.yaml, so the
      checks travel with the project (and run in CI later) without needing this repository.
   5. Initialises Git, installs the pre-commit hooks if pre-commit is available, and makes the
@@ -32,7 +34,7 @@ Examples:
   python3 tools/new_project.py --title "GA4 Ecommerce Funnel" --industry "Ecommerce" \
       --domain "Web Analytics" --visibility private
   python3 tools/new_project.py --title "Online Retail CRM Analysis" --domain "CRM Analytics" \
-      --data ~/datasets/online-retail-ii
+      --data ~/datasets/online-retail-ii --sql-engine duckdb
   python3 tools/new_project.py --title "GA4 E-Commerce Funnel & Retention Analysis" \
       --slug ga4-ecommerce-funnel-analysis --domain "Product Analytics" --source bigquery
   python3 tools/new_project.py --title "Freddie Mac Credit Risk" --domain "Credit Risk" --module credit-risk
@@ -53,7 +55,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PLAYBOOK_VERSION = "3.18.0"
+PLAYBOOK_VERSION = "3.19.0"
 DEFAULT_AUTHOR = "Taofeek Salami"
 FIRST_BRANCH = "phase-0-scoping"
 COMMIT_MESSAGE = "docs: initialise project scaffold from Playbook v" + PLAYBOOK_VERSION
@@ -93,6 +95,14 @@ Accessed:      """ + NOT_SET + """  (date of the first query)
 Coverage:      """ + NOT_SET + """  (tables and date range used)
 Snapshot:      data/raw/WAREHOUSE_SNAPSHOT.csv, written by the loading notebook on its first run
 """
+# SQL engines with their own notebook cells (Playbook Part V → SQL in Steps). An engine is added
+# here once a finished project has used it with SQL steps; for any other, install its package
+# with --extra-packages. {engine: packages}
+SQL_ENGINES = {"duckdb": ["duckdb"]}
+SQL_ENGINE_EXAMPLE = {
+    "duckdb": ("-- DuckDB: the notebook opens data/processed/{{DATABASE_FILE}}; there is no USE.\n"
+               "-- The notebook runs the numbered steps below, and nothing above the first one."),
+}
 # Added to .gitignore after the provenance-file lines: the snapshot is committed in place of a checksum.
 BIGQUERY_GITIGNORE = "!data/raw/WAREHOUSE_SNAPSHOT.csv\n"
 
@@ -287,14 +297,17 @@ def add_module(files, module, warnings):
         files[doc] = files[doc][:match.start()] + "\n" + block + files[doc][match.start():]
 
 
-def render_notebook(text, values, source="files"):
+def render_notebook(text, values, source="files", engine="none"):
     """Fill placeholders cell by cell, so a value containing quotes cannot break the JSON.
-    Cells marked for a data source (metadata playbook_source) are kept only for that source."""
+    Cells marked for a data source (metadata playbook_source) or a SQL engine (playbook_engine;
+    "none" for a project without one) are kept only for that source or engine."""
     notebook = json.loads(text)
     notebook["cells"] = [c for c in notebook["cells"]
-                         if c.get("metadata", {}).get("playbook_source", source) == source]
+                         if c.get("metadata", {}).get("playbook_source", source) == source
+                         and c.get("metadata", {}).get("playbook_engine", engine) == engine]
     for cell in notebook["cells"]:
         cell.get("metadata", {}).pop("playbook_source", None)
+        cell.get("metadata", {}).pop("playbook_engine", None)
         source = "".join(cell["source"])
         cell["source"] = render(source, values).splitlines(True)
     return json.dumps(notebook, indent=1, ensure_ascii=False) + "\n"
@@ -402,6 +415,9 @@ def parse_args():
     p.add_argument("--source", choices=SOURCES, default="files",
                    help="Where the data lives. files (default): downloaded files, checked by checksum. "
                         "bigquery: tables queried in BigQuery, checked against a table snapshot")
+    p.add_argument("--sql-engine", choices=sorted(SQL_ENGINES),
+                   help="SQL engine for downloaded files: adds its package, and to the loading notebook the "
+                        "code that runs the SQL file step by step and checks dates in SQL")
     p.add_argument("--notes-dir", default=str(DEFAULT_NOTES_DIR),
                    help="Private learning-notes folder (outside the project). Default: "
                         "~/analyst-knowledge-base/08-learning-notes")
@@ -471,11 +487,12 @@ def build_values(details):
     values["LAST_UPDATED"] = today
     values["DATE"] = today
     values["PLAYBOOK_VERSION"] = PLAYBOOK_VERSION
+    values["DATABASE_FILE"] = details["PROJECT_SLUG"].replace("-", "_") + ".duckdb"
     values.update(LATER_VALUES)
     return values
 
 
-def build_files(index, values, extra_packages, warnings, source="files"):
+def build_files(index, values, extra_packages, warnings, source="files", engine=None):
     """Return {output path: file text}. Nothing is written here."""
     # Template text that differs by data source (the SQL environment example, the
     # provenance files named in PROJECT_INFO, and the Phase 1 Provenance table and
@@ -484,6 +501,9 @@ def build_files(index, values, extra_packages, warnings, source="files"):
     values.update(SOURCE_TEXT[source])
     if source == "bigquery":
         extra_packages = ",".join(BIGQUERY_PACKAGES + [extra_packages])
+    if engine:
+        extra_packages = ",".join(SQL_ENGINES[engine] + [extra_packages])
+        values["SQL_ENVIRONMENT_EXAMPLE"] = render(SQL_ENGINE_EXAMPLE[engine], values)
     files = {}
 
     for names, output in DOCUMENTS:
@@ -527,7 +547,8 @@ def build_files(index, values, extra_packages, warnings, source="files"):
         filename, phase, purpose = NOTEBOOK_STUB
         merged = dict(values)
         merged.update({"NOTEBOOK_NAME": filename, "PHASE": phase, "NOTEBOOK_PURPOSE": purpose})
-        files["notebooks/" + filename] = render_notebook(notebook_template.read_text(encoding="utf-8"), merged, source)
+        files["notebooks/" + filename] = render_notebook(notebook_template.read_text(encoding="utf-8"), merged, source,
+                                                         engine or "none")
 
     for name in PROJECT_TOOLS:
         source = PLAYBOOK_ROOT / "tools" / name
@@ -664,6 +685,8 @@ def main():
     data_dir, data_entries = None, []
     if args.data and args.source != "files":
         sys.exit("--data is for downloaded files; leave it out with --source " + args.source + ".")
+    if args.sql_engine and args.source != "files":
+        sys.exit("--sql-engine is for downloaded files; --source " + args.source + " brings its own engine.")
     if args.data:
         data_dir = Path(args.data).expanduser().resolve()
         if not data_dir.is_dir():
@@ -674,8 +697,8 @@ def main():
     print(("\n" if args.data else "") + ("DRY RUN - nothing will be created\n" if args.dry_run else "") + "Project folder: " + str(project_dir))
     print("Templates: " + str(templates_dir))
 
-    print("Data source: " + args.source)
-    files = build_files(index, values, args.extra_packages, warnings, args.source)
+    print("Data source: " + args.source + (", SQL engine: " + args.sql_engine if args.sql_engine else ""))
+    files = build_files(index, values, args.extra_packages, warnings, args.source, args.sql_engine)
     # module_slug, not slug: slug is the project's name and is used below for the GitHub repository.
     for module_slug in args.module:
         add_module(files, modules[module_slug], warnings)
@@ -699,6 +722,9 @@ def main():
     if args.source == "bigquery":
         print("  3b. gcloud auth application-default login (once per computer), then fill GCP_PROJECT_ID and"
               " BQ_SOURCE_DATASET in .env, and data/raw/SOURCE.txt")
+    if args.sql_engine == "duckdb":
+        print("  3b. Connection test, with .venv active: python3 -c \"import duckdb; print(duckdb.__version__, "
+              "duckdb.connect().execute('SELECT 1').fetchall())\"")
     if data_dir is not None:
         print("  4. Complete PROJECT_INFO.md (Available Data from data/raw/SOURCE.txt) and docs/phase_00_setup.md")
     else:

@@ -78,6 +78,7 @@ PRIVATE_REFERENCE = re.compile(r"analyst-knowledge-base|financial-model-foundati
 SQL_TEMPLATE_TEXT = [
     re.compile(r"SQL goes here\."),
     re.compile(r"Describe (the purpose of this script|what this section accomplishes|the analytical objective)\."),
+    re.compile(r"\[(what this step builds|Why, and what one row is|check on step 1)\]"),
     re.compile(r"(Document important assumptions|Record dependencies where applicable)\."),
 ]
 # Check 6: notes for the author. Template instruction lines in notebooks (code comments and Markdown).

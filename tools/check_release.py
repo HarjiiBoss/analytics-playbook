@@ -20,7 +20,7 @@ It reports:
      new_project.py and this file), or a copied tool missing from tools/.
   5. A file in tools/ or templates/ missing from the README's repository tree.
   6. A template file that neither new_project.py nor the playbook names, so nothing uses it.
-  7. A new_project.py dry run, with every module and the GitHub step included, that does not
+  7. A new_project.py dry run, with every module, a SQL engine and the GitHub step included, that does not
      use the project's own name for the folder, the repository and the next steps. (v3.15.0
      named the repository after the last module; a test run with --no-github skipped the step
      that showed it.)
@@ -55,7 +55,7 @@ def dry_run_problems(new_project):
         # name it would use is printed: "gh repo create <name>", or the same command in a warning
         # when gh is not installed.
         cmd = [sys.executable, str(NEW_PROJECT), "--dry-run", "--title", title,
-               "--parent-dir", parent, "--notes-dir", parent]
+               "--parent-dir", parent, "--notes-dir", parent, "--sql-engine", "duckdb"]
         for module_slug in modules:
             cmd += ["--module", module_slug]
         result = subprocess.run(cmd, capture_output=True, text=True, stdin=subprocess.DEVNULL)

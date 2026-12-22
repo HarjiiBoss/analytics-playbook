@@ -72,6 +72,7 @@ Then, from `~/analytics-playbook`:
    ```
    Add `--module <name>` when a Project-Type Module fits the project (`--module credit-risk`, say): its items become boxes in each phase's Exit Checklist. `python3 tools/new_project.py --list-modules` lists the names.
    If the data stays in BigQuery instead of being downloaded, use `--source bigquery` in place of `--data`. It adds the BigQuery packages, the BigQuery settings in `.env.example`, a `data/raw/SOURCE.txt` to fill in, and a loading notebook that checks the tables against a snapshot instead of a checksum.
+   If you will query downloaded files with DuckDB, add `--sql-engine duckdb`. It adds the package, and to the loading notebook the code that runs `sql/01_data_preparation.sql` one step at a time (`run_step(1)`) and checks dates inside the database. For another engine, add its package yourself, for example `--extra-packages mysql-connector-python`.
 4. Go into the project and set up its Python environment:
    ```bash
    cd ~/projects/<project-name>
@@ -85,6 +86,20 @@ Then, from `~/analytics-playbook`:
    python3 tools/check_phase.py 0
    ```
    The first three lines should say PASS. The unticked boxes it lists are your Phase 0 to-do list.
+   Then test the database connection, with `.venv` active, and record the date, the engine's version and the result under Environment Setup in `docs/phase_00_setup.md`. A project with no database skips this.
+   DuckDB:
+   ```bash
+   python3 -c "import duckdb; print(duckdb.__version__, duckdb.connect().execute('SELECT 1').fetchall())"
+   ```
+   BigQuery (reads `GCP_PROJECT_ID` from `.env`):
+   ```bash
+   python3 -c "import os; from dotenv import load_dotenv; from google.cloud import bigquery; load_dotenv(); print(list(bigquery.Client(project=os.environ['GCP_PROJECT_ID']).query('SELECT 1').result()))"
+   ```
+   MySQL or PostgreSQL (reads `DATABASE_URL` from `.env`, for example `mysql+mysqlconnector://user:password@localhost/database`):
+   ```bash
+   python3 -c "import os, sqlalchemy as sa; from dotenv import load_dotenv; load_dotenv(); print(sa.create_engine(os.environ['DATABASE_URL']).connect().execute(sa.text('SELECT VERSION()')).fetchall())"
+   ```
+   In DuckDB 2.0, `con.sql(...).fetchone()` no longer works; use `.fetchall()` or `.df()`.
 6. You are now on the `phase-0-scoping` branch. Fill in `PROJECT_INFO.md` and `docs/phase_00_setup.md`.
 7. Your private learning notes file is at `~/analyst-knowledge-base/08-learning-notes/<project-name>.md`. Commit it in that repository, never in the project.
 

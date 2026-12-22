@@ -106,7 +106,7 @@ python3 tools/check_phase.py N
 
 | Tool | What it does |
 |---|---|
-| `new_project.py` | Builds a project from the templates: folders, documents, notebook and SQL stubs, check tools, pre-commit hooks, the GitHub repository and a `phase-0-scoping` branch; `--module` adds a Project-Type Module's items to the phase Exit Checklists |
+| `new_project.py` | Builds a project from the templates: folders, documents, notebook and SQL stubs, check tools, pre-commit hooks, the GitHub repository and a `phase-0-scoping` branch; `--module` adds a Project-Type Module's items to the phase Exit Checklists; `--sql-engine duckdb` adds DuckDB and the notebook code that runs SQL step by step |
 | `check_phase.py` | Runs every check due at the end of a phase, including the figures in the phase documents, and lists unticked Exit Checklist boxes |
 | `check_notebooks.py` | Notebook problems: empty cells, cells out of order, saved errors, local paths, outputs that change on every run; with `--execute`, a run from a fresh kernel |
 | `check_figures.py` | Figures in the README and pages that no output holds; causal and predictive wording listed for review |
