@@ -124,7 +124,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
    git add notebooks/02_business_analysis.ipynb docs/phase_02_business_analysis.md
    git commit -m "feat: churn rate by tenure band"
    ```
-   Avoid `git add -A` and `git add .`. They also stage scratch notebooks, `.DS_Store` and data files that happen to be in the folder. The pre-commit hooks run on every commit. If a hook fails, the commit did not happen: fix what it names and commit again.
+   Avoid `git add -A` and `git add .`. They also stage scratch notebooks, `.DS_Store` and data files that happen to be in the folder. The pre-commit hooks run on every commit. If a hook fails, the commit did not happen: fix what it names and commit again. Another hook refuses a commit made directly on `main`.
 4. **End of phase.** In each notebook you changed: restart the kernel, run all cells, save. Then:
    ```bash
    python3 tools/check_phase.py 2
@@ -148,6 +148,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | When | Command (from the project folder) | Runs by itself? | What it catches |
 |---|---|---|---|
 | Every commit | The pre-commit hooks | Yes, on `git commit` | Large files, private keys, API tokens and passwords, merge markers; notebook problems when a notebook changes; figures not in the outputs when README or `docs/` changes |
+| Every commit | The hook on `main` | Yes, on `git commit` | A commit made directly on `main`, for example after a skipped `git switch -c`. Nothing is committed and the changes stay in place |
 | Every push | The pre-push hook | Yes, on `git push` | Local `main` behind GitHub. A warning only; the push goes ahead |
 | Every push, on GitHub | GitHub Actions (`.github/workflows/checks.yml`) | Yes, after `git push` | The commit hooks again on every file, and figures in the phase documents; once the repository is public, also the Tableau workbook and publication checks |
 | End of Phase 0 | `python3 tools/check_phase.py 0` | No | Wrong branch, hooks not installed, any hook failing on any file |
@@ -198,6 +199,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | `unticked box` | A box is still open in a published document (an Exit Checklist, the blueprint's Validation Checklist, a review checklist) | Tick it when done; for one that does not apply, tick it and add the reason, for example "(not applicable: no experiment)" |
 | `documentation_index.md: ... Last Updated` or `is 'In Progress'` | The index's date is older than the file's last change, or a document is not marked Complete | Update the date and status; remove the row for a document the project does not use |
 | `private reference` | A published file names the private knowledge base or one of its files | Delete the reference; state the point in the document itself, or cite a public source |
+| `Stopped: you are on main` | The branch step was skipped | `git switch -c <branch-name>`, then the same `git commit` again |
 | `local main is N commit(s) behind GitHub` | A pull request was merged and this clone has not caught up | `python3 tools/sync_main.py` before the next branch |
 | `refusing to allow an OAuth App to create or update workflow` | The GitHub login on this computer may not push workflow files | `gh auth refresh -h github.com -s workflow`, then push again |
 | `is in no public document of` | A post or carousel quotes a figure its project does not state | Correct the post from the project. If the figure is right (a sum, or a value only in an output file), add it to `.figures-allow` in the content folder with its calculation |
@@ -234,6 +236,13 @@ git add tools/ && git commit -m "chore: update check tools to the current playbo
 ```
 
 The pre-commit hooks also need `.pre-commit-config.yaml`; copy it from `~/analytics-playbook/templates/pre-commit-config.yaml` to `.pre-commit-config.yaml` and run `pre-commit install`, which sets up the commit and push hooks. For the checks on GitHub, copy `~/analytics-playbook/templates/github-checks.yml` to `.github/workflows/checks.yml`.
+
+The hook that refuses commits on `main` lives in the `.git` folder, which is never pushed. Add it once to every older project and every new clone, the portfolio site and profile README included; `--list` only shows which repositories it would reach:
+
+```bash
+python3 ~/analytics-playbook/tools/protect_main.py --all --list
+python3 ~/analytics-playbook/tools/protect_main.py --all
+```
 
 Projects made before v3.6.8 also need the chart register: copy `~/analytics-playbook/templates/docs/charts_template.md` to `docs/charts.md` and add a row for each kept chart.
 
