@@ -9,7 +9,8 @@ What it does, in order:
   1. Reads the reader-facing text: README.md, docs/index.html and docs/executive_summary.md
      by default, or the files given with --text.
   2. Pulls out every significant number: decimals, percentages, money, values with K/M/x/pp,
-     and whole numbers of three or more digits. Years (1900-2099) are skipped.
+     and whole numbers of three or more digits. Years (1900-2099) and canvas or image sizes
+     (1366 × 768) are skipped.
   3. Collects every number from the outputs: notebook outputs and code, SQL code, CSV, TXT,
      JSON and PDF files, and the numeric cells of Excel workbooks, anywhere in the project
      (PDFs need pypdf or pdftotext; workbooks need openpyxl). Not used as evidence: Markdown
@@ -63,6 +64,8 @@ SKIP_DIRS = {".git", ".ipynb_checkpoints", "__pycache__", ".venv", "venv", "node
 # A number in text: optional currency, digits with optional thousands commas and decimals,
 # optional unit. Unicode minus and en dash are treated as signs or range separators.
 TEXT_NUMBER = re.compile(r"(?<![\w.])([£$€]?)(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s?(%|pp|[KMB]\b|×|x\b)?")
+# A size such as 1366 × 768: a setting, not a finding.
+SIZE = re.compile(r"(?<![\d.,])\d{3,4}\s?[×x]\s?\d{3,4}(?![\d.,]\d)")
 # A number in evidence files: plain digits, optional decimals and exponent
 # Thousands commas are accepted only in groups of three, so "3875,1655,42.71" in a CSV row is
 # read as three numbers, not one.
@@ -81,6 +84,7 @@ def visible_text(path):
         raw = re.sub(r"\]\([^)]*\)", "]", raw)          # drop Markdown link targets
         raw = re.sub(r"!\[[^\]]*\]", " ", raw)          # drop image alt text markers
     raw = re.sub(r"https?://\S+", " ", raw)             # numbers inside URLs are not figures
+    raw = SIZE.sub(" ", raw)
     return re.sub(r"\s+", " ", raw)
 
 

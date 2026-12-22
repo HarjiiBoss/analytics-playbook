@@ -118,11 +118,11 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
    git push -u origin phase-2-business-analysis
    ```
    Open the pull request on GitHub. The template lists the checks. Squash-merge it, then delete the branch.
-7. **Back to main** before the next phase:
+7. **Back to main** before the next phase, once the branch is deleted on GitHub:
    ```bash
-   git checkout main && git pull
-   git branch -D phase-2-business-analysis
+   python3 tools/sync_main.py
    ```
+   It updates `main` and deletes the local branches whose changes are in it. If it stops or keeps a branch, it says why. In a repository without a `tools/` folder, run `python3 ~/analytics-playbook/tools/sync_main.py`.
 
 ---
 
@@ -131,9 +131,10 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | When | Command (from the project folder) | Runs by itself? | What it catches |
 |---|---|---|---|
 | Every commit | The pre-commit hooks | Yes, on `git commit` | Large files, private keys, API tokens and passwords, merge markers; notebook problems when a notebook changes; figures not in the outputs when README or `docs/` changes |
+| Every push | The pre-push hook | Yes, on `git push` | Local `main` behind GitHub. A warning only; the push goes ahead |
 | End of Phase 0 | `python3 tools/check_phase.py 0` | No | Wrong branch, hooks not installed, any hook failing on any file |
-| End of Phases 1–4 | `python3 tools/check_phase.py N` | No | All of the above, plus a notebook that fails when run top to bottom from a fresh kernel, and the chart check |
-| End of Phase 5 | `python3 tools/check_phase.py 5` | No | All of the above, plus figures in the write-up that no output holds, the Tableau workbook against the dashboard standards, and template text, author notes, open boxes, stale index dates, local paths, private notes, unpinned packages or unused scaffolding left in the repository |
+| End of Phases 1–4 | `python3 tools/check_phase.py N` | No | All of the above, plus a notebook that fails when run top to bottom from a fresh kernel, figures in the phase documents that no output holds, and the chart check |
+| End of Phase 5 | `python3 tools/check_phase.py 5` | No | All of the above, plus figures in the write-up that no output holds, the Tableau workbook against the dashboard standards, and template text, author notes, open boxes, stale index dates, local paths, private notes and references, unpinned packages or unused scaffolding left in the repository |
 | Any time, one notebook | `python3 tools/check_notebooks.py notebooks/<file>.ipynb` | No | Empty cells, cells run out of order, saved errors, local paths, outputs that change on every run |
 | Any time, the write-up | `python3 tools/check_figures.py .` | No | Figures in README, project page and executive summary not found in the outputs; causal and predictive wording listed for review |
 | Any time, the charts | `python3 tools/check_charts.py` | No | Kept charts missing from `docs/charts.md`, chart types that do not match their relationship, 3D charts, bar charts that do not start at zero |
@@ -176,6 +177,8 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | `detect secrets` hook fails | A token or password-like value is in a staged file | Remove it, keep it in `.env` instead, and replace the token at its provider if it was real. If it is not a secret, end the line with `# pragma: allowlist secret` |
 | `unticked box` | A box is still open in a published document (an Exit Checklist, the blueprint's Validation Checklist, a review checklist) | Tick it when done; for one that does not apply, tick it and add the reason, for example "(not applicable: no experiment)" |
 | `documentation_index.md: ... Last Updated` or `is 'In Progress'` | The index's date is older than the file's last change, or a document is not marked Complete | Update the date and status; remove the row for a document the project does not use |
+| `private reference` | A published file names the private knowledge base or one of its files | Delete the reference; state the point in the document itself, or cite a public source |
+| `local main is N commit(s) behind GitHub` | A pull request was merged and this clone has not caught up | `python3 tools/sync_main.py` before the next branch |
 | `large files` hook fails | A file over 5 MB was staged, usually data | `git restore --staged <file>`; add its folder to `.gitignore` if needed |
 
 ---
@@ -203,11 +206,12 @@ git checkout -b chore-update-check-tools
 mkdir -p tools
 cp ~/analytics-playbook/tools/check_figures.py ~/analytics-playbook/tools/check_notebooks.py \
    ~/analytics-playbook/tools/check_publication.py ~/analytics-playbook/tools/check_phase.py \
-   ~/analytics-playbook/tools/check_charts.py ~/analytics-playbook/tools/check_twbx.py tools/
+   ~/analytics-playbook/tools/check_charts.py ~/analytics-playbook/tools/check_twbx.py \
+   ~/analytics-playbook/tools/sync_main.py tools/
 git add tools/ && git commit -m "chore: update check tools to the current playbook"
 ```
 
-The pre-commit hooks also need `.pre-commit-config.yaml`; copy it from `~/analytics-playbook/templates/pre-commit-config.yaml` to `.pre-commit-config.yaml` and run `pre-commit install`.
+The pre-commit hooks also need `.pre-commit-config.yaml`; copy it from `~/analytics-playbook/templates/pre-commit-config.yaml` to `.pre-commit-config.yaml` and run `pre-commit install`, which sets up the commit and push hooks.
 
 Projects made before v3.6.8 also need the chart register: copy `~/analytics-playbook/templates/docs/charts_template.md` to `docs/charts.md` and add a row for each kept chart.
 

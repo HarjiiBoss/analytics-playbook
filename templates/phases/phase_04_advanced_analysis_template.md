@@ -114,7 +114,7 @@ Proceed only when:
 - [ ] `PROJECT_INFO.md` updated: Status and Last Updated rows in Project Overview
 - [ ] `docs/documentation_index.md` statuses and dates, and `docs/project_glossary.md` terms, updated
 - [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
-- [ ] `python3 tools/check_phase.py 4` passes (includes every notebook run from a fresh kernel)
+- [ ] `python3 tools/check_phase.py 4` passes (includes every notebook run from a fresh kernel, and the figures in the phase documents)
 
 ---
 

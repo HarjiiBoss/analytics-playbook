@@ -18,7 +18,7 @@ What it does, in order:
      With --source bigquery (data that stays in BigQuery): adds the BigQuery packages,
      the BigQuery settings in .env.example, a SOURCE.txt to fill in, and the Warehouse
      Snapshot Check in the loading notebook in place of the checksum check.
-  4. Copies the playbook's check tools into tools/ and writes .pre-commit-config.yaml, so the
+  4. Copies the playbook's check tools and sync_main.py into tools/ and writes .pre-commit-config.yaml, so the
      checks travel with the project (and run in CI later) without needing this repository.
   5. Initialises Git, installs the pre-commit hooks if pre-commit is available, and makes the
      first commit on main.
@@ -53,7 +53,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PLAYBOOK_VERSION = "3.17.1"
+PLAYBOOK_VERSION = "3.18.0"
 DEFAULT_AUTHOR = "Taofeek Salami"
 FIRST_BRANCH = "phase-0-scoping"
 COMMIT_MESSAGE = "docs: initialise project scaffold from Playbook v" + PLAYBOOK_VERSION
@@ -100,7 +100,7 @@ BIGQUERY_GITIGNORE = "!data/raw/WAREHOUSE_SNAPSHOT.csv\n"
 # pre-commit hooks call them there. A project keeps the version it was created with;
 # to update one, copy the newer file across in its own pull request.
 PROJECT_TOOLS = ["check_figures.py", "check_notebooks.py", "check_publication.py", "check_phase.py",
-                 "check_charts.py", "check_twbx.py"]
+                 "check_charts.py", "check_twbx.py", "sync_main.py"]
 
 # Private learning notes (Playbook Part V → Public and Private Content) live in the private
 # analyst-knowledge-base repository (formerly financial-model-foundation), one file per project, made from its _template.md.
