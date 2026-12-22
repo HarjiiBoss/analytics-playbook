@@ -125,8 +125,9 @@ The pre-commit hooks run the notebook, figure and chart checks and a secrets sca
 - [Cookie Cats A/B Test](https://github.com/HarjiiBoss/cookie-cats-ab-test) (Project 9)
 - [GA4 E-Commerce Funnel & Retention Analysis](https://github.com/HarjiiBoss/ga4-ecommerce-funnel-analysis) (Project 10)
 - [Online Retail CRM Analytics](https://github.com/HarjiiBoss/online-retail-crm-analytics) (Project 11)
+- [Mortgage Credit Risk & Expected Loss](https://github.com/HarjiiBoss/mortgage-credit-risk-expected-loss) (Project 12)
 
-Each one follows the phases, checks and documentation standards of the version it was built with; its Project-Type Module in the playbook comes from it.
+Each one follows the phases, checks and documentation standards of the version it was built with. The Project-Type Modules come from Projects 8 to 11.
 
 ---
 

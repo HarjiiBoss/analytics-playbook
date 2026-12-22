@@ -53,7 +53,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PLAYBOOK_VERSION = "3.17.0"
+PLAYBOOK_VERSION = "3.17.1"
 DEFAULT_AUTHOR = "Taofeek Salami"
 FIRST_BRANCH = "phase-0-scoping"
 COMMIT_MESSAGE = "docs: initialise project scaffold from Playbook v" + PLAYBOOK_VERSION
@@ -241,9 +241,11 @@ def find_template(index, accepted_names):
 
 
 def read_modules(playbook_file=PLAYBOOK_FILE):
-    """{slug: {"name", "method", "phases": {N: [item, ...]}}} from the playbook's Project-Type Modules.
+    """{slug: {"name", "phases": {N: [item, ...]}}} from the playbook's Project-Type Modules.
     The slug is the name before any bracket or comma, in lower case with hyphens:
-    "Credit Risk, from Project 8" -> credit-risk."""
+    "Credit Risk, from Project 8" -> credit-risk.
+    A module's "Method detail" line is not read: it points to a private repository, which readers of a
+    public project cannot open."""
     if not playbook_file.is_file():
         return {}
     text = playbook_file.read_text(encoding="utf-8")
@@ -257,7 +259,6 @@ def read_modules(playbook_file=PLAYBOOK_FILE):
         heading, _, body = block.partition("\n")
         name = heading[3:].split(", from Project")[0].strip()
         slug = slugify(re.split(r"[(,]", name)[0])
-        method = re.search(r"^Method detail: (.+)$", body, re.M)
         phases, current = {}, None
         for line in body.splitlines():
             group = re.match(r"\*\*Phase (\d)\*\*", line.strip())
@@ -265,7 +266,7 @@ def read_modules(playbook_file=PLAYBOOK_FILE):
                 current = int(group.group(1))
             elif current is not None and line.startswith("- "):
                 phases.setdefault(current, []).append(line[2:].strip())
-        modules[slug] = {"name": name, "method": method.group(1).strip() if method else "", "phases": phases}
+        modules[slug] = {"name": name, "phases": phases}
     return modules
 
 
@@ -277,7 +278,6 @@ def add_module(files, module, warnings):
             warnings.append("No " + str(doc) + " for the " + module["name"] + " module's Phase " + str(phase) + " items.")
             continue
         block = ("\n## " + module["name"] + " module\n\n"
-                 + ("Method detail: " + module["method"] + "\n\n" if module["method"] and phase == 0 else "")
                  + "\n".join("- [ ] " + item for item in items))
         # The Exit Checklist ends where "---" and "# Phase Outcome" follow; the block goes just before.
         match = re.search(r"\n+---\s*\n+# Phase Outcome", files[doc])

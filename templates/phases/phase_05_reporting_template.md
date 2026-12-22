@@ -130,7 +130,8 @@ The project is complete only when:
 ## Documentation
 
 - [ ] Methods Explained filled in for every method, rule or definition used in this phase
-- [ ] README updated: Progress, Reproducibility steps and Documentation table
+- [ ] README updated: Status line, Progress, Reproducibility steps and Documentation table
+- [ ] `PROJECT_INFO.md` updated: Status and Last Updated rows in Project Overview
 - [ ] `docs/documentation_index.md` statuses and dates, and `docs/project_glossary.md` terms, updated
 - [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
 - [ ] `python3 tools/check_phase.py 5` passes (adds figures in text, the Tableau workbook and the publication check)
@@ -147,4 +148,5 @@ The project is complete only when:
 
 Done once the Phase 5 pull request is merged and the repository is public, in its own pull request. `check_phase.py` does not list these boxes.
 
+- [ ] GitHub About box filled in: description, project page link and topics
 - [ ] `docs/published_surfaces.md` filled in, each surface checked and dated

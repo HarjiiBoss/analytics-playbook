@@ -106,7 +106,7 @@ A caveat that changes how one mark is read (too few cases to trust, a definition
 
 - No gridlines, no borders; remove legends and axes that repeat a label.
 - Bar charts start at zero; a diverging bar is centred on zero.
-- Intervals are thin text-coloured whiskers, drawn behind the labels, with a white outline so they stay visible where they cross a navy or gold bar (text on navy is 1.3 : 1). Report charts: a 3 pt white stroke under the 1 pt whisker line (matplotlib `path_effects`), on the whisker lines only, not the caps. Tableau: the whisker on a dual axis, a 3 pt white line under a 1 pt text-colour line.
+- Intervals are thin text-coloured whiskers, drawn behind the labels, with a white outline so they stay visible where they cross a navy or gold bar (text on navy is 1.3 : 1). Report charts: a 3 pt white stroke under the 1 pt whisker line (matplotlib `path_effects`), on the caps as well as the lines, so a cap inside a navy bar stays visible. Tableau: the whisker on a dual axis, a 3 pt white line under a 1 pt text-colour line.
 
 ---
 

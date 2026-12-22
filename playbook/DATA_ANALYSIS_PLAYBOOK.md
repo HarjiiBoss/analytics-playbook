@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.17.0  
+**Current Version:** 3.17.1  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** December 2026
 
@@ -114,7 +114,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.15.1 | December 2026 | Audit fixes: the README lists the projects built with the playbook (Projects 8 to 11) and the companion repository by its current name (analyst-knowledge-base), and the repository has its MIT `LICENSE`. The Directory Structure and Documentation Standards list every file `new_project.py` creates; Dashboard Build Standards, the Phase 5 Exit Checklist and the pull request template name `check_twbx.py`; the pull request template points to `check_rows`; the README template's tree and Reproducibility steps cover `tools/`, `data/raw/` and Jupyter from the `.venv`. |
 | 3.16.0 | December 2026 | From the second Project 11 audit. `check_publication.py` reports boxes left unticked in published documents (a box that does not apply is ticked with its reason) and documentation-index rows not Complete or dated before the file's last change. New `tools/check_release.py`, kept in this repository, checks each release: Current Version, Last Updated, the bold Version History row, `PLAYBOOK_VERSION` and the Word Quick Start footer agree, every tool is copied and every tool and template is in the README tree and used. Phase 0 names the scope and `--module`; `.env.example` only while settings are read; Security names the secrets hook; Quality Assurance and Standard Deliverables follow the current checks. |
 | 3.16.1 | December 2026 | Fix from Project 12: with `--module`, `new_project.py` (v3.15.0 to v3.16.0) reused the name `slug` for the module loop, so the GitHub repository was created under the last module's name instead of the project's. The loop variable is renamed, and `check_release.py` now runs a dry run with every module and the GitHub step included, and checks the folder, repository and next steps carry the project's name. |
-| **3.17.0** | December 2026 | Dashboard and chart design from Project 8's dashboard and the Project 12 chart audit (`templates/docs/house_style_template.md`, the build-guide and blueprint templates, the report-chart notebook). Chart cards (`card` `#F5F5F5`, padding 4, no border) on a white page; marks that are not the finding are navy on a card, since light grey is 1.29 : 1 there; a `footer_band` strip; filters inside the title band; one dashboard by default, and navigation with the current page in gold when there are two; caveat notes inside the chart next to the mark. Report charts carry a source line, and interval whiskers a white outline so they show on navy and gold bars. Chart Integrity: no title claim resting on a segment under the minimum size, and own-scale panels say so. |
+| 3.17.0 | December 2026 | Dashboard and chart design from Project 8's dashboard and the Project 12 chart audit (`templates/docs/house_style_template.md`, the build-guide and blueprint templates, the report-chart notebook). Chart cards (`card` `#F5F5F5`, padding 4, no border) on a white page; marks that are not the finding are navy on a card, since light grey is 1.29 : 1 there; a `footer_band` strip; filters inside the title band; one dashboard by default, and navigation with the current page in gold when there are two; caveat notes inside the chart next to the mark. Report charts carry a source line, and interval whiskers a white outline so they show on navy and gold bars. Chart Integrity: no title claim resting on a segment under the minimum size, and own-scale panels say so. |
+| **3.17.1** | December 2026 | Template fixes from Project 12. `PROJECT_INFO.md` records the playbook version; the Phase 0 template loses its Concept Notes section (terms belong in the glossary, reasoning in Methods Explained); every Exit Checklist covers the README's Status line and the Status and Last Updated rows in `PROJECT_INFO.md`; `requirements.txt` lists `pypdf` for `check_figures.py`; `.gitignore` ignores Tableau recovery files (`*.twbr`); interval whiskers have the white outline on their caps as well as their lines. `new_project.py --module` no longer copies references to the private analyst-knowledge-base into projects. The GitHub About box is part of the Phase 5 publishing steps (Order of Work, After the Merge, Quick Start and its Word copy). The README lists Project 12. |
 
 ---
 
@@ -955,6 +956,7 @@ A technically excellent analysis has little value if stakeholders cannot underst
 2. Build the README, dashboard text and presentation from the executive summary, so every deliverable says the same thing.
 3. Draw the README's finding charts in `notebooks/05_report_charts.ipynb`, and plan the dashboard before building it (Part V → Dashboard Build Standards).
 4. Before making the repository public, scan the full Git history for secrets (not only the current files) and run every notebook from a restarted kernel.
+5. Once the repository is public, fill in its GitHub About box (description, project page link, topics) and `docs/published_surfaces.md`.
 
 ---
 
@@ -1084,7 +1086,7 @@ Method detail: analyst-knowledge-base `05-product-analytics/06-funnel-activation
 
 ## CRM (customer transactions, no contract), from Project 11
 
-Method detail: analyst-knowledge-base `06-crm-analytics/` (`01-rfm-segmentation.md`, `05-probabilistic-clv.md`, `07-clustering-segmentation.md`, `03-customer-value-revenue-risk.md`) and `05-product-analytics/02-cohort-retention-modeling.md`.
+Method detail: analyst-knowledge-base `06-crm-analytics/` (`01-rfm-segmentation.md`, `05-probabilistic-clv.md`, `07-clustering-segmentation.md`, `03-customer-value-revenue-risk.md`, `06-campaign-measurement.md`) and `05-product-analytics/02-cohort-retention-modeling.md`.
 
 **Phase 0**
 - Define the customer and the purchase before any count. A customer is a customer ID; rows without one stay in business totals, are left out of customer analysis, and their share of rows and revenue is reported. A purchase is a buying occasion (for example a customer-day with at least one valid product line), not an invoice: one basket split across invoices would inflate frequency and create gaps of zero days. Plan a sensitivity check with purchases counted as invoices.
@@ -1121,7 +1123,7 @@ Method detail: analyst-knowledge-base `06-crm-analytics/` (`01-rfm-segmentation.
 
 **Phase 5**
 - Report P(alive), customer value and revenue at risk as model estimates, and revenue at risk as an upper bound, with its sensitivity to the purchase definition beside it.
-- Segment actions are standard CRM practice, not findings. The data shows where revenue and risk sit; whether a contact changes behaviour needs a holdout test (analyst-knowledge-base `06-crm-analytics/06-campaign-measurement.md`), so recommend what to test, not the gain.
+- Segment actions are standard CRM practice, not findings. The data shows where revenue and risk sit; whether a contact changes behaviour needs a holdout test, so recommend what to test, not the gain.
 
 ---
 

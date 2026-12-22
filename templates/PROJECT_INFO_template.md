@@ -13,6 +13,7 @@
 | Industry | {{INDUSTRY}} |
 | Analytics Domain | {{ANALYTICS_DOMAIN}} |
 | Project Type | {{PROJECT_TYPE}} |
+| Playbook | v{{PLAYBOOK_VERSION}} |
 | Status | Phase 0 — Scoping |
 | Author | {{AUTHOR}} |
 | Date Created | {{DATE_CREATED}} |

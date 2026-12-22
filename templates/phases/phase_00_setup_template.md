@@ -54,12 +54,6 @@ This document records what was done and decided during Phase 0. The scoping deci
 
 ---
 
-# Concept Notes
-
-<!-- Short explanations of concepts used for the first time in this project, written for a reader who has not met them. Delete this section if not needed. -->
-
----
-
 # Methods Explained
 
 <!-- The reasoning behind this phase's choices, written for a reviewer such as a hiring manager or a client's analyst (Playbook Part V → Reasoning in the Project Files). One block per method, rule or definition; state each point once, plainly. This is a decision record, not a tutorial: background on how a method works belongs in analyst-knowledge-base. Delete the example block if the phase used none. -->
@@ -110,7 +104,8 @@ This document records what was done and decided during Phase 0. The scoping deci
 ## Documentation
 
 - [ ] PROJECT_INFO.md completed
-- [ ] README initialised: Progress, Reproducibility steps and Documentation table
+- [ ] README initialised: Status line, Progress, Reproducibility steps and Documentation table
+- [ ] `PROJECT_INFO.md` updated: Status and Last Updated rows in Project Overview
 - [ ] `docs/documentation_index.md` statuses and dates, and `docs/project_glossary.md` terms, updated
 - [ ] Phase documentation updated
 - [ ] Assumption register started
