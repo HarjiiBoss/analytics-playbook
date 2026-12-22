@@ -157,6 +157,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | Any time, the write-up | `python3 tools/check_figures.py .` | No | Figures in README, project page and executive summary not found in the outputs, or that may have been rounded twice; causal and predictive wording listed for review |
 | Any time, the charts | `python3 tools/check_charts.py` | No | Kept charts missing from `docs/charts.md`, chart types that do not match their relationship, 3D charts, bar charts that do not start at zero |
 | Any time, the dashboard | `python3 tools/check_twbx.py` | No | Sheet names out of order, FIXED fields used as SUM, tooltips on KPI and text sheets, typed figures, millions formats with no decimal, dual-axis tooltips |
+| After a page, post or figure outside the projects changes | `python3 tools/check_published.py surfaces`, or `posts ~/analyst-knowledge-base/09-content` (both from `~/analytics-playbook`) | No | Figures on the site card, profile README, carousels and calendar posts that the project does not hold, or that `docs/published_surfaces.md` misses; a playbook card behind the current version |
 
 `check_phase.py` changes nothing; it only reports. Add `--no-execute` when a notebook queries BigQuery or another paid service, and run those notebooks yourself from a restarted kernel instead. `python3 tools/check_phase.py --list` shows what each phase runs.
 
@@ -199,6 +200,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | `private reference` | A published file names the private knowledge base or one of its files | Delete the reference; state the point in the document itself, or cite a public source |
 | `local main is N commit(s) behind GitHub` | A pull request was merged and this clone has not caught up | `python3 tools/sync_main.py` before the next branch |
 | `refusing to allow an OAuth App to create or update workflow` | The GitHub login on this computer may not push workflow files | `gh auth refresh -h github.com -s workflow`, then push again |
+| `is in no public document of` | A post or carousel quotes a figure its project does not state | Correct the post from the project. If the figure is right (a sum, or a value only in an output file), add it to `.figures-allow` in the content folder with its calculation |
 | `large files` hook fails | A file over 5 MB was staged, usually data | `git restore --staged <file>`; add its folder to `.gitignore` if needed |
 
 ---
@@ -212,7 +214,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 3. Merge the Phase 5 pull request.
 4. Make the repository public on GitHub (Settings → General → Danger Zone → Change visibility).
 5. On the repository's main page, fill in the About box (the gear icon): description, project page link and topics.
-6. In its own pull request, fill in `docs/published_surfaces.md` (every place the findings appear, the figures each quotes, the date checked) and tick the After the Merge boxes in `docs/phase_05_reporting.md`.
+6. In its own pull request, fill in `docs/published_surfaces.md` (every place the findings appear, the figures each quotes, the date checked) and tick the After the Merge boxes in `docs/phase_05_reporting.md`. Then, from `~/analytics-playbook`, run `python3 tools/check_published.py surfaces`. It compares your list with the portfolio site card and the profile README.
 
 ---
 

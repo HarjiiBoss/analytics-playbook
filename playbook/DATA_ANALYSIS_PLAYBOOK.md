@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.21.0  
+**Current Version:** 3.22.0  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** December 2026
 
@@ -119,7 +119,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.18.0 | December 2026 | Check tools and Git tools from Project 12. `check_phase.py` (Phases 1–5) also checks the figures in the phase documents written so far, and fails on one no output holds: three rounding errors in Project 12 were merged because only the README, project page and executive summary were read. `check_figures.py` skips canvas sizes (1366 × 768); `check_publication.py` reports references to the private analyst-knowledge-base; `check_charts.py` skips `data/`; `check_twbx.py` accepts the level of an interval ("95% interval"). New `tools/sync_main.py`: after a merge it updates `main` and deletes the finished local branches, squash merges included (Branching Strategy); as a pre-push hook it warns when local `main` is behind GitHub. |
 | 3.19.0 | December 2026 | SQL and the loading notebook from Projects 11 and 12. New `new_project.py --sql-engine duckdb`: adds the package, and to the loading notebook a cell that runs a SQL file step by step (`run_step(n)` prints each step's title) and `check_dates_sql`, the same three date rules as `check_dates` run inside the database. The SQL template is divided by `-- @step N: title` lines for every engine, and its empty Assumptions, Limitations and Related Documentation blocks are gone (new section SQL in Steps). The Quick Start (and its Word copy) has a connection test for each engine, and the Phase 0 checklist asks for its version, date and result. |
 | 3.20.0 | December 2026 | Output standards from Project 12. File Naming Standards state the conventions in use: SQL numbered by phase, notebooks in run order, result tables `pN_<name>.csv`, kept charts `chart_NN_<name>.png`. A value is rounded once, where it is printed or written: `save_table` in the notebook templates saves result tables unrounded, to 12 significant digits, and checks their names. `check_figures.py` fails on a figure that matches only a value already rounded to end in 5 (0.606 against 0.6055), which found two wrong last digits in Project 12. New `templates/notebooks/analysis_template.ipynb`, copied at the start of Phase 2, ends with a Plausibility Checks section that re-reads the saved tables and stops if a check fails (Principle 7). Every notebook template cell has an id, checked by `check_release.py`. |
-| **3.21.0** | December 2026 | Automation. GitHub Actions: every new project gets `.github/workflows/checks.yml` (from `templates/github-checks.yml`), which runs the commit hooks and the figures in the phase documents after each push and, once the repository is public, the Tableau workbook and publication checks; the playbook's own workflow runs `check_release.py`, then builds a project with every module and runs its checks. New `tools/profile_data.py`, called from the DuckDB loading notebook, saves a profile of each column and its most common values, with counts only for text and identifier columns that could hold personal data. It reproduced Project 12's hand-written profile: blanks, codes, ranges and category counts. |
+| 3.21.0 | December 2026 | Automation. GitHub Actions: every new project gets `.github/workflows/checks.yml` (from `templates/github-checks.yml`), which runs the commit hooks and the figures in the phase documents after each push and, once the repository is public, the Tableau workbook and publication checks; the playbook's own workflow runs `check_release.py`, then builds a project with every module and runs its checks. New `tools/profile_data.py`, called from the DuckDB loading notebook, saves a profile of each column and its most common values, with counts only for text and identifier columns that could hold personal data. It reproduced Project 12's hand-written profile: blanks, codes, ranges and category counts. |
+| **3.22.0** | December 2026 | Published figures. New `tools/check_published.py`, which stays in the playbook: `posts` checks every figure on a carousel or calendar post against the named project's public documents; `surfaces` compares each project's `docs/published_surfaces.md` with the portfolio site card and the GitHub profile README, and the site's playbook card with this version. Updating that card is now part of a release (Continuous Improvement). `sync_main.py` deletes a merged branch that was cut from another feature branch: a trial merge shows that it would change nothing. |
 
 ---
 
@@ -2060,6 +2061,13 @@ Findings are repeated outside the repository: the project page, the portfolio si
 
 `docs/published_surfaces.md` lists each place the findings appear, its link, the figures it quotes, and the date it was last checked. The figures column shows which surfaces a changed figure affects. It is kept out of the README, which is written for the reader of the findings. When a figure changes, every surface in the table is updated in the same piece of work, and the dates are refreshed. It is first filled in after the Phase 5 merge, once the repository is public, under the phase document's After the Merge checklist.
 
+Two commands, run from the playbook repository, check the figures outside the projects. Both read the projects as published on GitHub.
+
+- `python3 tools/check_published.py surfaces` compares the list with the portfolio site card and the profile README: figures listed but missing from the page, on the page but not listed, or in none of the project's documents. Run it after editing the site, the profile README or a surfaces file.
+- `python3 tools/check_published.py posts <content folder>` checks every figure on a carousel or a calendar post against its project. Run it before scheduling posts and after correcting a project's figure. A correct figure that no document holds goes in the content folder's `.figures-allow`, with its calculation.
+
+The resume, dashboards and posts already online are still checked by eye.
+
 ---
 
 # Data Dictionary Standard
@@ -2499,6 +2507,7 @@ Checks that a computer can make run on every commit, so a slip is caught before 
 | `sync_main.py --check` | Every push | Local `main` behind GitHub. A warning only; it never stops the push |
 | GitHub Actions (`.github/workflows/checks.yml`) | Every push, on GitHub | The commit hooks on every file and the figures in the phase documents; once the repository is public, also `check_twbx.py` and `check_publication.py`. Catches a commit made with `--no-verify` or from a computer without the hooks |
 | `check_publication.py` | By hand, at the end of Phase 5, before the repository goes public | Template comments and placeholders, absolute local paths, private notes, references to the private knowledge base, unused scaffolding, an `.env.example` with no settings, unpinned packages, author notes (playbook citations and template instructions in notebooks and Markdown, playbook references in config files), boxes left unticked in published documents, and documentation-index rows not Complete or dated before the file's last change (Public and Private Content) |
+| `check_published.py` | By hand, from the playbook repository, after a published page, post or figure changes | Figures on the portfolio site card, the profile README, carousels and calendar posts that the project does not hold, or that its published-surfaces list misses (Published Surfaces) |
 | `check_notebooks.py --execute` | By hand, at the end of each phase | A notebook that fails when run top to bottom from a fresh kernel |
 | `check_phase.py N` | By hand, at the end of phase N, before its pull request | Runs the checks due at that phase in one go: pre-commit hooks on every file, then (Phases 1–5) notebooks from a fresh kernel, the figures in the phase documents written so far and the chart check, then (Phase 5) figures in text, the Tableau workbook and the publication check. Also lists unticked Exit Checklist boxes |
 
@@ -2610,6 +2619,8 @@ Whenever a project introduces:
 the playbook should be updated and the change recorded in the Version History.
 
 A version change updates the templates in `templates/` and `PLAYBOOK_VERSION` in `tools/new_project.py` in the same pull request. A rule that exists only in the playbook text is skipped when the phase documents are filled in. Every release also updates the header's Current Version and Last Updated, makes only the new Version History row bold, and updates the Quick Start's Word copy (its footer carries the version). `python3 tools/check_release.py` checks these, and that every tool and template is listed and used, before the pull request.
+
+After a release is merged, update the playbook card on the portfolio site: the version, the number of check tools and the number of modules, and the count in the profile README if it changed. For several releases in a row, one update after the last is enough. `python3 tools/check_published.py surfaces` reports a card that is behind.
 
 Continuous improvement should be intentional rather than reactive.
 
