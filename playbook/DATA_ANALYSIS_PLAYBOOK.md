@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.17.1  
+**Current Version:** 3.18.0  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** December 2026
 
@@ -115,7 +115,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.16.0 | December 2026 | From the second Project 11 audit. `check_publication.py` reports boxes left unticked in published documents (a box that does not apply is ticked with its reason) and documentation-index rows not Complete or dated before the file's last change. New `tools/check_release.py`, kept in this repository, checks each release: Current Version, Last Updated, the bold Version History row, `PLAYBOOK_VERSION` and the Word Quick Start footer agree, every tool is copied and every tool and template is in the README tree and used. Phase 0 names the scope and `--module`; `.env.example` only while settings are read; Security names the secrets hook; Quality Assurance and Standard Deliverables follow the current checks. |
 | 3.16.1 | December 2026 | Fix from Project 12: with `--module`, `new_project.py` (v3.15.0 to v3.16.0) reused the name `slug` for the module loop, so the GitHub repository was created under the last module's name instead of the project's. The loop variable is renamed, and `check_release.py` now runs a dry run with every module and the GitHub step included, and checks the folder, repository and next steps carry the project's name. |
 | 3.17.0 | December 2026 | Dashboard and chart design from Project 8's dashboard and the Project 12 chart audit (`templates/docs/house_style_template.md`, the build-guide and blueprint templates, the report-chart notebook). Chart cards (`card` `#F5F5F5`, padding 4, no border) on a white page; marks that are not the finding are navy on a card, since light grey is 1.29 : 1 there; a `footer_band` strip; filters inside the title band; one dashboard by default, and navigation with the current page in gold when there are two; caveat notes inside the chart next to the mark. Report charts carry a source line, and interval whiskers a white outline so they show on navy and gold bars. Chart Integrity: no title claim resting on a segment under the minimum size, and own-scale panels say so. |
-| **3.17.1** | December 2026 | Template fixes from Project 12. `PROJECT_INFO.md` records the playbook version; the Phase 0 template loses its Concept Notes section (terms belong in the glossary, reasoning in Methods Explained); every Exit Checklist covers the README's Status line and the Status and Last Updated rows in `PROJECT_INFO.md`; `requirements.txt` lists `pypdf` for `check_figures.py`; `.gitignore` ignores Tableau recovery files (`*.twbr`); interval whiskers have the white outline on their caps as well as their lines. `new_project.py --module` no longer copies references to the private analyst-knowledge-base into projects. The GitHub About box is part of the Phase 5 publishing steps (Order of Work, After the Merge, Quick Start and its Word copy). The README lists Project 12. |
+| 3.17.1 | December 2026 | Template fixes from Project 12. `PROJECT_INFO.md` records the playbook version; the Phase 0 template loses its Concept Notes section (terms belong in the glossary, reasoning in Methods Explained); every Exit Checklist covers the README's Status line and the Status and Last Updated rows in `PROJECT_INFO.md`; `requirements.txt` lists `pypdf` for `check_figures.py`; `.gitignore` ignores Tableau recovery files (`*.twbr`); interval whiskers have the white outline on their caps as well as their lines. `new_project.py --module` no longer copies references to the private analyst-knowledge-base into projects. The GitHub About box is part of the Phase 5 publishing steps (Order of Work, After the Merge, Quick Start and its Word copy). The README lists Project 12. |
+| **3.18.0** | December 2026 | Check tools and Git tools from Project 12. `check_phase.py` (Phases 1–5) also checks the figures in the phase documents written so far, and fails on one no output holds: three rounding errors in Project 12 were merged because only the README, project page and executive summary were read. `check_figures.py` skips canvas sizes (1366 × 768); `check_publication.py` reports references to the private analyst-knowledge-base; `check_charts.py` skips `data/`; `check_twbx.py` accepts the level of an interval ("95% interval"). New `tools/sync_main.py`: after a merge it updates `main` and deletes the finished local branches, squash merges included (Branching Strategy); as a pre-push hook it warns when local `main` is behind GitHub. |
 
 ---
 
@@ -1031,7 +1032,7 @@ Method detail: analyst-knowledge-base `04-credit-risk/`.
 - List the money fields the data has (balance, limit, recoveries, losses). Without them, say in the charter that expected loss cannot be computed, rather than building a proxy and calling it exposure.
 
 **Phase 1**
-- Treat sentinel values (96 and 98 in late-payment counts, 9999 for a missing score) as codes: flag them and keep them out of averages.
+- Treat sentinel values (96 and 98 in late-payment counts, all nines for a missing score) as codes: flag them and keep them out of averages.
 - Keep a large block of missing values (missing income, say) as its own category instead of imputing it, and report its default rate.
 - Flag impossible values (age 0, utilisation above any plausible limit) and record each decision in the cleaning log.
 
@@ -1901,7 +1902,7 @@ A public repository is read by recruiters, hiring managers and clients, often fo
 | Learning notes and interview preparation | Private analyst-knowledge-base repository, `08-learning-notes/<project>.md` | Study material, not professional output |
 | Raw data, credentials, local paths | Nowhere in the repository | Licensing, security and privacy |
 
-`tools/check_publication.py` checks a project before it goes public: leftover template comments and placeholders, absolute local paths in any tracked text file, private notes committed by mistake, and scaffolding from `new_project.py` that was never used or filled in (template text in `.sql` files, `.gitkeep` files, a `.figures-allow` with no figures, template placeholder values in `.env.example`). It runs at the end of Phase 5, not as a commit hook, because comments and placeholders are expected while the work is in progress.
+`tools/check_publication.py` checks a project before it goes public: leftover template comments and placeholders, absolute local paths in any tracked text file, private notes committed by mistake, references to the private repository, and scaffolding from `new_project.py` that was never used or filled in (template text in `.sql` files, `.gitkeep` files, a `.figures-allow` with no figures, template placeholder values in `.env.example`). It runs at the end of Phase 5, not as a commit hook, because comments and placeholders are expected while the work is in progress.
 
 Every new template section is given a reader before it is added: if the section is for the author rather than the reader of the findings, it goes in the private repository.
 
@@ -1930,7 +1931,7 @@ project/
 │
 ├── reports/
 │
-├── tools/              (check tools copied from the playbook)
+├── tools/              (check tools and sync_main.py, copied from the playbook)
 │
 ├── .github/            (pull request template)
 │
@@ -2356,6 +2357,10 @@ Standard flow:
    so every pull request opens with the phase exit checks.
 5. Squash commits during merge where useful, so `main` reflects
    one clean, descriptive commit per completed unit of work.
+6. Delete the branch on GitHub, then run `python3 tools/sync_main.py`.
+   It updates `main` and deletes the local branches whose changes are
+   in it. `git branch --merged` does not find squash-merged branches,
+   because their own commits are not on `main`.
 
 Recommended branch naming:
 
@@ -2489,7 +2494,7 @@ Before publication, verify:
 
 # Automated Checks
 
-Checks that a computer can make run on every commit, so a slip is caught before it reaches `main`. `new_project.py` sets them up in every new project: it copies `check_figures.py`, `check_notebooks.py`, `check_publication.py`, `check_phase.py`, `check_charts.py` and `check_twbx.py` into the project's `tools/` and writes `.pre-commit-config.yaml`.
+Checks that a computer can make run on every commit, so a slip is caught before it reaches `main`. `new_project.py` sets them up in every new project: it copies `check_figures.py`, `check_notebooks.py`, `check_publication.py`, `check_phase.py`, `check_charts.py`, `check_twbx.py` and `sync_main.py` into the project's `tools/` and writes `.pre-commit-config.yaml`.
 
 | Check | Runs | Catches |
 |-------|------|---------|
@@ -2501,13 +2506,14 @@ Checks that a computer can make run on every commit, so a slip is caught before 
 | `check_figures.py` | Commits that change `README.md` or `docs/` | Figures in the write-up that no output holds (Figures in Text). Also lists causal and predictive wording for review against Principle 4, as a warning that never blocks. `--text` also checks a draft outside the project, such as a post |
 | `check_charts.py` | Commits that change a notebook, a `.py` file, `docs/charts.md` or a chart in `outputs/`, `reports/` or `tableau/` | A kept chart missing from `docs/charts.md`, a relationship that is not one of the nine, a chart type not listed for its relationship without a reason, 3D charts, bar charts that do not start at zero. Warns on pie charts and titles that name a measure instead of a finding (Chart Selection) |
 | `check_twbx.py` | By hand, at the end of Phase 5, once the packaged workbook is saved | Sheet names out of the KPI → Chart → Table → Text order, FIXED fields used as SUM, tooltips on KPI and text sheets, typed figures in dashboard text and titles, millions formats with no decimal, dual-axis tooltips that show the axis field (Dashboard Build Standards) |
-| `check_publication.py` | By hand, at the end of Phase 5, before the repository goes public | Template comments and placeholders, absolute local paths, private notes, unused scaffolding, an `.env.example` with no settings, unpinned packages, author notes (playbook citations and template instructions in notebooks and Markdown, playbook references in config files), boxes left unticked in published documents, and documentation-index rows not Complete or dated before the file's last change (Public and Private Content) |
+| `sync_main.py --check` | Every push | Local `main` behind GitHub. A warning only; it never stops the push |
+| `check_publication.py` | By hand, at the end of Phase 5, before the repository goes public | Template comments and placeholders, absolute local paths, private notes, references to the private knowledge base, unused scaffolding, an `.env.example` with no settings, unpinned packages, author notes (playbook citations and template instructions in notebooks and Markdown, playbook references in config files), boxes left unticked in published documents, and documentation-index rows not Complete or dated before the file's last change (Public and Private Content) |
 | `check_notebooks.py --execute` | By hand, at the end of each phase | A notebook that fails when run top to bottom from a fresh kernel |
-| `check_phase.py N` | By hand, at the end of phase N, before its pull request | Runs the checks due at that phase in one go: pre-commit hooks on every file, then (Phases 1–5) notebooks from a fresh kernel and the chart check, then (Phase 5) figures in text, the Tableau workbook and the publication check. Also lists unticked Exit Checklist boxes |
+| `check_phase.py N` | By hand, at the end of phase N, before its pull request | Runs the checks due at that phase in one go: pre-commit hooks on every file, then (Phases 1–5) notebooks from a fresh kernel, the figures in the phase documents written so far and the chart check, then (Phase 5) figures in text, the Tableau workbook and the publication check. Also lists unticked Exit Checklist boxes |
 
 Rules:
 
-- Install the hooks once per clone: `pip install pre-commit && pre-commit install`. The first run downloads the hook code once and reuses it after that.
+- Install the hooks once per clone: `pip install pre-commit && pre-commit install` (commit and push hooks together). The first run downloads the hook code once and reuses it after that.
 - A failed hook means the commit did not happen. Fix the cause and commit again.
 - `git commit --no-verify` skips the hooks. Use it only when a check is wrong for a good reason, and say why in the pull request.
 - Notebook outputs are kept, not stripped: they are the evidence `check_figures.py` reads.
