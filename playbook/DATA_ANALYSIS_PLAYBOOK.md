@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.20.0  
+**Current Version:** 3.21.0  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** December 2026
 
@@ -118,7 +118,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.17.1 | December 2026 | Template fixes from Project 12. `PROJECT_INFO.md` records the playbook version; the Phase 0 template loses its Concept Notes section (terms belong in the glossary, reasoning in Methods Explained); every Exit Checklist covers the README's Status line and the Status and Last Updated rows in `PROJECT_INFO.md`; `requirements.txt` lists `pypdf` for `check_figures.py`; `.gitignore` ignores Tableau recovery files (`*.twbr`); interval whiskers have the white outline on their caps as well as their lines. `new_project.py --module` no longer copies references to the private analyst-knowledge-base into projects. The GitHub About box is part of the Phase 5 publishing steps (Order of Work, After the Merge, Quick Start and its Word copy). The README lists Project 12. |
 | 3.18.0 | December 2026 | Check tools and Git tools from Project 12. `check_phase.py` (Phases 1–5) also checks the figures in the phase documents written so far, and fails on one no output holds: three rounding errors in Project 12 were merged because only the README, project page and executive summary were read. `check_figures.py` skips canvas sizes (1366 × 768); `check_publication.py` reports references to the private analyst-knowledge-base; `check_charts.py` skips `data/`; `check_twbx.py` accepts the level of an interval ("95% interval"). New `tools/sync_main.py`: after a merge it updates `main` and deletes the finished local branches, squash merges included (Branching Strategy); as a pre-push hook it warns when local `main` is behind GitHub. |
 | 3.19.0 | December 2026 | SQL and the loading notebook from Projects 11 and 12. New `new_project.py --sql-engine duckdb`: adds the package, and to the loading notebook a cell that runs a SQL file step by step (`run_step(n)` prints each step's title) and `check_dates_sql`, the same three date rules as `check_dates` run inside the database. The SQL template is divided by `-- @step N: title` lines for every engine, and its empty Assumptions, Limitations and Related Documentation blocks are gone (new section SQL in Steps). The Quick Start (and its Word copy) has a connection test for each engine, and the Phase 0 checklist asks for its version, date and result. |
-| **3.20.0** | December 2026 | Output standards from Project 12. File Naming Standards state the conventions in use: SQL numbered by phase, notebooks in run order, result tables `pN_<name>.csv`, kept charts `chart_NN_<name>.png`. A value is rounded once, where it is printed or written: `save_table` in the notebook templates saves result tables unrounded, to 12 significant digits, and checks their names. `check_figures.py` fails on a figure that matches only a value already rounded to end in 5 (0.606 against 0.6055), which found two wrong last digits in Project 12. New `templates/notebooks/analysis_template.ipynb`, copied at the start of Phase 2, ends with a Plausibility Checks section that re-reads the saved tables and stops if a check fails (Principle 7). Every notebook template cell has an id, checked by `check_release.py`. |
+| 3.20.0 | December 2026 | Output standards from Project 12. File Naming Standards state the conventions in use: SQL numbered by phase, notebooks in run order, result tables `pN_<name>.csv`, kept charts `chart_NN_<name>.png`. A value is rounded once, where it is printed or written: `save_table` in the notebook templates saves result tables unrounded, to 12 significant digits, and checks their names. `check_figures.py` fails on a figure that matches only a value already rounded to end in 5 (0.606 against 0.6055), which found two wrong last digits in Project 12. New `templates/notebooks/analysis_template.ipynb`, copied at the start of Phase 2, ends with a Plausibility Checks section that re-reads the saved tables and stops if a check fails (Principle 7). Every notebook template cell has an id, checked by `check_release.py`. |
+| **3.21.0** | December 2026 | Automation. GitHub Actions: every new project gets `.github/workflows/checks.yml` (from `templates/github-checks.yml`), which runs the commit hooks and the figures in the phase documents after each push and, once the repository is public, the Tableau workbook and publication checks; the playbook's own workflow runs `check_release.py`, then builds a project with every module and runs its checks. New `tools/profile_data.py`, called from the DuckDB loading notebook, saves a profile of each column and its most common values, with counts only for text and identifier columns that could hold personal data. It reproduced Project 12's hand-written profile: blanks, codes, ranges and category counts. |
 
 ---
 
@@ -593,6 +594,10 @@ Minimum profiling includes:
 - Cardinality
 - Target balance
 - Summary statistics
+
+In a DuckDB project, `tools/profile_data.py` covers all of these except target balance for one table, and the loading notebook calls it. It cannot know what a column means, so three things stay written by hand in the project's SQL: values outside the documented range, the meaning of each code, and the same checks by group (by year or by file, say). A code for "missing" shows as a maximum held by many rows with a gap below it: in Project 12, a debt-to-income ratio of 999 on 8,097 loans, with 65 the next value down.
+
+The saved profile is published with the project. The script shows values only for categories and measurements, and counts only for free text and identifiers; list any other column with personal data in `private`, and read both tables before committing them.
 
 ---
 
@@ -1935,9 +1940,9 @@ project/
 │
 ├── reports/
 │
-├── tools/              (check tools and sync_main.py, copied from the playbook)
+├── tools/              (check tools, sync_main.py and profile_data.py, copied from the playbook)
 │
-├── .github/            (pull request template)
+├── .github/            (pull request template, and the checks GitHub runs after each push)
 │
 ├── README.md
 │
@@ -2479,7 +2484,7 @@ Before publication, verify:
 
 # Automated Checks
 
-Checks that a computer can make run on every commit, so a slip is caught before it reaches `main`. `new_project.py` sets them up in every new project: it copies `check_figures.py`, `check_notebooks.py`, `check_publication.py`, `check_phase.py`, `check_charts.py`, `check_twbx.py` and `sync_main.py` into the project's `tools/` and writes `.pre-commit-config.yaml`.
+Checks that a computer can make run on every commit, so a slip is caught before it reaches `main`. `new_project.py` sets them up in every new project: it copies `check_figures.py`, `check_notebooks.py`, `check_publication.py`, `check_phase.py`, `check_charts.py`, `check_twbx.py`, `sync_main.py` and `profile_data.py` into the project's `tools/` and writes `.pre-commit-config.yaml`.
 
 | Check | Runs | Catches |
 |-------|------|---------|
@@ -2492,6 +2497,7 @@ Checks that a computer can make run on every commit, so a slip is caught before 
 | `check_charts.py` | Commits that change a notebook, a `.py` file, `docs/charts.md` or a chart in `outputs/`, `reports/` or `tableau/` | A kept chart missing from `docs/charts.md`, a relationship that is not one of the nine, a chart type not listed for its relationship without a reason, 3D charts, bar charts that do not start at zero. Warns on pie charts and titles that name a measure instead of a finding (Chart Selection) |
 | `check_twbx.py` | By hand, at the end of Phase 5, once the packaged workbook is saved | Sheet names out of the KPI → Chart → Table → Text order, FIXED fields used as SUM, tooltips on KPI and text sheets, typed figures in dashboard text and titles, millions formats with no decimal, dual-axis tooltips that show the axis field (Dashboard Build Standards) |
 | `sync_main.py --check` | Every push | Local `main` behind GitHub. A warning only; it never stops the push |
+| GitHub Actions (`.github/workflows/checks.yml`) | Every push, on GitHub | The commit hooks on every file and the figures in the phase documents; once the repository is public, also `check_twbx.py` and `check_publication.py`. Catches a commit made with `--no-verify` or from a computer without the hooks |
 | `check_publication.py` | By hand, at the end of Phase 5, before the repository goes public | Template comments and placeholders, absolute local paths, private notes, references to the private knowledge base, unused scaffolding, an `.env.example` with no settings, unpinned packages, author notes (playbook citations and template instructions in notebooks and Markdown, playbook references in config files), boxes left unticked in published documents, and documentation-index rows not Complete or dated before the file's last change (Public and Private Content) |
 | `check_notebooks.py --execute` | By hand, at the end of each phase | A notebook that fails when run top to bottom from a fresh kernel |
 | `check_phase.py N` | By hand, at the end of phase N, before its pull request | Runs the checks due at that phase in one go: pre-commit hooks on every file, then (Phases 1–5) notebooks from a fresh kernel, the figures in the phase documents written so far and the chart check, then (Phase 5) figures in text, the Tableau workbook and the publication check. Also lists unticked Exit Checklist boxes |
@@ -2500,6 +2506,7 @@ Rules:
 
 - Install the hooks once per clone: `pip install pre-commit && pre-commit install` (commit and push hooks together). The first run downloads the hook code once and reuses it after that.
 - A failed hook means the commit did not happen. Fix the cause and commit again.
+- After a push, GitHub shows a green tick or a red cross beside the commit and its pull request. Look at it before merging; a red cross does not block the merge. The notebooks are not run there, because the raw data is not in the repository: `check_phase.py` runs them on your computer.
 - `git commit --no-verify` skips the hooks. Use it only when a check is wrong for a good reason, and say why in the pull request.
 - Notebook outputs are kept, not stripped: they are the evidence `check_figures.py` reads.
 - A project keeps the copies of the tools it was created with. To use a newer version, copy the file from the playbook repository in its own pull request.

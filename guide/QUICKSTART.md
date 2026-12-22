@@ -117,6 +117,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 2. **Work.** Write notebooks and SQL. Fill in `docs/phase_0N_*.md` as you go, including Methods Explained.
    For an analysis notebook (Phase 2 onwards), start from the template: `cp ~/analytics-playbook/templates/notebooks/analysis_template.ipynb notebooks/03_business_analysis.ipynb`. Save each result with `save_table(df, "p2_name.csv")` and adapt the Plausibility Checks at the end.
    Open Jupyter from the project's environment every time: `source .venv/bin/activate`, then `jupyter lab`. Started without it, Jupyter uses another Python (such as Anaconda's) that lacks the project's packages, and the first import fails.
+   With DuckDB, profile each raw table before cleaning it. The loading notebook has the cell; from the terminal it is `python3 tools/profile_data.py data/raw/orders.csv`. Read both saved tables before committing them, and list columns with personal data in `private`.
    Before editing a notebook anywhere outside Jupyter (VS Code, an AI assistant), close its tab in Jupyter, and reopen it from the file browser afterwards. An open tab saves over the file, and Reload from disk then loads the overwritten version.
 3. **Commit in small steps, staging files by name:**
    ```bash
@@ -133,7 +134,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
    ```bash
    git push -u origin phase-2-business-analysis
    ```
-   Open the pull request on GitHub. The template lists the checks. Squash-merge it, then delete the branch.
+   Open the pull request on GitHub. The template lists the checks. GitHub then runs the checks that need no raw data, and shows a green tick or a red cross on the pull request. Wait for the tick before merging; for a cross, click Details to see which check failed, fix it, commit and push again. Squash-merge it, then delete the branch.
 7. **Back to main** before the next phase, once the branch is deleted on GitHub:
    ```bash
    python3 tools/sync_main.py
@@ -148,6 +149,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 |---|---|---|---|
 | Every commit | The pre-commit hooks | Yes, on `git commit` | Large files, private keys, API tokens and passwords, merge markers; notebook problems when a notebook changes; figures not in the outputs when README or `docs/` changes |
 | Every push | The pre-push hook | Yes, on `git push` | Local `main` behind GitHub. A warning only; the push goes ahead |
+| Every push, on GitHub | GitHub Actions (`.github/workflows/checks.yml`) | Yes, after `git push` | The commit hooks again on every file, and figures in the phase documents; once the repository is public, also the Tableau workbook and publication checks |
 | End of Phase 0 | `python3 tools/check_phase.py 0` | No | Wrong branch, hooks not installed, any hook failing on any file |
 | End of Phases 1–4 | `python3 tools/check_phase.py N` | No | All of the above, plus a notebook that fails when run top to bottom from a fresh kernel, figures in the phase documents that no output holds, and the chart check |
 | End of Phase 5 | `python3 tools/check_phase.py 5` | No | All of the above, plus figures in the write-up that no output holds, the Tableau workbook against the dashboard standards, and template text, author notes, open boxes, stale index dates, local paths, private notes and references, unpinned packages or unused scaffolding left in the repository |
@@ -196,6 +198,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | `documentation_index.md: ... Last Updated` or `is 'In Progress'` | The index's date is older than the file's last change, or a document is not marked Complete | Update the date and status; remove the row for a document the project does not use |
 | `private reference` | A published file names the private knowledge base or one of its files | Delete the reference; state the point in the document itself, or cite a public source |
 | `local main is N commit(s) behind GitHub` | A pull request was merged and this clone has not caught up | `python3 tools/sync_main.py` before the next branch |
+| `refusing to allow an OAuth App to create or update workflow` | The GitHub login on this computer may not push workflow files | `gh auth refresh -h github.com -s workflow`, then push again |
 | `large files` hook fails | A file over 5 MB was staged, usually data | `git restore --staged <file>`; add its folder to `.gitignore` if needed |
 
 ---
@@ -228,7 +231,7 @@ cp ~/analytics-playbook/tools/check_figures.py ~/analytics-playbook/tools/check_
 git add tools/ && git commit -m "chore: update check tools to the current playbook"
 ```
 
-The pre-commit hooks also need `.pre-commit-config.yaml`; copy it from `~/analytics-playbook/templates/pre-commit-config.yaml` to `.pre-commit-config.yaml` and run `pre-commit install`, which sets up the commit and push hooks.
+The pre-commit hooks also need `.pre-commit-config.yaml`; copy it from `~/analytics-playbook/templates/pre-commit-config.yaml` to `.pre-commit-config.yaml` and run `pre-commit install`, which sets up the commit and push hooks. For the checks on GitHub, copy `~/analytics-playbook/templates/github-checks.yml` to `.github/workflows/checks.yml`.
 
 Projects made before v3.6.8 also need the chart register: copy `~/analytics-playbook/templates/docs/charts_template.md` to `docs/charts.md` and add a row for each kept chart.
 

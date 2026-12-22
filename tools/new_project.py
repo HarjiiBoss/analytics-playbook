@@ -20,8 +20,9 @@ What it does, in order:
      Snapshot Check in the loading notebook in place of the checksum check.
      With --sql-engine duckdb: adds the DuckDB package, and to the loading notebook the code
      that runs the SQL file step by step and checks dates inside the database.
-  4. Copies the playbook's check tools and sync_main.py into tools/ and writes .pre-commit-config.yaml, so the
-     checks travel with the project (and run in CI later) without needing this repository.
+  4. Copies the playbook's check tools, sync_main.py and profile_data.py into tools/, and writes
+     .pre-commit-config.yaml and .github/workflows/checks.yml, so the checks travel with the
+     project, and run on GitHub after every push, without needing this repository.
   5. Initialises Git, installs the pre-commit hooks if pre-commit is available, and makes the
      first commit on main.
   6. Creates the GitHub repository and pushes main (needs the GitHub CLI, `gh`, logged in).
@@ -55,7 +56,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-PLAYBOOK_VERSION = "3.20.0"
+PLAYBOOK_VERSION = "3.21.0"
 DEFAULT_AUTHOR = "Taofeek Salami"
 FIRST_BRANCH = "phase-0-scoping"
 COMMIT_MESSAGE = "docs: initialise project scaffold from Playbook v" + PLAYBOOK_VERSION
@@ -106,11 +107,11 @@ SQL_ENGINE_EXAMPLE = {
 # Added to .gitignore after the provenance-file lines: the snapshot is committed in place of a checksum.
 BIGQUERY_GITIGNORE = "!data/raw/WAREHOUSE_SNAPSHOT.csv\n"
 
-# Check tools copied from this repository's tools/ into each project's tools/. The
+# Tools copied from this repository's tools/ into each project's tools/. The
 # pre-commit hooks call them there. A project keeps the version it was created with;
 # to update one, copy the newer file across in its own pull request.
 PROJECT_TOOLS = ["check_figures.py", "check_notebooks.py", "check_publication.py", "check_phase.py",
-                 "check_charts.py", "check_twbx.py", "sync_main.py"]
+                 "check_charts.py", "check_twbx.py", "sync_main.py", "profile_data.py"]
 
 # Private learning notes (Playbook Part V → Public and Private Content) live in the private
 # analyst-knowledge-base repository (formerly financial-model-foundation), one file per project, made from its _template.md.
@@ -143,6 +144,7 @@ DOCUMENTS = [
     (["figures-allow", ".figures-allow"], ".figures-allow"),
     (["pull_request_template.md"], ".github/pull_request_template.md"),
     (["pre-commit-config.yaml", ".pre-commit-config.yaml"], ".pre-commit-config.yaml"),
+    (["github-checks.yml"], ".github/workflows/checks.yml"),
     (["documentation_index_template.md"], "docs/documentation_index.md"),
     (["data_dictionary_template.md"], "docs/data_dictionary.md"),
     (["project_glossary_template.md"], "docs/project_glossary.md"),
