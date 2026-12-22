@@ -116,6 +116,7 @@ python3 tools/check_phase.py N
 | `check_twbx.py` | The saved Tableau workbook against the dashboard standards: sheet order, FIXED fields used as SUM, tooltips on KPI and text sheets, typed figures, millions formats, dual-axis tooltips |
 | `sync_main.py` | After a pull request is merged: updates `main` and deletes the local branches whose changes are in it, squash merges included; `--check` only warns when `main` is behind |
 | `profile_data.py` | Profiles a table before cleaning (DuckDB): type, blanks, distinct values, range and most common values of each column, with counts only for free text and identifiers |
+| `check_published.py` | For this repository only: figures quoted on the portfolio site, the GitHub profile README, carousels and calendar posts, against each project as published on GitHub |
 | `check_release.py` | For this repository only, before each release: version stamps, Last Updated, Version History, tools, README tree and templates agree |
 
 The pre-commit hooks run the notebook, figure and chart checks and a secrets scan on every commit; a push hook warns when local `main` is behind GitHub. After each push, GitHub Actions runs the checks that need no raw data. Learning notes are private: `new_project.py` starts them in `~/analyst-knowledge-base/08-learning-notes/<project>.md`, outside the project repository.
@@ -224,6 +225,7 @@ analytics-playbook/
 │   ├── check_twbx.py
 │   ├── sync_main.py
 │   ├── profile_data.py
+│   ├── check_published.py
 │   └── check_release.py
 │
 └── templates/
