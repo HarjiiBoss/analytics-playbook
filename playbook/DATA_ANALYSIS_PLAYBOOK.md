@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.19.0  
+**Current Version:** 3.20.0  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** December 2026
 
@@ -117,7 +117,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.17.0 | December 2026 | Dashboard and chart design from Project 8's dashboard and the Project 12 chart audit (`templates/docs/house_style_template.md`, the build-guide and blueprint templates, the report-chart notebook). Chart cards (`card` `#F5F5F5`, padding 4, no border) on a white page; marks that are not the finding are navy on a card, since light grey is 1.29 : 1 there; a `footer_band` strip; filters inside the title band; one dashboard by default, and navigation with the current page in gold when there are two; caveat notes inside the chart next to the mark. Report charts carry a source line, and interval whiskers a white outline so they show on navy and gold bars. Chart Integrity: no title claim resting on a segment under the minimum size, and own-scale panels say so. |
 | 3.17.1 | December 2026 | Template fixes from Project 12. `PROJECT_INFO.md` records the playbook version; the Phase 0 template loses its Concept Notes section (terms belong in the glossary, reasoning in Methods Explained); every Exit Checklist covers the README's Status line and the Status and Last Updated rows in `PROJECT_INFO.md`; `requirements.txt` lists `pypdf` for `check_figures.py`; `.gitignore` ignores Tableau recovery files (`*.twbr`); interval whiskers have the white outline on their caps as well as their lines. `new_project.py --module` no longer copies references to the private analyst-knowledge-base into projects. The GitHub About box is part of the Phase 5 publishing steps (Order of Work, After the Merge, Quick Start and its Word copy). The README lists Project 12. |
 | 3.18.0 | December 2026 | Check tools and Git tools from Project 12. `check_phase.py` (Phases 1–5) also checks the figures in the phase documents written so far, and fails on one no output holds: three rounding errors in Project 12 were merged because only the README, project page and executive summary were read. `check_figures.py` skips canvas sizes (1366 × 768); `check_publication.py` reports references to the private analyst-knowledge-base; `check_charts.py` skips `data/`; `check_twbx.py` accepts the level of an interval ("95% interval"). New `tools/sync_main.py`: after a merge it updates `main` and deletes the finished local branches, squash merges included (Branching Strategy); as a pre-push hook it warns when local `main` is behind GitHub. |
-| **3.19.0** | December 2026 | SQL and the loading notebook from Projects 11 and 12. New `new_project.py --sql-engine duckdb`: adds the package, and to the loading notebook a cell that runs a SQL file step by step (`run_step(n)` prints each step's title) and `check_dates_sql`, the same three date rules as `check_dates` run inside the database. The SQL template is divided by `-- @step N: title` lines for every engine, and its empty Assumptions, Limitations and Related Documentation blocks are gone (new section SQL in Steps). The Quick Start (and its Word copy) has a connection test for each engine, and the Phase 0 checklist asks for its version, date and result. |
+| 3.19.0 | December 2026 | SQL and the loading notebook from Projects 11 and 12. New `new_project.py --sql-engine duckdb`: adds the package, and to the loading notebook a cell that runs a SQL file step by step (`run_step(n)` prints each step's title) and `check_dates_sql`, the same three date rules as `check_dates` run inside the database. The SQL template is divided by `-- @step N: title` lines for every engine, and its empty Assumptions, Limitations and Related Documentation blocks are gone (new section SQL in Steps). The Quick Start (and its Word copy) has a connection test for each engine, and the Phase 0 checklist asks for its version, date and result. |
+| **3.20.0** | December 2026 | Output standards from Project 12. File Naming Standards state the conventions in use: SQL numbered by phase, notebooks in run order, result tables `pN_<name>.csv`, kept charts `chart_NN_<name>.png`. A value is rounded once, where it is printed or written: `save_table` in the notebook templates saves result tables unrounded, to 12 significant digits, and checks their names. `check_figures.py` fails on a figure that matches only a value already rounded to end in 5 (0.606 against 0.6055), which found two wrong last digits in Project 12. New `templates/notebooks/analysis_template.ipynb`, copied at the start of Phase 2, ends with a Plausibility Checks section that re-reads the saved tables and stops if a check fails (Principle 7). Every notebook template cell has an id, checked by `check_release.py`. |
 
 ---
 
@@ -1389,6 +1390,8 @@ A result can pass every technical check and still be wrong. Before interpreting,
 | Dates | Monthly counts follow the documented period with no unexplained gaps or spikes | A date import error |
 | Extreme values | Any result far outside the rest is investigated before it is reported as a finding | A data or join error presented as a business problem |
 
+The checks live in the last section of each analysis notebook, which re-reads the saved tables, prints each check with True or False and stops if one fails. A reviewer sees what was checked, and `check_phase.py` runs them again at the end of every phase. `templates/notebooks/analysis_template.ipynb` has the section, with a check to adapt for totals, distinct counts and dates and a list of the most extreme values.
+
 ---
 
 # Principle 8 — Communicate Business Meaning
@@ -2038,6 +2041,8 @@ Phase documents record what happened during the phase and link to the charter fo
 
 Every figure quoted in a README, phase document, page, dashboard text or SQL comment comes from an output that computed it. In notebooks, write findings as f-strings that read from the result, never as typed numbers. When a result changes, re-run and copy the new figure; do not edit a number by hand.
 
+Round a figure once, where it is printed or written. Rounding a value that was already rounded can give the wrong last digit: 0.605499 is 0.605, but saved as 0.6055 and rounded again it becomes 0.606. So result tables are saved unrounded, with no `ROUND` in the SQL and no `.round()` before saving, and a figure is taken from the saved table, not from a rounded printout. `save_table` in the notebook templates writes 12 significant digits: enough for any figure, and the same on every run, where the last digits of a full-precision sum can change.
+
 A figure that does not come from the project's data (an industry benchmark, a market rate, a published average) needs a source linked beside it. A benchmark without a source is removed, however familiar it sounds.
 
 Check figures with `tools/check_figures.py`. A derived figure checked by hand (a sum, ratio or annualised value) is listed in the project's `.figures-allow` file with the calculation beside it, so the next check passes and the reason is on record.
@@ -2122,10 +2127,10 @@ Recommended naming convention:
 
 02_business_analysis.sql
 
-03_feature_engineering.sql
-
-04_validation.sql
+04_modelling.sql
 ```
+
+The number is the phase (File Naming Standards).
 
 Each SQL script should begin with:
 
@@ -2161,7 +2166,7 @@ A SQL file is divided into numbered steps, each opened by a comment line that na
 - Steps are numbered 1, 2, 3 and so on, in the order they run.
 - The line is an ordinary SQL comment, so the file still runs whole in any engine.
 - A notebook runs one step per cell with `run_step(n)`, then checks its result in the same cell or the next. `run_step` prints the step's title, so a reader sees what the cell did without opening the SQL file.
-- `new_project.py --sql-engine duckdb` puts the code for this in the loading notebook. A later notebook copies that cell and changes `SQL_PATH`, so every notebook uses the same version.
+- `new_project.py --sql-engine duckdb` puts the code for this in the loading notebook. A later notebook copies that cell and changes `SQL_PATH`, so every notebook uses the same version. `templates/notebooks/analysis_template.ipynb` marks the place.
 - Dates are checked while they are still text: `check_dates_sql` in the database, or `check_dates` on a table loaded into pandas. Both apply the same rules.
 
 ---
@@ -2272,51 +2277,15 @@ Design standards are in Part IV → Dashboard Standards, Dashboard Design Princi
 
 # File Naming Standards
 
-## SQL
+Lower case, with underscores between words. A number at the front sorts files in the order they are read.
 
-See SQL Standards above: files are numbered by phase (`00_setup.sql`, `01_data_preparation.sql`, `02_business_analysis.sql` and so on).
-
----
-
-## Python
-
-```
-01_data_loading.ipynb
-
-02_cleaning.ipynb
-
-03_analysis.ipynb
-
-04_modelling.ipynb
-```
-
----
-
-## Outputs
-
-```
-outputs/
-
-chart_default_rate.png
-
-table_customer_summary.csv
-
-sql_risk_segments.csv
-```
-
----
-
-## Processed Data
-
-```
-processed/
-
-customers_clean.csv
-
-customers_features.csv
-
-customers_final.csv
-```
+| File | Name | Example |
+|------|------|---------|
+| SQL | The phase number, then what it does. A phase without SQL has no file, so a number can be missing | `02_business_analysis.sql`, `04_modelling.sql` |
+| Notebooks | Numbered in run order, so one phase can span two and the number is not the phase | `01_data_loading.ipynb`, `02_cleaning_eda.ipynb` |
+| Result tables | `pN_<name>.csv` in `outputs/`, N being the phase that made it. `save_table` in the notebook templates checks this | `p2_default_by_vintage.csv` |
+| Kept charts | `chart_NN_<name>.png` in `outputs/`, numbered in the order the README shows them. `.gitignore` commits no other image from `outputs/` | `chart_01_funnel.png` |
+| Processed data | What the table holds, then its state. Not committed | `customers_clean.csv` |
 
 Consistent naming improves collaboration and reproducibility.
 
@@ -2519,7 +2488,7 @@ Checks that a computer can make run on every commit, so a slip is caught before 
 | Secrets (`detect-secrets`) | Every commit | API tokens in known formats (GitHub, AWS, Slack, Stripe and others) and values assigned to names such as `password`, `secret` or `api_key`, in code, notebooks and config files. Its random-string detectors are off, because they flag notebook images and checksums. A line that is not a secret ends with `# pragma: allowlist secret` |
 | Merge markers | Every commit | Unresolved `<<<<<<<` conflicts |
 | `check_notebooks.py` | Commits that change a notebook | Empty cells, cells never run or run out of order, saved errors, absolute local paths, outputs that change on every run (an object's memory address) |
-| `check_figures.py` | Commits that change `README.md` or `docs/` | Figures in the write-up that no output holds (Figures in Text). Also lists causal and predictive wording for review against Principle 4, as a warning that never blocks. `--text` also checks a draft outside the project, such as a post |
+| `check_figures.py` | Commits that change `README.md` or `docs/` | Figures in the write-up that no output holds, and figures that may have been rounded twice (Figures in Text). Also lists causal and predictive wording for review against Principle 4, as a warning that never blocks. `--text` also checks a draft outside the project, such as a post |
 | `check_charts.py` | Commits that change a notebook, a `.py` file, `docs/charts.md` or a chart in `outputs/`, `reports/` or `tableau/` | A kept chart missing from `docs/charts.md`, a relationship that is not one of the nine, a chart type not listed for its relationship without a reason, 3D charts, bar charts that do not start at zero. Warns on pie charts and titles that name a measure instead of a finding (Chart Selection) |
 | `check_twbx.py` | By hand, at the end of Phase 5, once the packaged workbook is saved | Sheet names out of the KPI → Chart → Table → Text order, FIXED fields used as SUM, tooltips on KPI and text sheets, typed figures in dashboard text and titles, millions formats with no decimal, dual-axis tooltips that show the axis field (Dashboard Build Standards) |
 | `sync_main.py --check` | Every push | Local `main` behind GitHub. A warning only; it never stops the push |

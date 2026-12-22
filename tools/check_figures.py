@@ -18,6 +18,9 @@ What it does, in order:
      numbers inside string literals, printed numbers that the printing cell typed in a string
      literal, and numbers typed inside text cells of a workbook (a label such as "Churn 26.54%").
   4. Reports each text number that no output value rounds to, with the sentence around it.
+     Also reports a number that matches only output values already rounded one decimal further
+     and ending in 5: 0.606 against 0.6055. The unrounded value may be 0.605499, so rounding
+     twice can give the wrong last digit (Playbook → Figures in Text). Take it from the saved table.
   5. Lists causal and predictive wording in the same text ("caused", "drives", "led to",
      "because of", "predicts" and similar), each with its sentence, for review against
      Principle 4 (Match the Strength of the Claim to the Strength of the Evidence). This is a
@@ -54,6 +57,7 @@ import re
 import shutil
 import subprocess
 import sys
+from decimal import ROUND_DOWN, ROUND_UP, Decimal
 from pathlib import Path
 
 DEFAULT_TEXT = ["README.md", "docs/index.html", "docs/executive_summary.md"]
@@ -228,22 +232,51 @@ SCALES = {"": ("x1",), "%": ("x1", "x100"), "pp": ("x1", "x100"), "K": ("k",), "
 FACTORS = {"x1": 1, "x100": 100, "k": 1e-3, "m": 1e-6, "b": 1e-9}
 
 
+def halfway(scaled):
+    """(decimals, lower, upper) when a value ends in 5 one place past `decimals`, otherwise None.
+
+    0.6055 gives (3, 0.605, 0.606): if it was itself rounded from 0.605499, the right answer is
+    0.605, and if from 0.6055001, it is 0.606. The value alone cannot say which. Whole-number
+    answers (12.5) are left out: they are usually exact settings or counts, not rounded results.
+    """
+    text = f"{abs(scaled):.12g}"
+    fraction = text.partition(".")[2]
+    if "e" in text or len(fraction) < 2 or not fraction.endswith("5"):
+        return None
+    d = len(fraction) - 1
+    step = Decimal(1).scaleb(-d)          # 0.001 for d = 3
+    sign = -1 if scaled < 0 else 1
+    return d, *(round(sign * float(Decimal(text).quantize(step, mode)), d) for mode in (ROUND_DOWN, ROUND_UP))
+
+
 def build_index(values):
-    """Map (scale, decimals, rounded value) for each output value."""
-    index = set()
+    """Map (scale, decimals, rounded value) to None, or to the halfway value when only such values give it."""
+    index = {}
     for v in values:
         for name, factor in FACTORS.items():
             scaled = v * factor
+            # K, M and B are shorter ways to write an exact amount (2,345 as 2.35K), so only x1 and x100 count.
+            half = halfway(scaled) if name in ("x1", "x100") else None
             for d in range(0, 5):
-                index.add((name, d, round(scaled, d)))
+                if half and d == half[0]:
+                    for rounded in half[1:]:
+                        index.setdefault((name, d, rounded), v)      # a safer match, if any, replaces it
+                else:
+                    index[(name, d, round(scaled, d))] = None
     return index
 
 
 def is_found(index, value, decimals, unit):
+    """True when an output value rounds to this one, False when none does, or the halfway value
+    (a number) when that is the only match."""
     scales = SCALES.get(unit or "", ("x1",))
     if not unit and decimals:
         scales = ("x1", "x100")   # a bare decimal is often a percentage written without "%"
-    return any((s, decimals, round(value, decimals)) in index for s in scales)
+    keys = [(s, decimals, round(value, decimals)) for s in scales]
+    matches = [index[k] for k in keys if k in index]
+    if not matches:
+        return False
+    return True if None in matches else matches[0]
 
 
 def text_numbers(text):
@@ -331,14 +364,21 @@ def main():
     index = build_index(values)
     allow = read_allow(project)
 
-    unmatched, allowed, checked = [], [], 0
+    unmatched, twice, allowed, checked = [], [], [], 0
     for path in text_files:
         for display, value, decimals, unit, context in text_numbers(visible_text(path)):
             checked += 1
-            if is_found(index, value, decimals, unit):
+            match = is_found(index, value, decimals, unit)
+            if match is True:
                 continue
             key = (shown(path, project), display)
-            target = allowed if display in allow or display.lstrip("£$€") in allow else unmatched
+            if display in allow or display.lstrip("£$€") in allow:
+                target = allowed
+            elif match is False:
+                target = unmatched
+            else:
+                target = twice
+                context = f"matches only {match:.12g}, which ends in 5\n      {context}"
             if key not in {(r, d) for r, d, _ in target}:   # report each figure once per file
                 target.append((key[0], display, context))
 
@@ -364,6 +404,14 @@ def main():
             for rel, display, context in unmatched:
                 print(f"  {rel}: {display}\n      {context}")
         print("\nCheck each one against its source. Fix typed or drifted figures; list correct derived ones in .figures-allow.")
+    if twice:
+        print(f"\nMay be rounded twice ({len(twice)}):")
+        if not args.quiet:
+            for rel, display, context in twice:
+                print(f"  {rel}: {display}\n      {context}")
+        print("\nRound each one again from the saved table, which holds more decimals, not from a printed value. "
+              "If the value ending in 5 is exact, list the figure in .figures-allow.")
+    if unmatched or twice:
         sys.exit(1)
     print("\nEvery figure was found in the outputs.")
 

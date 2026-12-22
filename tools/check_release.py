@@ -24,10 +24,13 @@ It reports:
      use the project's own name for the folder, the repository and the next steps. (v3.15.0
      named the repository after the last module; a test run with --no-github skipped the step
      that showed it.)
+  8. A cell without an id, or with one used twice, in a notebook template. Notebook format 4.5
+     asks for ids, and nbformat warns that a missing one will become an error.
 
 Exit code 0 when nothing is found, 1 otherwise.
 """
 
+import json
 import re
 import subprocess
 import sys
@@ -133,12 +136,18 @@ def main():
 
     problems += dry_run_problems(new_project)
 
+    for path in sorted(Path("templates/notebooks").glob("*.ipynb")):
+        ids = [c.get("id") for c in json.loads(path.read_text(encoding="utf-8"))["cells"]]
+        if None in ids or len(set(ids)) != len(ids):
+            problems.append(f"{path}: {ids.count(None)} cell(s) without an id, "
+                            f"{len(ids) - len(set(ids)) - max(ids.count(None) - 1, 0)} repeated")
+
     if problems:
         print(f"{len(problems)} item(s) to fix before the release:\n")
         for p in problems:
             print("  - " + p)
         return 1
-    print(f"Release {rows[-1][1]} is consistent: version stamps, Last Updated, Version History, tools, README tree and templates.")
+    print(f"Release {rows[-1][1]} is consistent: version stamps, Last Updated, Version History, tools, README tree, templates and notebook cell ids.")
     return 0
 
 

@@ -107,7 +107,7 @@ Proceed only when:
 
 - [ ] Primary business questions answered descriptively, each finding supported by an output
 - [ ] Every metric used is defined in PROJECT_INFO.md with its unit of analysis, denominator and time window
-- [ ] Plausibility checks passed: row counts after every filter, joins checked against what drives them, additive totals reconcile, distinct counts not summed across groups, extreme values investigated
+- [ ] Plausibility checks passed, in the last section of the analysis notebook: row counts after every filter, joins checked against what drives them, additive totals reconcile, distinct counts not summed across groups, extreme values investigated
 - [ ] Each metric's name matches its definition (rate or share, lost or at risk)
 - [ ] No segment defined using the outcome is described as predicting it
 - [ ] Questions for Phase 3 identified, and any need for advanced methods justified

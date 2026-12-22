@@ -115,6 +115,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
    git checkout -b phase-2-business-analysis
    ```
 2. **Work.** Write notebooks and SQL. Fill in `docs/phase_0N_*.md` as you go, including Methods Explained.
+   For an analysis notebook (Phase 2 onwards), start from the template: `cp ~/analytics-playbook/templates/notebooks/analysis_template.ipynb notebooks/03_business_analysis.ipynb`. Save each result with `save_table(df, "p2_name.csv")` and adapt the Plausibility Checks at the end.
    Open Jupyter from the project's environment every time: `source .venv/bin/activate`, then `jupyter lab`. Started without it, Jupyter uses another Python (such as Anaconda's) that lacks the project's packages, and the first import fails.
    Before editing a notebook anywhere outside Jupyter (VS Code, an AI assistant), close its tab in Jupyter, and reopen it from the file browser afterwards. An open tab saves over the file, and Reload from disk then loads the overwritten version.
 3. **Commit in small steps, staging files by name:**
@@ -151,7 +152,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | End of Phases 1–4 | `python3 tools/check_phase.py N` | No | All of the above, plus a notebook that fails when run top to bottom from a fresh kernel, figures in the phase documents that no output holds, and the chart check |
 | End of Phase 5 | `python3 tools/check_phase.py 5` | No | All of the above, plus figures in the write-up that no output holds, the Tableau workbook against the dashboard standards, and template text, author notes, open boxes, stale index dates, local paths, private notes and references, unpinned packages or unused scaffolding left in the repository |
 | Any time, one notebook | `python3 tools/check_notebooks.py notebooks/<file>.ipynb` | No | Empty cells, cells run out of order, saved errors, local paths, outputs that change on every run |
-| Any time, the write-up | `python3 tools/check_figures.py .` | No | Figures in README, project page and executive summary not found in the outputs; causal and predictive wording listed for review |
+| Any time, the write-up | `python3 tools/check_figures.py .` | No | Figures in README, project page and executive summary not found in the outputs, or that may have been rounded twice; causal and predictive wording listed for review |
 | Any time, the charts | `python3 tools/check_charts.py` | No | Kept charts missing from `docs/charts.md`, chart types that do not match their relationship, 3D charts, bar charts that do not start at zero |
 | Any time, the dashboard | `python3 tools/check_twbx.py` | No | Sheet names out of order, FIXED fields used as SUM, tooltips on KPI and text sheets, typed figures, millions formats with no decimal, dual-axis tooltips |
 
@@ -169,6 +170,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | `fails when run from a fresh kernel` | The notebook depends on something run earlier or elsewhere | Fix the cell named, then restart and run all |
 | `absolute local path: /Users/...` | A path to your Mac is in the code or its output | Use a path relative to the project (`data/raw/...`), re-run the cell, save |
 | A figure listed by `check_figures.py` | That number is in the text but not in any output | Correct the text from the output; if derived and checked by hand, add it to `.figures-allow` with its calculation |
+| `May be rounded twice` | The figure matches only a value that was already rounded and ends in 5, such as 0.606 against 0.6055 | Round it again from the saved table, which holds more decimals; if the value is exact, add the figure to `.figures-allow` |
 | `Wording to review against Principle 4` | A sentence claims a cause or a prediction | Keep it only if the evidence reaches that level (an experiment; held-out data); otherwise rewrite it as an association. It is a warning and does not fail the check |
 | `Not in docs/charts.md` | A kept chart has no row in the chart register | Add a row: file, relationship, chart type, title (Playbook → Chart Selection) |
 | `bar chart axis starts at` | A bar chart's value axis does not start at zero | Set the lower limit to 0, re-run the cell, save |
