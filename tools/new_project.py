@@ -24,7 +24,8 @@ What it does, in order:
      .pre-commit-config.yaml and .github/workflows/checks.yml, so the checks travel with the
      project, and run on GitHub after every push, without needing this repository.
   5. Initialises Git, installs the pre-commit hooks if pre-commit is available, and makes the
-     first commit on main.
+     first commit on main. Then adds the hook that refuses any later commit on main
+     (protect_main.py, which stays in this repository).
   6. Creates the GitHub repository and pushes main (needs the GitHub CLI, `gh`, logged in).
   7. Switches to a phase-0-scoping branch, so no work happens on main (Branching Strategy).
   With --module: adds that Project-Type Module's items to each phase document's Exit Checklist,
@@ -56,7 +57,10 @@ import subprocess
 import sys
 from pathlib import Path
 
-PLAYBOOK_VERSION = "3.22.0"
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import protect_main   # noqa: E402  (its install() adds the hook to the new project)
+
+PLAYBOOK_VERSION = "3.23.0"
 DEFAULT_AUTHOR = "Taofeek Salami"
 FIRST_BRANCH = "phase-0-scoping"
 COMMIT_MESSAGE = "docs: initialise project scaffold from Playbook v" + PLAYBOOK_VERSION
@@ -610,6 +614,14 @@ def setup_git(project_dir, slug, title, args, warnings):
     if not run(["git", "commit", "-m", COMMIT_MESSAGE], project_dir, dry_run):
         warnings.append("The first commit failed. Check `git config user.name` and `user.email`.")
         return
+    # From here on, a commit made directly on main is refused (the first one has to be there).
+    if dry_run:
+        print("  would install the hook that refuses commits on main (protect_main.py)")
+    else:
+        ok, what = protect_main.install(project_dir)
+        print("  main: " + what)
+        if not ok:
+            warnings.append("Commits on main are not blocked: " + what + ".")
 
     print("\nGitHub")
     if args.no_github:
