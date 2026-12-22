@@ -313,7 +313,8 @@ Proceed to **Phase 2 — Business Analysis** only when:
 - [ ] Assumption Register updated
 - [ ] Phase documentation complete
 - [ ] Methods Explained filled in for every method, rule or definition used in this phase
-- [ ] README updated: Progress, Reproducibility steps and Documentation table
+- [ ] README updated: Status line, Progress, Reproducibility steps and Documentation table
+- [ ] `PROJECT_INFO.md` updated: Status and Last Updated rows in Project Overview
 - [ ] `docs/documentation_index.md` statuses and dates, and `docs/project_glossary.md` terms, updated
 - [ ] AI Assistance filled in: what each AI tool did and how it was checked (Principle 9)
 - [ ] `python3 tools/check_phase.py 1` passes (includes every notebook run from a fresh kernel)

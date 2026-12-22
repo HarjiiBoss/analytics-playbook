@@ -188,7 +188,8 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 2. Run `python3 tools/check_phase.py 5` until every line says PASS.
 3. Merge the Phase 5 pull request.
 4. Make the repository public on GitHub (Settings → General → Danger Zone → Change visibility).
-5. In its own pull request, fill in `docs/published_surfaces.md` (every place the findings appear, the figures each quotes, the date checked) and tick the After the Merge box in `docs/phase_05_reporting.md`.
+5. On the repository's main page, fill in the About box (the gear icon): description, project page link and topics.
+6. In its own pull request, fill in `docs/published_surfaces.md` (every place the findings appear, the figures each quotes, the date checked) and tick the After the Merge boxes in `docs/phase_05_reporting.md`.
 
 ---
 

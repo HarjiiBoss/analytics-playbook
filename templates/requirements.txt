@@ -1,4 +1,5 @@
-# Exact versions (name==version) of the packages this project imports
+# Exact versions (name==version) of the packages this project imports, plus those the check tools need
+# (openpyxl, pre-commit, nbclient, pypdf)
 pandas
 numpy
 matplotlib
@@ -12,3 +13,4 @@ sqlalchemy
 openpyxl
 pre-commit
 nbclient
+pypdf
