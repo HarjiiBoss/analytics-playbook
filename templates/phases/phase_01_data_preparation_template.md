@@ -50,6 +50,8 @@ Provide a high-level description of the dataset and its relevance to the busines
 
 Record the initial characteristics of the dataset before any modifications.
 
+<!-- With DuckDB, tools/profile_data.py saves the column profile (outputs/p1_profile_columns.csv) and the most common values (outputs/p1_profile_values.csv). Link both here and note what they showed: codes used for "missing", unexpected types, columns that are mostly blank. -->
+
 | Item | Value |
 |------|-------|
 | Row Count | |
@@ -279,7 +281,7 @@ Proceed to **Phase 2 — Business Analysis** only when:
 
 ## Data Understanding
 
-- [ ] Dataset fully profiled
+- [ ] Dataset fully profiled; ranges and codes checked against the source's documentation; no personal data in the saved profile
 - [ ] Variables understood
 - [ ] Major business entities identified
 

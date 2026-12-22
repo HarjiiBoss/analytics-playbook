@@ -1,0 +1,38 @@
+# Checks the playbook after every push: the release is consistent, and a new project made from it
+# passes its own checks.
+name: Checks
+
+on: push
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Install what the checks need
+        run: pip install pre-commit openpyxl pypdf
+
+      - name: Release is consistent
+        run: python3 tools/check_release.py
+
+      # A real project with every module and the SQL engine, made outside this repository.
+      - name: Build a project
+        run: |
+          git config --global user.name "Checks"
+          git config --global user.email "checks@localhost"
+          modules=$(python3 tools/new_project.py --list-modules | sed -n 's/.*\(--module [^ ]*\).*/\1/p')
+          python3 tools/new_project.py --title "Check Project" --domain "Checks" --industry "Checks" \
+            --parent-dir "$RUNNER_TEMP" --notes-dir "$RUNNER_TEMP/notes" --no-github \
+            --sql-engine duckdb $modules < /dev/null
+      - name: The project passes its own checks
+        run: |
+          cd "$RUNNER_TEMP/check-project"
+          pre-commit run --all-files
+          python3 tools/check_figures.py . --no-claims --text docs/phase_0*.md
