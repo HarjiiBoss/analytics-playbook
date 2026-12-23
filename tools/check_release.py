@@ -17,7 +17,7 @@ It reports:
   2. The header's Last Updated month that differs from the latest row's date.
   3. Version History rows out of order, or more than one bold row.
   4. A tool in tools/ that new_project.py does not copy into projects (other than
-     new_project.py, check_published.py, protect_main.py and this file), or a copied tool missing from tools/.
+     new_project.py, check_published.py, protect_main.py, check_deck.py and this file), or a copied tool missing from tools/.
   5. A file in tools/ or templates/ missing from the README's repository tree.
   6. A template file that neither new_project.py nor the playbook names, so nothing uses it.
   7. A new_project.py dry run, with every module, a SQL engine and the GitHub step included, that does not
@@ -41,7 +41,8 @@ from pathlib import Path
 PLAYBOOK = Path("playbook/DATA_ANALYSIS_PLAYBOOK.md")
 NEW_PROJECT = Path("tools/new_project.py")
 WORD_COPY = Path("guide/Playbook_Quick_Start.docx")
-NOT_COPIED = {"new_project.py", "check_release.py", "check_published.py", "protect_main.py"}   # tools that stay in this repository
+NOT_COPIED = {"new_project.py", "check_release.py", "check_published.py", "protect_main.py",
+              "check_deck.py"}   # tools that stay in this repository
 ROW = re.compile(r"^\| (\*\*)?(\d+(?:\.\d+)+)(\*\*)? \| ([A-Z][a-z]+ \d{4}) \|", re.M)
 
 

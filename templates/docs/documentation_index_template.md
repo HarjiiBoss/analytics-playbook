@@ -24,7 +24,7 @@
 | phase_04_advanced_analysis.md | Phase 4 documentation | ☐ Not Started | |
 | phase_05_reporting.md | Phase 5 documentation | ☐ Not Started | |
 | executive_summary.md | Executive summary | ☐ Not Started | |
-| presentation_notes.md | Presentation planning | ☐ Not Started | |
+| presentation_notes.md | Presentation storyline: audience, decision and slide titles | ☐ Not Started | |
 | published_surfaces.md | Every place the findings appear outside the repository | ☐ Not Started | |
 | charts.md | Chart register: every kept chart, its relationship and chart type | ☐ Not Started | |
 
@@ -121,7 +121,7 @@ Phase 5
 
 - [ ] Executive Summary completed
 - [ ] Dashboard documented
-- [ ] Presentation prepared
+- [ ] Presentation storyline agreed and slides published
 - [ ] Final report completed
 - [ ] Repository reviewed for publication
 

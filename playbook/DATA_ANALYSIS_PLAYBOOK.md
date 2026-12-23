@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.23.0  
+**Current Version:** 3.24.0  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** December 2026
 
@@ -121,7 +121,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.20.0 | December 2026 | Output standards from Project 12. File Naming Standards state the conventions in use: SQL numbered by phase, notebooks in run order, result tables `pN_<name>.csv`, kept charts `chart_NN_<name>.png`. A value is rounded once, where it is printed or written: `save_table` in the notebook templates saves result tables unrounded, to 12 significant digits, and checks their names. `check_figures.py` fails on a figure that matches only a value already rounded to end in 5 (0.606 against 0.6055), which found two wrong last digits in Project 12. New `templates/notebooks/analysis_template.ipynb`, copied at the start of Phase 2, ends with a Plausibility Checks section that re-reads the saved tables and stops if a check fails (Principle 7). Every notebook template cell has an id, checked by `check_release.py`. |
 | 3.21.0 | December 2026 | Automation. GitHub Actions: every new project gets `.github/workflows/checks.yml` (from `templates/github-checks.yml`), which runs the commit hooks and the figures in the phase documents after each push and, once the repository is public, the Tableau workbook and publication checks; the playbook's own workflow runs `check_release.py`, then builds a project with every module and runs its checks. New `tools/profile_data.py`, called from the DuckDB loading notebook, saves a profile of each column and its most common values, with counts only for text and identifier columns that could hold personal data. It reproduced Project 12's hand-written profile: blanks, codes, ranges and category counts. |
 | 3.22.0 | December 2026 | Published figures. New `tools/check_published.py`, which stays in the playbook: `posts` checks every figure on a carousel or calendar post against the named project's public documents; `surfaces` compares each project's `docs/published_surfaces.md` with the portfolio site card and the GitHub profile README, and the site's playbook card with this version. Updating that card is now part of a release (Continuous Improvement). `sync_main.py` deletes a merged branch that was cut from another feature branch: a trial merge shows that it would change nothing. |
-| **3.23.0** | December 2026 | Commits on `main` refused. New `tools/protect_main.py`, which stays in the playbook, adds a small Git hook that stops a commit made directly on `main` and says how to continue; `--all` adds it to every repository of yours, and `new_project.py` adds it to new projects after the first commit. Twice in one day a skipped branch step had put a commit on `main` in repositories without hooks, and only the failed push showed it. |
+| 3.23.0 | December 2026 | Commits on `main` refused. New `tools/protect_main.py`, which stays in the playbook, adds a small Git hook that stops a commit made directly on `main` and says how to continue; `--all` adds it to every repository of yours, and `new_project.py` adds it to new projects after the first commit. Twice in one day a skipped branch step had put a commit on `main` in repositories without hooks, and only the failed push showed it. |
+| **3.24.0** | December 2026 | Presentation decks, from the six decks for Projects 7 to 12. Presentation Standards now sets the deck: the storyline agreed first, about ten slides for ten minutes plus four backups, the answer on slide 2, a finding in every title, native charts from saved outputs, one slide of limits, derived figures labelled with their arithmetic, and only the PDF published. `presentation_notes_template.md` is rebuilt as the storyline plan. New `tools/check_deck.py`, which stays in the playbook, compares a deck with its PDF: a chart label cut off in the Project 10 export was published before anyone saw it. `check_figures.py` no longer counts a PDF in `docs/` as evidence, because slides repeat the figures being checked. |
 
 ---
 
@@ -965,8 +966,9 @@ A technically excellent analysis has little value if stakeholders cannot underst
 1. Write the executive summary first. It holds the findings, figures and recommendation in their final wording.
 2. Build the README, dashboard text and presentation from the executive summary, so every deliverable says the same thing.
 3. Draw the README's finding charts in `notebooks/05_report_charts.ipynb`, and plan the dashboard before building it (Part V → Dashboard Build Standards).
-4. Before making the repository public, scan the full Git history for secrets (not only the current files) and run every notebook from a restarted kernel.
-5. Once the repository is public, fill in its GitHub About box (description, project page link, topics) and `docs/published_surfaces.md`.
+4. For a project that gets a deck, agree the storyline in `docs/presentation_notes.md`, build the deck, and add its PDF (Presentation Standards).
+5. Before making the repository public, scan the full Git history for secrets (not only the current files) and run every notebook from a restarted kernel.
+6. Once the repository is public, fill in its GitHub About box (description, project page link, topics) and `docs/published_surfaces.md`.
 
 ---
 
@@ -1782,6 +1784,9 @@ Recommendation
 Expected Business Impact
 ```
 
+This is the order for building the argument. A presentation gives the
+answer first and then the evidence (Presentation Standards).
+
 Avoid presenting disconnected charts.
 
 Every visualization should advance the narrative.
@@ -1790,16 +1795,78 @@ Every visualization should advance the narrative.
 
 # Presentation Standards
 
-Before building slides, determine:
-
-- purpose,
-- audience,
-- time available,
-- desired decision.
+A project that will be featured on the portfolio site or discussed in
+interviews gets a presentation deck. For any other project, tick the
+presentation boxes as not applicable, with the reason.
 
 Slides exist to support the presenter—not replace them.
 
-One slide should communicate one primary idea.
+### Storyline first
+
+Agree the storyline in `docs/presentation_notes.md` before building
+any slide:
+
+- the audience, and what they care about,
+- the decision they are asked for,
+- the time available,
+- the title of every slide.
+
+Read down the titles alone. If they do not tell the whole story, change
+them before drawing anything.
+
+### Shape of the deck
+
+About ten slides for ten minutes, then a "Backup" divider and four
+backup slides for the questions most likely to be asked.
+
+| Slide | Holds |
+|-------|-------|
+| 1 | The question the audience has to answer |
+| 2 | The answer and the decision asked for |
+| 3 | Why the question matters, or why it is hard |
+| 4–8 | The evidence, starting with why the result can be trusted |
+| 9 | What the data cannot show |
+| 10 | The decision again, with the next steps |
+| 11 | "Backup" |
+| 12–15 | One answer to a likely question each |
+
+- The answer comes on slide 2, so an audience that stops early still has it.
+- Every title states a finding ("Default rises with every tier, from
+  2.23% to 47.11%"), not a topic ("Results by tier").
+- One slide communicates one primary idea.
+- Limits get their own slide. A limit said only aloud is lost to anyone
+  who reads the PDF.
+
+### Figures and charts
+
+- Charts are native PowerPoint charts drawn from the saved outputs, in
+  the house palette. A notebook image cannot be corrected or read well
+  at slide size.
+- Check every figure on the slides and in the notes against the outputs.
+  `check_figures.py` does not read PowerPoint files.
+- Every slide's notes end with "Sources:" and the output files used. A
+  figure the project does not print is labelled "Derived:", with its
+  arithmetic.
+- Follow the dataset's terms: no loan-level, borrower-level or
+  customer-level records.
+
+### Publish the PDF, keep the PowerPoint
+
+The speaker notes hold prepared answers, so the PowerPoint file stays
+in the private knowledge repository. The project gets the PDF only:
+`docs/<topic>_slides.pdf`, exported without notes, listed in
+`docs/documentation_index.md` and linked from the README and the
+project page.
+
+Before merging the PDF, compare it with the deck and look at every page:
+
+```bash
+python3 ~/analytics-playbook/tools/check_deck.py <deck>.pptx docs/<topic>_slides.pdf
+```
+
+The export can cut off a label that looks right in PowerPoint. After any
+edit to the deck, export the PDF again and repeat the check. Then
+rehearse once aloud, with a timer.
 
 ---
 
@@ -2514,6 +2581,7 @@ Checks that a computer can make run on every commit, so a slip is caught before 
 | GitHub Actions (`.github/workflows/checks.yml`) | Every push, on GitHub | The commit hooks on every file and the figures in the phase documents; once the repository is public, also `check_twbx.py` and `check_publication.py`. Catches a commit made with `--no-verify` or from a computer without the hooks |
 | `check_publication.py` | By hand, at the end of Phase 5, before the repository goes public | Template comments and placeholders, absolute local paths, private notes, references to the private knowledge base, unused scaffolding, an `.env.example` with no settings, unpinned packages, author notes (playbook citations and template instructions in notebooks and Markdown, playbook references in config files), boxes left unticked in published documents, and documentation-index rows not Complete or dated before the file's last change (Public and Private Content) |
 | `check_published.py` | By hand, from the playbook repository, after a published page, post or figure changes | Figures on the portfolio site card, the profile README, carousels and calendar posts that the project does not hold, or that its published-surfaces list misses (Published Surfaces) |
+| `check_deck.py` | By hand, from the playbook repository, before a deck's PDF is merged | Words on a slide or chart missing from the PDF, a page count that differs, speaker notes in the PDF, slides without notes or sources, pictures where a native chart belongs, notes too long for the time (Presentation Standards) |
 | `check_notebooks.py --execute` | By hand, at the end of each phase | A notebook that fails when run top to bottom from a fresh kernel |
 | `check_phase.py N` | By hand, at the end of phase N, before its pull request | Runs the checks due at that phase in one go: pre-commit hooks on every file, then (Phases 1–5) notebooks from a fresh kernel, the figures in the phase documents written so far and the chart check, then (Phase 5) figures in text, the Tableau workbook and the publication check. Also lists unticked Exit Checklist boxes |
 

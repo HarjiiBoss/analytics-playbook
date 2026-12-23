@@ -27,7 +27,8 @@ This document records the deliverables produced in Phase 5 and the checks made b
 | Dashboard | Decision-makers and reviewers | |
 | Dashboard preview | All readers | `assets/dashboard_preview.png` |
 | Dashboard plan | Reviewers | [docs/tableau_blueprint.md](tableau_blueprint.md) |
-| Presentation notes | Presenter | [docs/presentation_notes.md](presentation_notes.md) |
+| Presentation storyline | Presenter | [docs/presentation_notes.md](presentation_notes.md) |
+| Slides (PDF) | Decision-makers | |
 | Project page | All readers | |
 
 <!-- Delete rows for deliverables the project does not have. State whether any record-level data is published. -->
@@ -102,8 +103,8 @@ The project is complete only when:
 
 - [ ] Business objectives in PROJECT_INFO.md addressed, and every deliverable in the table complete
 - [ ] Every conclusion is supported by evidence, and recommendations are actionable
-- [ ] Executive summary written first; README, dashboard text and presentation built from it
-- [ ] Assumptions and limitations stated in the summary, dashboard and presentation notes
+- [ ] Executive summary written first; README, dashboard text and slides built from it
+- [ ] Assumptions and limitations stated in the summary, on the dashboard and on a slide
 - [ ] Each metric's name matches its definition
 - [ ] Every external figure has a linked source
 
@@ -113,6 +114,13 @@ The project is complete only when:
 - [ ] Dashboard reviewed, including Chart Integrity (zero baselines, axes, filter scope, no typed figures)
 - [ ] Dashboard and report charts follow `docs/house_style.md` (1366 × 768 canvas, palette, tooltip settings), or the departure is recorded there
 - [ ] Dashboard preview saved as `assets/dashboard_preview.png`, labelled as a preview and linked to the live dashboard
+
+## Presentation
+
+<!-- For a project that is featured or discussed in interviews (Playbook → Presentation Standards). For any other, tick both boxes and add the reason, for example "(not applicable: not a featured project)". -->
+
+- [ ] Storyline agreed in `docs/presentation_notes.md` before any slide was built
+- [ ] Slides published as a PDF without notes, after `check_deck.py` found nothing to fix, and linked from the README and project page
 
 ## Repository
 

@@ -159,6 +159,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | Any time, the charts | `python3 tools/check_charts.py` | No | Kept charts missing from `docs/charts.md`, chart types that do not match their relationship, 3D charts, bar charts that do not start at zero |
 | Any time, the dashboard | `python3 tools/check_twbx.py` | No | Sheet names out of order, FIXED fields used as SUM, tooltips on KPI and text sheets, typed figures, millions formats with no decimal, dual-axis tooltips |
 | After a page, post or figure outside the projects changes | `python3 tools/check_published.py surfaces`, or `posts ~/analyst-knowledge-base/09-content` (both from `~/analytics-playbook`) | No | Figures on the site card, profile README, carousels and calendar posts that the project does not hold, or that `docs/published_surfaces.md` misses; a playbook card behind the current version |
+| Before a deck's PDF is merged | `python3 tools/check_deck.py <deck>.pptx <slides>.pdf` (from `~/analytics-playbook`) | No | Words missing from the PDF, such as a cut-off chart label; a different number of pages; speaker notes in the PDF; slides without notes or sources; pasted charts; notes too long for the time |
 
 `check_phase.py` changes nothing; it only reports. Add `--no-execute` when a notebook queries BigQuery or another paid service, and run those notebooks yourself from a restarted kernel instead. `python3 tools/check_phase.py --list` shows what each phase runs.
 
@@ -203,6 +204,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 | `local main is N commit(s) behind GitHub` | A pull request was merged and this clone has not caught up | `python3 tools/sync_main.py` before the next branch |
 | `refusing to allow an OAuth App to create or update workflow` | The GitHub login on this computer may not push workflow files | `gh auth refresh -h github.com -s workflow`, then push again |
 | `is in no public document of` | A post or carousel quotes a figure its project does not state | Correct the post from the project. If the figure is right (a sum, or a value only in an output file), add it to `.figures-allow` in the content folder with its calculation |
+| `not in the PDF` | A label or line of the deck was cut off in the export, or the PDF is older than the deck | Widen the box or chart in PowerPoint, export the PDF again, run `check_deck.py` again |
 | `large files` hook fails | A file over 5 MB was staged, usually data | `git restore --staged <file>`; add its folder to `.gitignore` if needed |
 
 ---
@@ -212,6 +214,7 @@ The same loop for every phase, 0 to 5. Run everything from the project folder.
 1. Write the executive summary first, then the README, project page and dashboard text from it.
    - README finding charts: `cp ~/analytics-playbook/templates/notebooks/report_charts_template.ipynb notebooks/05_report_charts.ipynb`, then replace the examples.
    - Dashboard: write the build guide from `~/analytics-playbook/templates/docs/tableau_build_guide_template.md` (a Word document kept outside the repository), follow `docs/house_style.md` (1366 × 768), and export the preview to `assets/dashboard_preview.png`. After publishing, check the dashboard on Tableau Public as well as in Desktop.
+   - Slides, for a project you will feature or discuss in interviews: agree the audience, the decision and the slide titles in `docs/presentation_notes.md` first, then build the deck. Keep the PowerPoint file private and add only the PDF to `docs/`, once `check_deck.py` finds nothing to fix.
 2. Run `python3 tools/check_phase.py 5` until every line says PASS.
 3. Merge the Phase 5 pull request.
 4. Make the repository public on GitHub (Settings → General → Danger Zone → Change visibility).
