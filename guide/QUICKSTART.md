@@ -250,3 +250,22 @@ python3 ~/analytics-playbook/tools/protect_main.py --all
 Projects made before v3.6.8 also need the chart register: copy `~/analytics-playbook/templates/docs/charts_template.md` to `docs/charts.md` and add a row for each kept chart.
 
 Projects made before v3.7.0 that still have a dashboard to build: copy `~/analytics-playbook/templates/docs/house_style_template.md` to `docs/house_style.md`.
+
+---
+
+## 9. A take-home test
+
+For an employer's timed test, skip `new_project.py`. The rules and the time split are in the playbook, Part II → Short Route.
+
+1. Make a private folder and copy the answer template into it:
+   ```bash
+   mkdir -p ~/take-homes/<company>
+   cp ~/analytics-playbook/templates/take_home_template.md ~/take-homes/<company>/README.md
+   ```
+2. Do the work in one notebook or SQL file, and write the answer in `README.md`.
+3. Before sending, run both checks from `~/analytics-playbook`:
+   ```bash
+   python3 tools/check_notebooks.py --execute ~/take-homes/<company>/<file>.ipynb
+   python3 tools/check_figures.py ~/take-homes/<company> --text README.md
+   ```
+4. Never put the brief, the data or your answer in a public repository.
