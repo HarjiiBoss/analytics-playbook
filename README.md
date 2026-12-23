@@ -243,6 +243,7 @@ analytics-playbook/
     ├── pre-commit-config.yaml
     ├── pull_request_template.md
     ├── github-checks.yml
+    ├── take_home_template.md
     │
     ├── docs/
     │   ├── documentation_index_template.md

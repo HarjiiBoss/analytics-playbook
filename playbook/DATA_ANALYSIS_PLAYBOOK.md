@@ -2,7 +2,7 @@
 ## A Personal Standard Operating Procedure for End-to-End Analytics Projects
 
 **Author:** Taofeek Salami  
-**Current Version:** 3.24.0  
+**Current Version:** 3.25.0  
 **First Formalized:** July 2026 (Project 08 — Fintech Credit Risk Analysis)  
 **Last Updated:** December 2026
 
@@ -122,7 +122,8 @@ If a technique increases complexity without improving these qualities, it should
 | 3.21.0 | December 2026 | Automation. GitHub Actions: every new project gets `.github/workflows/checks.yml` (from `templates/github-checks.yml`), which runs the commit hooks and the figures in the phase documents after each push and, once the repository is public, the Tableau workbook and publication checks; the playbook's own workflow runs `check_release.py`, then builds a project with every module and runs its checks. New `tools/profile_data.py`, called from the DuckDB loading notebook, saves a profile of each column and its most common values, with counts only for text and identifier columns that could hold personal data. It reproduced Project 12's hand-written profile: blanks, codes, ranges and category counts. |
 | 3.22.0 | December 2026 | Published figures. New `tools/check_published.py`, which stays in the playbook: `posts` checks every figure on a carousel or calendar post against the named project's public documents; `surfaces` compares each project's `docs/published_surfaces.md` with the portfolio site card and the GitHub profile README, and the site's playbook card with this version. Updating that card is now part of a release (Continuous Improvement). `sync_main.py` deletes a merged branch that was cut from another feature branch: a trial merge shows that it would change nothing. |
 | 3.23.0 | December 2026 | Commits on `main` refused. New `tools/protect_main.py`, which stays in the playbook, adds a small Git hook that stops a commit made directly on `main` and says how to continue; `--all` adds it to every repository of yours, and `new_project.py` adds it to new projects after the first commit. Twice in one day a skipped branch step had put a commit on `main` in repositories without hooks, and only the failed push showed it. |
-| **3.24.0** | December 2026 | Presentation decks, from the six decks for Projects 7 to 12. Presentation Standards now sets the deck: the storyline agreed first, about ten slides for ten minutes plus four backups, the answer on slide 2, a finding in every title, native charts from saved outputs, one slide of limits, derived figures labelled with their arithmetic, and only the PDF published. `presentation_notes_template.md` is rebuilt as the storyline plan. New `tools/check_deck.py`, which stays in the playbook, compares a deck with its PDF: a chart label cut off in the Project 10 export was published before anyone saw it. `check_figures.py` no longer counts a PDF in `docs/` as evidence, because slides repeat the figures being checked. |
+| 3.24.0 | December 2026 | Presentation decks, from the six decks for Projects 7 to 12. Presentation Standards now sets the deck: the storyline agreed first, about ten slides for ten minutes plus four backups, the answer on slide 2, a finding in every title, native charts from saved outputs, one slide of limits, derived figures labelled with their arithmetic, and only the PDF published. `presentation_notes_template.md` is rebuilt as the storyline plan. New `tools/check_deck.py`, which stays in the playbook, compares a deck with its PDF: a chart label cut off in the Project 10 export was published before anyone saw it. `check_figures.py` no longer counts a PDF in `docs/` as evidence, because slides repeat the figures being checked. |
+| **3.25.0** | December 2026 | Added the Short Route for take-home tests (Part II, after Phase 5): what to settle before starting, how to share out the time, what to hand in, what to skip and which two checks to run, with a one-page answer template, `templates/take_home_template.md`. From the job-readiness audit of December 2026, not yet from a real test. |
 
 ---
 
@@ -999,6 +1000,50 @@ Before publication, confirm that:
 ## Exit Condition
 
 The project is complete only when another analyst could reproduce the analysis and a business stakeholder could confidently act on its findings.
+
+---
+
+# Short Route — Take-Home Tests
+
+An employer's take-home test gives a few hours or days, one dataset and a question. The five phases are too long for it, but the standards behind them still apply. This route keeps the parts a reviewer notices and drops the rest. It has not yet been used on a real test: after the first one, correct it.
+
+## Before starting
+
+- Read the brief twice. Write down the question, the decision behind it, what must be handed in, the deadline and the hours allowed.
+- Send all clarifying questions in one message, early. If no answer comes, state the assumption and continue.
+- Check the rules on AI tools and outside help, and follow them. If the brief is silent, say what was used (Principle 9).
+- Keep the brief, the data and the answer in a private folder, `~/take-homes/<company>/`. Never publish them: they belong to the employer (Security Standards → Client Work).
+
+## How to spend the time
+
+| Share | Step | Comes from |
+|---:|---|---|
+| 10% | Plan: the question, one row of the answer, the two or three analyses that would answer it | Phase 0 |
+| 25% | Load and check: row meaning, duplicate keys, missing and impossible values, dates, row counts around each join | Phase 1 |
+| 35% | Analyse: the simplest method that answers the question, with every rate shown beside its denominator | Phases 2 to 4 |
+| 20% | Write the answer first, then the findings, assumptions and limits | Phase 5 |
+| 10% | Check: rerun from a fresh kernel, recompute the main figure another way, read the brief again | Principle 7 |
+
+Protect the last two rows. A clear answer to the question beats a second model.
+
+Stop at the time allowed and state the hours truthfully. Work left undone goes under next steps, in order of value.
+
+## What to hand in
+
+- The answer on one page, from `templates/take_home_template.md`, unless the brief asks for another format.
+- One notebook or SQL file that runs from top to bottom.
+- One or two charts, each chosen with Chart Selection (Part IV).
+
+## What to skip
+
+`new_project.py`, the phase documents, a dashboard and a project page, unless the brief asks for one of them.
+
+## Checks
+
+From `~/analytics-playbook`:
+
+- `python3 tools/check_notebooks.py --execute ~/take-homes/<company>/<file>.ipynb`
+- `python3 tools/check_figures.py ~/take-homes/<company> --text README.md`, with the answer saved as `README.md`
 
 ---
 

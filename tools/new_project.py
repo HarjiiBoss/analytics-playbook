@@ -60,7 +60,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import protect_main   # noqa: E402  (its install() adds the hook to the new project)
 
-PLAYBOOK_VERSION = "3.24.0"
+PLAYBOOK_VERSION = "3.25.0"
 DEFAULT_AUTHOR = "Taofeek Salami"
 FIRST_BRANCH = "phase-0-scoping"
 COMMIT_MESSAGE = "docs: initialise project scaffold from Playbook v" + PLAYBOOK_VERSION
