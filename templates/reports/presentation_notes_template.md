@@ -1,240 +1,79 @@
 # Presentation Notes
 
-> This document supports the preparation and delivery of presentations based on the completed analytical project.
->
-> It is intended to help structure the narrative, anticipate stakeholder questions, and ensure that technical findings are communicated in a clear, business-focused manner.
->
-> Slides should support the presentation—not replace it.
+The storyline of the presentation: who it is for, the decision it asks for, and what each slide says. Every figure comes from the [executive summary](executive_summary.md) and the saved outputs.
 
-<!-- Written for the people who would act on the findings. Interview preparation is study material and belongs in the private learning notes (Playbook Part V → Public and Private Content). -->
+<!-- Agree this page before building any slide (Playbook → Presentation Standards). It is public, so speaker notes and prepared answers stay in the PowerPoint file, which is private. A project without a deck: delete this file and its rows in documentation_index.md and phase_05_reporting.md, and tick the presentation boxes with the reason. -->
 
 ---
 
-# Presentation Overview
+# Overview
 
 | Field | Value |
 |--------|-------|
 | Project | {{PROJECT_TITLE}} |
 | Audience | |
+| Decision asked for | |
 | Presenter | {{AUTHOR}} |
-| Date | |
-| Duration | |
-| Presentation Type | Stakeholder briefing / Client / Executive |
+| Time | 10 minutes, then questions |
+| Slides | |
 
----
-
-# Presentation Objective
-
-What should the audience understand, decide, or do after this presentation?
-
--
-
--
-
--
-
----
-
-# Audience
-
-Describe the audience and their primary interests.
-
-| Audience | Primary Interest |
-|----------|------------------|
-| Executive | |
-| Business Manager | |
-| Technical Team | |
-| Operations Team | |
-| Other | |
+<!-- Audience: the people who would act on the findings, such as a credit committee or a product team. Decision: what they choose or approve at the end. Slides: link the PDF once it is in docs/. -->
 
 ---
 
 # Core Message
 
-Summarize the presentation in one sentence.
-
-> _______________________________________________
+<!-- One sentence: the answer and what to do about it. -->
 
 ---
 
-# Story Structure
+# Storyline
 
-Follow the standard storytelling framework.
+Read down the titles alone: they tell the whole story.
 
-```
-Situation
+| # | Slide title | What it shows |
+|---|-------------|---------------|
+| 1 | | |
+| 2 | | |
+| 3 | | |
+| 4 | | |
+| 5 | | |
+| 6 | | |
+| 7 | | |
+| 8 | | |
+| 9 | | |
+| 10 | | |
 
-↓
-
-Business Problem
-
-↓
-
-Evidence
-
-↓
-
-Key Insights
-
-↓
-
-Recommendations
-
-↓
-
-Expected Business Impact
-```
-
----
-
-# Presentation Outline
-
-| Slide | Purpose | Key Message |
-|-------|---------|-------------|
-| 1 | Title | |
-| 2 | Business Context | |
-| 3 | Business Problem | |
-| 4 | Methodology | |
-| 5 | Key Findings | |
-| 6 | Supporting Evidence | |
-| 7 | Recommendations | |
-| 8 | Business Impact | |
-| 9 | Limitations | |
-| 10 | Questions | |
+<!--
+Slide 1: the question the audience has to answer.
+Slide 2: the answer and the decision asked for.
+Slide 3: why the question matters, or why it is hard.
+Slides 4 to 8: the evidence, one finding a slide, starting with why the result can be trusted.
+Slide 9: what the data cannot show.
+Slide 10: the decision again, with the next steps.
+Each title states a finding ("Default rises with every tier, from 2.23% to 47.11%"), not a topic ("Results by tier").
+-->
 
 ---
 
-# Key Talking Points
+# Backup Slides
 
-Record the primary message for each section of the presentation.
+| # | Question it answers | Slide title |
+|---|---------------------|-------------|
+| 12 | | |
+| 13 | | |
+| 14 | | |
+| 15 | | |
 
-## Business Context
-
--
-
--
-
--
-
----
-
-## Business Problem
-
--
-
--
-
--
+<!-- Slide 11 is the "Backup" divider. Choose the four questions the audience is most likely to ask. -->
 
 ---
 
-## Methodology
+# Checklist
 
--
-
--
-
--
-
----
-
-## Key Findings
-
--
-
--
-
--
-
----
-
-## Recommendations
-
--
-
--
-
--
-
----
-
-## Business Impact
-
--
-
--
-
--
-
----
-
-# Demonstrations
-
-List any dashboards, notebooks, SQL queries, or visualizations that will be demonstrated.
-
-| Item | Purpose |
-|------|---------|
-| | |
-
----
-
-# Questions to Anticipate
-
-Record likely stakeholder questions and prepared responses.
-
-| Question | Response |
-|----------|----------|
-| | |
-
----
-
-# Risks During Presentation
-
-Identify topics requiring careful explanation.
-
-Examples:
-
-- Assumptions
-- Data limitations
-- Model uncertainty
-- Statistical significance
-- Business constraints
-
--
-
--
-
--
-
----
-
-# Presentation Checklist
-
-Before presenting, confirm:
-
-- [ ] Business objective is clear.
-- [ ] Story follows a logical sequence.
-- [ ] Every claim is supported by evidence.
-- [ ] Visualizations are accurate.
-- [ ] Recommendations are actionable.
-- [ ] Technical language matches the audience.
-- [ ] Timing has been rehearsed.
-- [ ] Questions have been anticipated.
-
----
-
-# Follow-up Actions
-
-Record actions to complete after the presentation.
-
-- Share dashboard
-- Send report
-- Publish repository
-- Collect stakeholder feedback
-- Schedule follow-up meeting
-
----
-
-# Presentation Notes
-
-Use this section for speaker notes, reminders, timing cues, stakeholder observations, or improvements for future presentations.
+- [ ] Storyline agreed before any slide was built
+- [ ] Every figure on the slides and in the notes checked against the outputs; each derived figure labelled in the notes with its arithmetic
+- [ ] Limits stated on a slide, not only in the notes
+- [ ] `check_deck.py` finds nothing to fix in the deck and its PDF, and every page of the PDF looked at
+- [ ] PDF without notes in `docs/`, linked from the README and project page; PowerPoint file kept private
+- [ ] Rehearsed aloud once with a timer

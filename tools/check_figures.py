@@ -13,8 +13,8 @@ What it does, in order:
      (1366 × 768) are skipped.
   3. Collects every number from the outputs: notebook outputs and code, SQL code, CSV, TXT,
      JSON and PDF files, and the numeric cells of Excel workbooks, anywhere in the project
-     (PDFs need pypdf or pdftotext; workbooks need openpyxl). Not used as evidence: Markdown
-     and HTML (they are the write-up being checked), SQL comments, notebook Markdown cells,
+     (PDFs need pypdf or pdftotext; workbooks need openpyxl). Not used as evidence: Markdown,
+     HTML and PDFs in docs/, such as the slides (they are the write-up), SQL comments, notebook Markdown cells,
      numbers inside string literals, printed numbers that the printing cell typed in a string
      literal, and numbers typed inside text cells of a workbook (a label such as "Churn 26.54%").
   4. Reports each text number that no output value rounds to, with the sentence around it.
@@ -196,6 +196,9 @@ def evidence_values(project, text_files, max_csv_mb):
             skipped.append((path, f"larger than {max_csv_mb:g} MB"))
             continue
         suffix = path.suffix.lower()
+        # A PDF in docs/ (the slides) is a write-up of the findings, not a source for them.
+        if suffix == ".pdf" and path.relative_to(project).parts[0] == "docs":
+            continue
         if suffix == ".ipynb":
             content = notebook_text(path)
         elif suffix == ".pdf":

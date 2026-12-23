@@ -118,6 +118,7 @@ python3 tools/check_phase.py N
 | `protect_main.py` | Stays in this repository: adds a Git hook that refuses a commit made directly on `main`, to one repository or, with `--all`, to every repository of yours. `new_project.py` adds it to new projects |
 | `profile_data.py` | Profiles a table before cleaning (DuckDB): type, blanks, distinct values, range and most common values of each column, with counts only for free text and identifiers |
 | `check_published.py` | For this repository only: figures quoted on the portfolio site, the GitHub profile README, carousels and calendar posts, against each project as published on GitHub |
+| `check_deck.py` | For this repository only: a presentation deck against the PDF exported from it, before the PDF is published: cut-off labels, page count, speaker notes in the PDF, slides without notes or sources, pasted charts, speaking time |
 | `check_release.py` | For this repository only, before each release: version stamps, Last Updated, Version History, tools, README tree and templates agree |
 
 The pre-commit hooks run the notebook, figure and chart checks and a secrets scan on every commit; another hook refuses commits made directly on `main`, and a push hook warns when local `main` is behind GitHub. After each push, GitHub Actions runs the checks that need no raw data. Learning notes are private: `new_project.py` starts them in `~/analyst-knowledge-base/08-learning-notes/<project>.md`, outside the project repository.
@@ -228,6 +229,7 @@ analytics-playbook/
 │   ├── protect_main.py
 │   ├── profile_data.py
 │   ├── check_published.py
+│   ├── check_deck.py
 │   └── check_release.py
 │
 └── templates/
